@@ -12,6 +12,7 @@ public class Perfume : BaseEntity
     public decimal Price { get; set; }
     public string? ImageUrl { get; set; }
     public bool IsActive { get; set; } = true;
+    public Availability Availability { get; set; } = Availability.Available;
 
     public int BrandId { get; set; }
     public Brand Brand { get; set; } = null!;

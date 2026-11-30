@@ -25,7 +25,8 @@ public static class CatalogSeeder
 
         Perfume Create(
             string name, string brand, string category, Gender gender, int sizeMl, decimal price,
-            string description, (string Note, NoteLevel Level)[] perfumeNotes) => new()
+            string description, (string Note, NoteLevel Level)[] perfumeNotes,
+            Availability availability = Availability.Available) => new()
         {
             Name = name,
             Brand = brands[brand],
@@ -34,6 +35,7 @@ public static class CatalogSeeder
             SizeMl = sizeMl,
             Price = price,
             Description = description,
+            Availability = availability,
             Notes = perfumeNotes
                 .Select(n => new PerfumeNote { FragranceNote = notes[n.Note], Level = n.Level })
                 .ToList()
@@ -59,14 +61,16 @@ public static class CatalogSeeder
             Create("Paradoxe", "Prada", "Diseñador", Gender.Feminine, 90, 8900m,
                 "Floral y ambarado, moderno y elegante.",
                 [("Pera", NoteLevel.Top), ("Bergamota", NoteLevel.Top), ("Neroli", NoteLevel.Heart),
-                 ("Ámbar", NoteLevel.Base), ("Almizcle", NoteLevel.Base)]),
+                 ("Ámbar", NoteLevel.Base), ("Almizcle", NoteLevel.Base)],
+                Availability.OutOfStock),
             Create("Le Beau", "Jean Paul Gaultier", "Diseñador", Gender.Masculine, 125, 7900m,
                 "Tropical y cremoso, con coco y haba tonka.",
                 [("Bergamota", NoteLevel.Top), ("Coco", NoteLevel.Heart), ("Haba tonka", NoteLevel.Base)]),
             Create("Naxos", "Xerjoff", "Nicho", Gender.Unisex, 100, 18500m,
                 "Miel, tabaco y lavanda: un clásico de lujo.",
                 [("Lavanda", NoteLevel.Top), ("Bergamota", NoteLevel.Top), ("Miel", NoteLevel.Heart),
-                 ("Canela", NoteLevel.Heart), ("Tabaco", NoteLevel.Base), ("Vainilla", NoteLevel.Base)]));
+                 ("Canela", NoteLevel.Heart), ("Tabaco", NoteLevel.Base), ("Vainilla", NoteLevel.Base)],
+                Availability.ComingSoon));
 
         await context.SaveChangesAsync();
     }

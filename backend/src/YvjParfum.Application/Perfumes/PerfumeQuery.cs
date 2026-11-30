@@ -10,6 +10,7 @@ public class PerfumeQuery
     public int? BrandId { get; init; }
     public int? CategoryId { get; init; }
     public Gender? Gender { get; init; }
+    public Availability? Availability { get; init; }
     public decimal? MinPrice { get; init; }
     public decimal? MaxPrice { get; init; }
     public bool IncludeInactive { get; init; }

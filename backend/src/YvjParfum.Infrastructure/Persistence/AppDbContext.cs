@@ -11,6 +11,8 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
     public DbSet<Perfume> Perfumes => Set<Perfume>();
     public DbSet<FragranceNote> FragranceNotes => Set<FragranceNote>();
     public DbSet<PerfumeNote> PerfumeNotes => Set<PerfumeNote>();
+    public DbSet<StockAlert> StockAlerts => Set<StockAlert>();
+    public DbSet<AdminUser> AdminUsers => Set<AdminUser>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {

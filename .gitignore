@@ -20,8 +20,12 @@ build/
 Thumbs.db
 .DS_Store
 
+# Fotos subidas desde el panel (no se versionan)
+backend/src/YvjParfum.Api/wwwroot/uploads/*
+!backend/src/YvjParfum.Api/wwwroot/uploads/.gitkeep
 
-
-
-
-
+# Web (Next.js)
+node_modules/
+.next/
+web/.env.local
+next-env.d.ts

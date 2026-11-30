@@ -24,8 +24,7 @@ public record PerfumeRequest(
         ErrorMessage = "El precio debe ser mayor que cero.")]
     decimal Price,
 
-    [StringLength(500)]
-    [Url(ErrorMessage = "La dirección de la imagen no es válida.")]
+    [StringLength(500, ErrorMessage = "La dirección de la imagen es demasiado larga.")]
     string? ImageUrl,
 
     [Range(1, int.MaxValue, ErrorMessage = "Debes indicar la marca.")]
@@ -33,6 +32,9 @@ public record PerfumeRequest(
 
     [Range(1, int.MaxValue, ErrorMessage = "Debes indicar la categoría.")]
     int CategoryId,
+
+    [EnumDataType(typeof(Availability), ErrorMessage = "La disponibilidad no es válida.")]
+    Availability Availability,
 
     bool IsActive = true,
 

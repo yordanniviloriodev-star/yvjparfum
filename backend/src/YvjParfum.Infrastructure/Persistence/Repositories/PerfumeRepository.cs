@@ -32,6 +32,9 @@ public class PerfumeRepository(AppDbContext context) : IPerfumeRepository
         if (query.Gender is not null)
             perfumes = perfumes.Where(p => p.Gender == query.Gender);
 
+        if (query.Availability is not null)
+            perfumes = perfumes.Where(p => p.Availability == query.Availability);
+
         if (query.MinPrice is not null)
             perfumes = perfumes.Where(p => p.Price >= query.MinPrice);
 

@@ -1,9 +1,12 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
+using YvjParfum.Application.Auth;
 using YvjParfum.Application.Brands;
 using YvjParfum.Application.Categories;
 using YvjParfum.Application.FragranceNotes;
 using YvjParfum.Application.Perfumes;
+using YvjParfum.Application.StockAlerts;
+using YvjParfum.Infrastructure.Notifications;
 using YvjParfum.Infrastructure.Persistence;
 using YvjParfum.Infrastructure.Persistence.Repositories;
 using YvjParfum.Infrastructure.Persistence.Seed;
@@ -22,6 +25,9 @@ public static class DependencyInjection
         services.AddScoped<ICategoryRepository, CategoryRepository>();
         services.AddScoped<IFragranceNoteRepository, FragranceNoteRepository>();
         services.AddScoped<IPerfumeRepository, PerfumeRepository>();
+        services.AddScoped<IStockAlertRepository, StockAlertRepository>();
+        services.AddScoped<IAdminUserRepository, AdminUserRepository>();
+        services.AddScoped<IRestockNotifier, ManualRestockNotifier>();
 
         return services;
     }

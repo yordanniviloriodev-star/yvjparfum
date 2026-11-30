@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using YvjParfum.Application.FragranceNotes;
 
@@ -15,6 +16,7 @@ public class FragranceNotesController(FragranceNoteService fragranceNoteService)
     public async Task<ActionResult<FragranceNoteDto>> GetById(int id) =>
         Ok(await fragranceNoteService.GetByIdAsync(id));
 
+    [Authorize]
     [HttpPost]
     public async Task<ActionResult<FragranceNoteDto>> Create(FragranceNoteRequest request)
     {
@@ -23,10 +25,12 @@ public class FragranceNotesController(FragranceNoteService fragranceNoteService)
         return CreatedAtAction(nameof(GetById), new { id = note.Id }, note);
     }
 
+    [Authorize]
     [HttpPut("{id:int}")]
     public async Task<ActionResult<FragranceNoteDto>> Update(int id, FragranceNoteRequest request) =>
         Ok(await fragranceNoteService.UpdateAsync(id, request));
 
+    [Authorize]
     [HttpDelete("{id:int}")]
     public async Task<IActionResult> Delete(int id)
     {
