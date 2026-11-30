@@ -1,7 +1,16 @@
 # Logo de YVJPARFUM
 
-Coloca aquí el logo original con el nombre `logo.png`:
-- Formato cuadrado (por ejemplo 512 x 512 px), el círculo azul con la Y blanca.
-- Fondo transparente o del mismo azul del círculo.
+El isotipo oficial (la V con la Y y el punto) se tomó en formato vectorial del
+`Kit_de_marca_YVJPARFUM.pdf`. Ya no hace falta poner ningún `logo.png` aquí.
 
-La web lo usa en el encabezado y el pie de página. Si el archivo no existe, muestra un círculo con la Y como respaldo.
+| Archivo | Uso |
+|---|---|
+| `logo-mark-navy.svg` | Isotipo en azul primario #133C67 (fondos claros) |
+| `logo-mark-white.svg` | Isotipo en blanco (fondos azules u oscuros) |
+| `logo-mark-turquoise.svg` | Isotipo en turquesa #21E2EE (acentos) |
+
+En la web el logo se dibuja con el componente `src/components/LogoMark.tsx`,
+que toma el color del texto (`currentColor`): por eso cambia solo entre
+modo claro (azul) y modo oscuro (blanco).
+
+El ícono de la pestaña del navegador (favicon) está en `src/app/icon.svg`.

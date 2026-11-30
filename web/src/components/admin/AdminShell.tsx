@@ -12,6 +12,7 @@ import { buttonPrimary, container, input, label } from "@/lib/ui";
 const links = [
   { href: "/admin", label: "Perfumes" },
   { href: "/admin/avisos", label: "Avisos de reposición" },
+  { href: "/admin/importar", label: "Importar desde Excel" },
   { href: "/admin/catalogo", label: "Marcas, categorías y notas" },
 ];
 

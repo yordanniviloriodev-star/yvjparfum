@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { LogoMark } from "@/components/LogoMark";
 import { whatsappLink } from "@/lib/site";
 import { buttonOutline, buttonPrimary, container } from "@/lib/ui";
 
@@ -42,7 +43,7 @@ export default function AboutPage() {
         </div>
 
         <div className="grid place-items-center rounded-[2rem] bg-linear-to-br from-navy via-deep to-lilac/80 p-14 text-white" aria-hidden="true">
-          <span className="grid size-40 place-items-center rounded-full bg-navy font-display text-7xl font-bold ring-8 ring-turquoise/25">Y</span>
+          <LogoMark className="h-32 w-auto text-white drop-shadow-[0_12px_30px_rgba(33,226,238,0.25)]" />
           <p className="title-brand mt-8 text-sm tracking-[0.3em]">YVJPARFUM</p>
         </div>
       </div>

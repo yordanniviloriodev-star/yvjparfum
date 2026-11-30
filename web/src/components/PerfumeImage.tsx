@@ -1,4 +1,5 @@
 import { resolveImageUrl } from "@/lib/config";
+import { LogoMark } from "./LogoMark";
 
 interface Props {
   name: string;
@@ -21,13 +22,7 @@ export function PerfumeImage({ name, brandName, imageUrl }: Props) {
       role="img"
       aria-label={`${name} de ${brandName}`}
     >
-      <div className="flex flex-col items-center" aria-hidden="true">
-        <span className="h-3 w-7 rounded-t-md bg-turquoise/90" />
-        <span className="h-2 w-3 bg-white/40" />
-        <span className="grid h-20 w-16 place-items-center rounded-2xl border border-white/30 bg-white/10 font-display text-xl font-bold text-white">
-          Y
-        </span>
-      </div>
+      <LogoMark className="h-14 max-h-[45%] w-auto max-w-full text-white/90" />
       <span className="line-clamp-2 font-display text-xs uppercase tracking-wider text-white/90">{name}</span>
     </div>
   );

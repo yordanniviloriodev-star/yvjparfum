@@ -1,13 +1,29 @@
 # Videos de la portada
 
-La portada reproduce en orden estos archivos (si alguno falta, se salta):
+La portada reproduce en orden `hero-1.mp4`, `hero-2.mp4` y `hero-3.mp4` (si alguno falta, se salta).
 
-| Archivo | Clip de Mixkit |
+Los clips actuales vienen de **Pexels** (Licencia Pexels: uso comercial gratis, sin atribución
+obligatoria). Anota aquí el enlace de cada uno para tener el respaldo de la licencia:
+
+| Archivo | Enlace del clip en Pexels |
 | --- | --- |
-| `hero-1.mp4` | Couple trying different perfumes: https://mixkit.co/free-stock-video/couple-trying-different-perfumes-25336/ |
-| `hero-2.mp4` | Spraying a perfume sample: https://mixkit.co/free-stock-video/spraying-a-perfume-sample-21694/ |
-| `hero-3.mp4` | Woman smelling perfumes in the shop: https://mixkit.co/free-stock-video/woman-smelling-perfumes-in-the-shop-24161/ |
+| `hero-1.mp4` | (pega el enlace) |
+| `hero-2.mp4` | (pega el enlace) |
+| `hero-3.mp4` | (pega el enlace) |
 
-Licencia: Mixkit Video Free License (uso comercial, sin atribución obligatoria).
-Antes de usar un clip, confirma en su página que dice "Free License" y no "Restricted License".
-Descarga la versión 720p o 1080p para que la página cargue rápido.
+## Comprimir antes de publicar
+
+Una portada no necesita más de 2–4 MB por clip. Con ffmpeg (desde Git Bash, dentro de esta carpeta):
+
+```bash
+for f in hero-1 hero-2 hero-3; do
+  ffmpeg -i "$f.mp4" -an -vf "scale=-2:720" -c:v libx264 -preset veryfast -crf 28 -movflags +faststart "$f-web.mp4"
+done
+```
+
+- `-an` quita el audio (la portada va en silencio).
+- `scale=-2:720` lo deja en 720p.
+- `-crf 28` es la calidad: más alto = archivo más liviano.
+- `+faststart` permite que empiece a reproducirse antes de terminar de descargar.
+
+Revisa los `*-web.mp4` y, si se ven bien, reemplaza los originales con ellos.

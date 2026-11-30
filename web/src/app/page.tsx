@@ -1,11 +1,14 @@
 import { HeartHandshake, ShieldCheck, Sparkles, Truck } from "lucide-react";
+import { Fragment } from "react";
 import Link from "next/link";
 import { HeroSpotlight } from "@/components/hero/HeroSpotlight";
 import { HeroVideo } from "@/components/hero/HeroVideo";
 import { PerfumeMarquee } from "@/components/hero/PerfumeMarquee";
 import { RotatingWord } from "@/components/hero/RotatingWord";
+import { LogoMark } from "@/components/LogoMark";
 import { PerfumeCard } from "@/components/PerfumeCard";
 import { SectionHeading } from "@/components/SectionHeading";
+import { inicio } from "@/content/inicio";
 import { api } from "@/lib/api";
 import { site, whatsappLink } from "@/lib/site";
 import { buttonOutline, buttonPrimary, container } from "@/lib/ui";
@@ -13,12 +16,8 @@ import { buttonOutline, buttonPrimary, container } from "@/lib/ui";
 // La página se arma en cada visita para mostrar siempre los precios y la disponibilidad actuales.
 export const dynamic = "force-dynamic";
 
-const benefits = [
-  { icon: ShieldCheck, title: "100% originales", text: "Todos nuestros perfumes son originales." },
-  { icon: HeartHandshake, title: "Asesoría personalizada", text: "Te ayudamos a encontrar la fragancia que va contigo." },
-  { icon: Truck, title: "Entrega coordinada", text: "Acordamos la entrega por WhatsApp según tu ubicación." },
-  { icon: Sparkles, title: "Pagos flexibles", text: "Transferencia, efectivo contra entrega o tarjeta." },
-];
+// Cada palabra clave del archivo de textos se convierte en su icono.
+const benefitIcons = { original: ShieldCheck, asesoria: HeartHandshake, entrega: Truck, pagos: Sparkles };
 
 export default async function HomePage() {
   const [highlighted, exclusive, featured, comingSoon, categories] = await Promise.all([
@@ -51,25 +50,28 @@ export default async function HomePage() {
 
         <div className={`${container} grid gap-12 py-20 sm:py-24 lg:grid-cols-[1.2fr_1fr] lg:items-center`}>
           <div>
-            <p className="mb-4 animate-fade-up text-xs font-semibold uppercase tracking-[0.3em] text-turquoise">{site.slogan}</p>
+            <div className="mb-5 flex animate-fade-up items-center gap-3">
+              <LogoMark className="h-7 w-auto text-white" />
+              <p className="text-xs font-semibold uppercase tracking-[0.3em] text-turquoise">{site.slogan}</p>
+            </div>
             <h1 className="title-brand animate-fade-up text-4xl font-bold leading-tight [animation-delay:120ms] sm:text-5xl lg:text-6xl">
-              Encuentra la fragancia que refleja{" "}
-              <RotatingWord words={["tu historia", "tu estilo", "tu esencia", "tu momento"]} />
+              {inicio.hero.titulo}{" "}
+              <RotatingWord words={[...inicio.hero.palabrasQueRotan]} />
             </h1>
             <p className="mt-6 max-w-xl animate-fade-up text-lg text-white/80 [animation-delay:240ms]">
-              Perfumes originales árabes, de diseñador y nicho, con la asesoría que necesitas para elegir bien.
+              {inicio.hero.subtitulo}
             </p>
             <div className="mt-8 flex animate-fade-up flex-wrap gap-3 [animation-delay:360ms]">
               <Link href="/catalogo" className="inline-flex items-center rounded-full bg-turquoise px-7 py-3 text-sm font-semibold text-deep transition hover:scale-[1.03] hover:shadow-lg hover:shadow-turquoise/30">
-                Ver catálogo
+                {inicio.hero.botonCatalogo}
               </Link>
               <a
-                href={whatsappLink("¡Hola YVJPARFUM! Quisiera asesoría para elegir un perfume.")}
+                href={whatsappLink(inicio.hero.mensajeWhatsApp)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center rounded-full border border-white/40 px-7 py-3 text-sm font-semibold backdrop-blur transition hover:bg-white/10"
               >
-                Pedir asesoría
+                {inicio.hero.botonAsesoria}
               </a>
             </div>
           </div>
@@ -82,19 +84,35 @@ export default async function HomePage() {
 
       {/* ---------- Beneficios ---------- */}
       <section className={`${container} relative mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4`}>
-        {benefits.map(({ icon: Icon, title, text }) => (
+        {inicio.beneficios.map(({ icono, titulo: title, texto: text }) => {
+          const Icon = benefitIcons[icono];
+          return (
           <div key={title} className="rounded-3xl border border-border bg-background p-6 shadow-lg shadow-brand/5">
             <Icon className="size-7 text-accent" />
             <h2 className="mt-4 font-display text-sm font-semibold uppercase tracking-wide">{title}</h2>
             <p className="mt-2 text-sm text-muted">{text}</p>
           </div>
-        ))}
+          );
+        })}
+      </section>
+
+      {/* ---------- Lema de la marca: azul primario con palabras en blanco y turquesa, como en el kit ---------- */}
+      <section className="relative isolate mt-24 overflow-hidden bg-navy py-14 text-white">
+        <LogoMark className="absolute -right-10 top-1/2 -z-10 h-72 w-auto -translate-y-1/2 text-white/5" />
+        <p className={`${container} title-brand text-center text-xl leading-relaxed font-semibold sm:text-3xl`}>
+          {inicio.lema.map((palabra, i) => (
+            <Fragment key={palabra}>
+              <span className={i % 2 === 0 ? "text-white" : "text-turquoise"}>{palabra}</span>
+              {i < inicio.lema.length - 1 ? <span className="text-white/50">, </span> : <span className="text-white/50">.</span>}
+            </Fragment>
+          ))}
+        </p>
       </section>
 
       {/* ---------- Categorías ---------- */}
       {categories.length > 0 && (
         <section className={`${container} mt-24`}>
-          <SectionHeading eyebrow="Explora" title="Nuestras colecciones" />
+          <SectionHeading eyebrow={inicio.colecciones.antetitulo} title={inicio.colecciones.titulo} />
           <div className="grid gap-4 sm:grid-cols-3">
             {categories.map((category) => (
               <Link
@@ -115,8 +133,8 @@ export default async function HomePage() {
       {featured && featured.items.length > 0 && (
         <section className={`${container} mt-24`}>
           <div className="flex flex-wrap items-end justify-between gap-4">
-            <SectionHeading eyebrow="Novedades" title="Recién llegados" />
-            <Link href="/catalogo" className={`${buttonOutline} mb-8`}>Ver todo el catálogo</Link>
+            <SectionHeading eyebrow={inicio.novedades.antetitulo} title={inicio.novedades.titulo} />
+            <Link href="/catalogo" className={`${buttonOutline} mb-8`}>{inicio.novedades.boton}</Link>
           </div>
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {featured.items.map((perfume) => (
@@ -132,11 +150,11 @@ export default async function HomePage() {
           <div className={container}>
             <div className="flex flex-wrap items-end justify-between gap-4">
               <SectionHeading
-                eyebrow="Muy pronto"
-                title="Próximamente en el catálogo"
-                description="Estos perfumes llegarán pronto. Pide que te avisemos y sé de los primeros en tenerlos."
+                eyebrow={inicio.proximamente.antetitulo}
+                title={inicio.proximamente.titulo}
+                description={inicio.proximamente.descripcion}
               />
-              <Link href="/proximamente" className={`${buttonOutline} mb-8`}>Ver todos</Link>
+              <Link href="/proximamente" className={`${buttonOutline} mb-8`}>{inicio.proximamente.boton}</Link>
             </div>
             <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
               {comingSoon.items.map((perfume) => (
@@ -150,17 +168,17 @@ export default async function HomePage() {
       {/* ---------- Llamado a la asesoría ---------- */}
       <section className={`${container} mt-24`}>
         <div className="rounded-[2rem] bg-linear-to-r from-navy to-lilac p-10 text-white sm:p-14">
-          <h2 className="title-brand max-w-2xl text-2xl font-semibold sm:text-3xl">¿No sabes cuál elegir?</h2>
+          <h2 className="title-brand max-w-2xl text-2xl font-semibold sm:text-3xl">{inicio.llamado.titulo}</h2>
           <p className="mt-4 max-w-xl text-white/80">
-            Cuéntanos qué te gusta, para qué ocasión lo quieres y tu presupuesto. Te recomendamos opciones a tu medida.
+            {inicio.llamado.texto}
           </p>
           <a
-            href={whatsappLink("¡Hola YVJPARFUM! Quisiera asesoría para elegir un perfume.")}
+            href={whatsappLink(inicio.hero.mensajeWhatsApp)}
             target="_blank"
             rel="noopener noreferrer"
             className={`${buttonPrimary} mt-8 bg-white! text-deep!`}
           >
-            Hablar con un asesor
+            {inicio.llamado.boton}
           </a>
         </div>
       </section>
