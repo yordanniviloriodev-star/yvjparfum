@@ -37,7 +37,7 @@ export default function AdminPerfumesPage() {
   return (
     <div>
       <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
-        <p className="text-sm text-muted">Cambia el precio, la disponibilidad o si aparece en la portada, y pulsa Guardar. Para todo lo demás, usa Editar.</p>
+        <p className="text-sm text-muted">Cambia el precio, la disponibilidad o si aparece primero en el carrusel del inicio (Portada), y pulsa Guardar. Para todo lo demás, usa Editar.</p>
         <Link href="/admin/perfumes/nuevo" className={buttonPrimary}><Plus className="size-4" /> Nuevo perfume</Link>
       </div>
 

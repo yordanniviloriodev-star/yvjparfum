@@ -1,7 +1,6 @@
 import { HeartHandshake, ShieldCheck, Sparkles, Truck } from "lucide-react";
 import { Fragment } from "react";
 import Link from "next/link";
-import { HeroSpotlight } from "@/components/hero/HeroSpotlight";
 import { HeroVideo } from "@/components/hero/HeroVideo";
 import { PerfumeMarquee } from "@/components/hero/PerfumeMarquee";
 import { RotatingWord } from "@/components/hero/RotatingWord";
@@ -20,18 +19,29 @@ export const dynamic = "force-dynamic";
 const benefitIcons = { original: ShieldCheck, asesoria: HeartHandshake, entrega: Truck, pagos: Sparkles };
 
 export default async function HomePage() {
-  const [highlighted, exclusive, featured, comingSoon, categories] = await Promise.all([
-    // Los que marcaste como "Destacado en la portada" en el panel, del más caro al más económico.
-    api.perfumes({ availability: "Available", isFeatured: "true", sortBy: "PriceDesc", pageSize: "10" }).catch(() => null),
-    // Los más caros primero, solo los que se pueden pedir ya.
-    api.perfumes({ availability: "Available", sortBy: "PriceDesc", pageSize: "10" }).catch(() => null),
+  const { carrusel } = inicio;
+
+  const [highlighted, inRange, featured, comingSoon, categories] = await Promise.all([
+    // 1) Los que marcaste con "Portada" en el panel, del más caro al más económico.
+    api.perfumes({ availability: "Available", isFeatured: "true", sortBy: "PriceDesc", pageSize: String(carrusel.cantidad) }).catch(() => null),
+    // 2) Para completar: disponibles dentro del rango de precio de content/inicio.ts.
+    api
+      .perfumes({
+        availability: "Available",
+        minPrice: String(carrusel.precioMinimo),
+        maxPrice: String(carrusel.precioMaximo),
+        sortBy: "PriceDesc",
+        pageSize: String(carrusel.cantidad),
+      })
+      .catch(() => null),
     api.perfumes({ availability: "Available", sortBy: "Newest", pageSize: "4" }).catch(() => null),
     api.perfumes({ availability: "ComingSoon", pageSize: "4" }).catch(() => null),
     api.categories().catch(() => []),
   ]);
 
-  // Si todavía no hay destacados, la vitrina muestra los 5 más caros.
-  const spotlight = highlighted && highlighted.items.length > 0 ? highlighted.items : (exclusive?.items.slice(0, 5) ?? []);
+  // Carrusel: primero los de "Portada" y luego los del rango, sin repetir, hasta "cantidad".
+  const pinned = highlighted?.items ?? [];
+  const carouselItems = [...pinned, ...(inRange?.items ?? []).filter((p) => !pinned.some((x) => x.id === p.id))].slice(0, carrusel.cantidad);
 
   return (
     <>
@@ -48,8 +58,8 @@ export default async function HomePage() {
           <div className="absolute inset-0 bg-linear-to-t from-deep/80 via-transparent to-transparent" />
         </div>
 
-        <div className={`${container} grid gap-12 py-20 sm:py-24 lg:grid-cols-[1.2fr_1fr] lg:items-center`}>
-          <div>
+        <div className={`${container} py-24 sm:py-28 lg:py-32`}>
+          <div className="max-w-3xl">
             <div className="mb-5 flex animate-fade-up items-center gap-3">
               <LogoMark className="h-7 w-auto text-white" />
               <p className="text-xs font-semibold uppercase tracking-[0.3em] text-turquoise">{site.slogan}</p>
@@ -76,10 +86,9 @@ export default async function HomePage() {
             </div>
           </div>
 
-          <HeroSpotlight perfumes={spotlight} />
         </div>
 
-        {exclusive && <PerfumeMarquee perfumes={exclusive.items} />}
+        <PerfumeMarquee perfumes={carouselItems} secondsPerItem={carrusel.segundosPorPerfume} />
       </section>
 
       {/* ---------- Beneficios ---------- */}

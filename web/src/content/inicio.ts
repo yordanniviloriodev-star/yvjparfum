@@ -17,6 +17,16 @@ export const inicio = {
     mensajeWhatsApp: "¡Hola YVJPARFUM! Quisiera asesoría para elegir un perfume.",
   },
 
+  // ---------- Carrusel de perfumes (franja que se mueve debajo de la portada) ----------
+  // Primero salen los que marcaste con "Portada" en el panel (/admin).
+  // Después se completa con perfumes disponibles dentro de este rango de precio (del más caro al más económico).
+  carrusel: {
+    precioMinimo: 4500,
+    precioMaximo: 17000,
+    cantidad: 16, // cuántos perfumes muestra en total
+    segundosPorPerfume: 6, // velocidad: más segundos = más lento
+  },
+
   // ---------- Tarjetas de beneficios (debajo de la portada) ----------
   // "icono" puede ser: "original", "asesoria", "entrega" o "pagos".
   beneficios: [

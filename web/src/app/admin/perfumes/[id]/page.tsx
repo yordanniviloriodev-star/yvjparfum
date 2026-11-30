@@ -216,7 +216,7 @@ export default function PerfumeEditorPage() {
 
           <label className="flex items-center gap-3 sm:col-span-2">
             <input type="checkbox" checked={form.isFeatured} onChange={(e) => update("isFeatured", e.target.checked)} className="size-4 accent-[var(--accent)]" />
-            <span className="text-sm">Destacado en la portada (aparece en la vitrina «Los más exclusivos»)</span>
+            <span className="text-sm">Destacado en la portada (aparece primero en el carrusel de perfumes del inicio)</span>
           </label>
         </div>
       </div>

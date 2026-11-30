@@ -4,9 +4,10 @@ import type { PerfumeListItem } from "@/lib/types";
 import { OrderNowButton } from "../OrderNowButton";
 import { PerfumeImage } from "../PerfumeImage";
 
-// Franja en movimiento continuo con perfumes (del más caro al más económico).
+// Franja en movimiento continuo con perfumes, en el orden en que llegan.
 // Se pausa al pasar el mouse para que se pueda pulsar "Pedir ahora".
-export function PerfumeMarquee({ perfumes }: { perfumes: PerfumeListItem[] }) {
+// secondsPerItem controla la velocidad: la vuelta completa dura (cantidad de perfumes × segundos).
+export function PerfumeMarquee({ perfumes, secondsPerItem = 6 }: { perfumes: PerfumeListItem[]; secondsPerItem?: number }) {
   if (perfumes.length === 0) return null;
 
   // Se duplica la lista para que el movimiento sea un ciclo sin cortes.
@@ -17,7 +18,10 @@ export function PerfumeMarquee({ perfumes }: { perfumes: PerfumeListItem[] }) {
       <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-24 bg-linear-to-r from-deep to-transparent" />
       <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-24 bg-linear-to-l from-deep to-transparent" />
 
-      <ul className="flex w-max animate-marquee gap-4 group-hover:[animation-play-state:paused]">
+      <ul
+        className="flex w-max animate-marquee gap-4 group-hover:[animation-play-state:paused]"
+        style={{ animationDuration: `${perfumes.length * secondsPerItem}s` }}
+      >
         {loop.map((perfume, i) => (
           <li
             key={`${perfume.id}-${i}`}
