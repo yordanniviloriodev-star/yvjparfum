@@ -1,5 +1,9 @@
 import { HeartHandshake, ShieldCheck, Sparkles, Truck } from "lucide-react";
 import Link from "next/link";
+import { HeroSpotlight } from "@/components/hero/HeroSpotlight";
+import { HeroVideo } from "@/components/hero/HeroVideo";
+import { PerfumeMarquee } from "@/components/hero/PerfumeMarquee";
+import { RotatingWord } from "@/components/hero/RotatingWord";
 import { PerfumeCard } from "@/components/PerfumeCard";
 import { SectionHeading } from "@/components/SectionHeading";
 import { api } from "@/lib/api";
@@ -17,7 +21,9 @@ const benefits = [
 ];
 
 export default async function HomePage() {
-  const [featured, comingSoon, categories] = await Promise.all([
+  const [exclusive, featured, comingSoon, categories] = await Promise.all([
+    // Los más caros primero, solo los que se pueden pedir ya.
+    api.perfumes({ availability: "Available", sortBy: "PriceDesc", pageSize: "10" }).catch(() => null),
     api.perfumes({ availability: "Available", sortBy: "Newest", pageSize: "4" }).catch(() => null),
     api.perfumes({ availability: "ComingSoon", pageSize: "4" }).catch(() => null),
     api.categories().catch(() => []),
@@ -25,47 +31,53 @@ export default async function HomePage() {
 
   return (
     <>
-      {/* ---------- Portada ---------- */}
-      <section className="relative overflow-hidden bg-linear-to-br from-navy via-deep to-deep text-white">
-        <div className="pointer-events-none absolute -right-32 -top-32 size-[28rem] rounded-full bg-turquoise/20 blur-3xl" />
-        <div className="pointer-events-none absolute -bottom-40 left-10 size-[24rem] rounded-full bg-lilac/30 blur-3xl" />
+      {/* ---------- Portada con video ---------- */}
+      <section className="relative isolate overflow-hidden bg-deep text-white">
+        {/* Capa 1: fondo de color (se ve si el video no carga) */}
+        <div className="absolute inset-0 -z-20 bg-linear-to-br from-navy via-deep to-deep" />
+        <div className="pointer-events-none absolute -right-32 -top-32 -z-20 size-[28rem] rounded-full bg-turquoise/20 blur-3xl" />
 
-        <div className={`${container} relative grid gap-10 py-20 sm:py-28 lg:grid-cols-2 lg:items-center`}>
+        {/* Capa 2: video */}
+        <div className="absolute inset-0 -z-10">
+          <HeroVideo />
+          {/* Capa 3: degradado para que el texto siempre se lea sobre el video */}
+          <div className="absolute inset-0 bg-linear-to-r from-deep via-deep/85 to-deep/30" />
+          <div className="absolute inset-0 bg-linear-to-t from-deep via-transparent to-deep/40" />
+        </div>
+
+        <div className={`${container} grid gap-12 py-20 sm:py-24 lg:grid-cols-[1.2fr_1fr] lg:items-center`}>
           <div>
-            <p className="mb-4 text-xs font-semibold uppercase tracking-[0.3em] text-turquoise">{site.slogan}</p>
-            <h1 className="title-brand text-4xl font-bold leading-tight sm:text-5xl">
-              Encuentra la fragancia que cuenta tu historia
+            <p className="mb-4 animate-fade-up text-xs font-semibold uppercase tracking-[0.3em] text-turquoise">{site.slogan}</p>
+            <h1 className="title-brand animate-fade-up text-4xl font-bold leading-tight [animation-delay:120ms] sm:text-5xl lg:text-6xl">
+              Encuentra la fragancia que refleja{" "}
+              <RotatingWord words={["tu historia", "tu estilo", "tu esencia", "tu momento"]} />
             </h1>
-            <p className="mt-6 max-w-xl text-lg text-white/80">
+            <p className="mt-6 max-w-xl animate-fade-up text-lg text-white/80 [animation-delay:240ms]">
               Perfumes originales árabes, de diseñador y nicho, con la asesoría que necesitas para elegir bien.
             </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Link href="/catalogo" className="inline-flex items-center rounded-full bg-turquoise px-7 py-3 text-sm font-semibold text-deep transition hover:opacity-90">
+            <div className="mt-8 flex animate-fade-up flex-wrap gap-3 [animation-delay:360ms]">
+              <Link href="/catalogo" className="inline-flex items-center rounded-full bg-turquoise px-7 py-3 text-sm font-semibold text-deep transition hover:scale-[1.03] hover:shadow-lg hover:shadow-turquoise/30">
                 Ver catálogo
               </Link>
               <a
                 href={whatsappLink("¡Hola YVJPARFUM! Quisiera asesoría para elegir un perfume.")}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center rounded-full border border-white/40 px-7 py-3 text-sm font-semibold transition hover:bg-white/10"
+                className="inline-flex items-center rounded-full border border-white/40 px-7 py-3 text-sm font-semibold backdrop-blur transition hover:bg-white/10"
               >
                 Pedir asesoría
               </a>
             </div>
           </div>
 
-          <div className="hidden justify-center lg:flex" aria-hidden="true">
-            <div className="relative grid size-80 place-items-center rounded-full border border-white/15 bg-white/5">
-              <div className="grid size-56 place-items-center rounded-full bg-navy ring-8 ring-turquoise/20">
-                <span className="font-display text-8xl font-bold">Y</span>
-              </div>
-            </div>
-          </div>
+          {exclusive && <HeroSpotlight perfumes={exclusive.items.slice(0, 5)} />}
         </div>
+
+        {exclusive && <PerfumeMarquee perfumes={exclusive.items} />}
       </section>
 
       {/* ---------- Beneficios ---------- */}
-      <section className={`${container} -mt-10 relative grid gap-4 sm:grid-cols-2 lg:grid-cols-4`}>
+      <section className={`${container} relative mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4`}>
         {benefits.map(({ icon: Icon, title, text }) => (
           <div key={title} className="rounded-3xl border border-border bg-background p-6 shadow-lg shadow-brand/5">
             <Icon className="size-7 text-accent" />
