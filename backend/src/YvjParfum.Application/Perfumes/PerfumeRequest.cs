@@ -47,7 +47,12 @@ public record PerfumeRequest(
     string? Format = null,
 
     [MaxLength(8, ErrorMessage = "Un perfume puede tener como máximo 8 acordes.")]
-    List<string>? Accords = null);
+    List<string>? Accords = null,
+
+    // Precio anterior (para ofertas). Debe ser mayor que el precio actual; null = sin oferta.
+    decimal? PreviousPrice = null,
+
+    bool IsBestSeller = false);
 
 public record PerfumeNoteRequest(
     [Range(1, int.MaxValue, ErrorMessage = "Debes indicar la nota olfativa.")]

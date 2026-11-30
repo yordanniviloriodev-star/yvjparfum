@@ -13,6 +13,12 @@ public class PerfumeQuery
     public Availability? Availability { get; init; }
     public bool HideComingSoon { get; init; }
     public bool? IsFeatured { get; init; }
+
+    // ?isBestSeller=true → solo los "Favoritos de los clientes".
+    public bool? IsBestSeller { get; init; }
+
+    // ?onSale=true → solo los que tienen precio anterior (en oferta).
+    public bool OnSale { get; init; }
     public decimal? MinPrice { get; init; }
     public decimal? MaxPrice { get; init; }
     public bool IncludeInactive { get; init; }

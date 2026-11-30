@@ -41,6 +41,18 @@ export const inicio = {
   lema: ["Asesoría", "Inspiración", "Guía", "Estilo de vida", "Comunidad", "Referencia"],
 
   // ---------- Títulos de las secciones ----------
+  ofertas: {
+    antetitulo: "Por tiempo limitado",
+    titulo: "Ofertas especiales",
+    descripcion: "Precios especiales en fragancias seleccionadas.",
+    boton: "Ver todas las ofertas",
+  },
+  favoritos: {
+    antetitulo: "Los más pedidos",
+    titulo: "Favoritos de los clientes",
+    descripcion: "Las fragancias que más eligen nuestros clientes.",
+  },
+  testimonios: { antetitulo: "Opiniones reales", titulo: "Lo que dicen nuestros clientes" },
   colecciones: { antetitulo: "Explora", titulo: "Nuestras colecciones" },
   novedades: { antetitulo: "Novedades", titulo: "Recién llegados", boton: "Ver todo el catálogo" },
   proximamente: {

@@ -33,3 +33,4 @@ next-env.d.ts
 # Registro del script de carga del catalogo
 backend/cargar-catalogo.log
 backend/iniciar-api.log
+backend/actualizar-base.log

@@ -37,7 +37,7 @@ export default function AdminPerfumesPage() {
   return (
     <div>
       <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
-        <p className="text-sm text-muted">Cambia el precio, la disponibilidad o si aparece primero en el carrusel del inicio (Portada), y pulsa Guardar. Para todo lo demás, usa Editar.</p>
+        <p className="text-sm text-muted">Cambia el precio, el precio antes (para ofertas), la disponibilidad, «Portada» (sale primero en el carrusel del inicio) o «Favorito» (sección Favoritos de los clientes), y pulsa Guardar. Para todo lo demás, usa Editar.</p>
         <Link href="/admin/perfumes/nuevo" className={buttonPrimary}><Plus className="size-4" /> Nuevo perfume</Link>
       </div>
 
@@ -62,13 +62,15 @@ export default function AdminPerfumesPage() {
 
       {perfumes && (
         <div className="overflow-x-auto rounded-3xl border border-border">
-          <table className="w-full min-w-[860px] text-sm">
+          <table className="w-full min-w-[1100px] text-sm">
             <thead className="bg-surface text-left text-xs uppercase tracking-wider text-muted">
               <tr>
                 <th className="p-4">Perfume</th>
                 <th className="p-4">Precio (RD$)</th>
+                <th className="p-4">Precio antes</th>
                 <th className="p-4">Disponibilidad</th>
                 <th className="p-4">Portada</th>
+                <th className="p-4">Favorito</th>
                 <th className="p-4">Estado</th>
                 <th className="p-4 text-right">Acciones</th>
               </tr>
@@ -99,19 +101,46 @@ function PerfumeRow({ perfume }: { perfume: PerfumeListItem }) {
   const [availability, setAvailability] = useState<Availability>(perfume.availability);
   // Los últimos valores guardados, para saber si hay cambios pendientes.
   const [featured, setFeatured] = useState(perfume.isFeatured);
-  const [saved, setSaved] = useState({ price: perfume.price, availability: perfume.availability, featured: perfume.isFeatured });
+  const [bestSeller, setBestSeller] = useState(perfume.isBestSeller);
+  const [previousPrice, setPreviousPrice] = useState(perfume.previousPrice ? String(perfume.previousPrice) : "");
+  const [saved, setSaved] = useState({
+    price: perfume.price,
+    availability: perfume.availability,
+    featured: perfume.isFeatured,
+    bestSeller: perfume.isBestSeller,
+    previousPrice: perfume.previousPrice,
+  });
   const [status, setStatus] = useState<"idle" | "saving" | "saved" | "error">("idle");
   const [message, setMessage] = useState("");
 
-  const changed = Number(price) !== saved.price || availability !== saved.availability || featured !== saved.featured;
+  const previousPriceValue = previousPrice ? Number(previousPrice) : null;
+  const changed =
+    Number(price) !== saved.price ||
+    availability !== saved.availability ||
+    featured !== saved.featured ||
+    bestSeller !== saved.bestSeller ||
+    previousPriceValue !== saved.previousPrice;
 
   async function save() {
     setStatus("saving");
     try {
       // Se lee el perfume completo para no perder sus notas ni su descripción al guardar.
       const detail = await adminApi.perfume(perfume.id);
-      const updated = await adminApi.savePerfume(perfume.id, { ...toPerfumeInput(detail), price: Number(price), availability, isFeatured: featured });
-      setSaved({ price: updated.price, availability: updated.availability, featured: updated.isFeatured });
+      const updated = await adminApi.savePerfume(perfume.id, {
+        ...toPerfumeInput(detail),
+        price: Number(price),
+        previousPrice: previousPriceValue,
+        availability,
+        isFeatured: featured,
+        isBestSeller: bestSeller,
+      });
+      setSaved({
+        price: updated.price,
+        availability: updated.availability,
+        featured: updated.isFeatured,
+        bestSeller: updated.isBestSeller,
+        previousPrice: updated.previousPrice,
+      });
       setStatus("saved");
       setMessage(
         detail.availability !== "Available" && updated.availability === "Available"
@@ -141,6 +170,18 @@ function PerfumeRow({ perfume }: { perfume: PerfumeListItem }) {
         <input type="number" min="1" step="50" value={price} onChange={(e) => setPrice(e.target.value)} className={`${input} w-28`} aria-label={`Precio de ${perfume.name}`} />
       </td>
       <td className="p-4">
+        <input
+          type="number"
+          min="1"
+          step="50"
+          value={previousPrice}
+          onChange={(e) => setPreviousPrice(e.target.value)}
+          placeholder="—"
+          className={`${input} w-28`}
+          aria-label={`Precio antes de ${perfume.name} (déjalo vacío si no está en oferta)`}
+        />
+      </td>
+      <td className="p-4">
         <select value={availability} onChange={(e) => setAvailability(e.target.value as Availability)} className={`${input} w-40`} aria-label={`Disponibilidad de ${perfume.name}`}>
           {(Object.keys(availabilityLabel) as Availability[]).map((value) => (
             <option key={value} value={value}>{availabilityLabel[value]}</option>
@@ -154,6 +195,15 @@ function PerfumeRow({ perfume }: { perfume: PerfumeListItem }) {
           onChange={(e) => setFeatured(e.target.checked)}
           className="size-4 accent-[var(--accent)]"
           aria-label={`Mostrar ${perfume.name} en la portada`}
+        />
+      </td>
+      <td className="p-4 text-center">
+        <input
+          type="checkbox"
+          checked={bestSeller}
+          onChange={(e) => setBestSeller(e.target.checked)}
+          className="size-4 accent-[var(--accent)]"
+          aria-label={`Mostrar ${perfume.name} en Favoritos de los clientes`}
         />
       </td>
       <td className="p-4">

@@ -18,7 +18,9 @@ public record PerfumeListItemDto(
     Availability Availability,
     bool IsFeatured,
     string? Format,
-    IReadOnlyList<string> Accords);
+    IReadOnlyList<string> Accords,
+    decimal? PreviousPrice,
+    bool IsBestSeller);
 
 public record PerfumeNoteDto(int FragranceNoteId, string Name, NoteLevel Level);
 
@@ -40,6 +42,8 @@ public record PerfumeDetailDto(
     bool IsFeatured,
     string? Format,
     IReadOnlyList<string> Accords,
+    decimal? PreviousPrice,
+    bool IsBestSeller,
     IReadOnlyList<PerfumeNoteDto> Notes);
 
 // Un acorde y cuántos perfumes activos lo tienen (para los filtros del catálogo).

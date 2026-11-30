@@ -26,6 +26,8 @@ export interface PerfumeListItem {
   isFeatured: boolean;
   format: string | null; // "Set de regalo", "Body Mist", "Tester"...
   accords: string[]; // ["Amaderado", "Ambarado", ...]
+  previousPrice: number | null; // precio anterior si está en oferta
+  isBestSeller: boolean; // "Favoritos de los clientes"
 }
 
 export interface AccordCount {

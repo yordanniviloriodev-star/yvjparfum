@@ -14,6 +14,7 @@ export const CSV_COLUMNS = [
   "genero",
   "ml",
   "precio",
+  "precio_antes",
   "formato",
   "acordes",
   "disponibilidad",
@@ -30,6 +31,7 @@ export interface ImportRow {
   gender: Gender;
   sizeMl: number | null;
   price: number;
+  previousPrice: number | null;
   format: string | null;
   accords: string[];
   availability: Availability;
@@ -129,6 +131,10 @@ export function parseCatalogCsv(text: string): ImportRow[] {
     const price = parsePrice(get("precio"));
     if (!Number.isFinite(price) || price <= 0) errors.push(`Precio "${get("precio")}" no válido`);
 
+    const previousPrice = get("precio_antes") ? parsePrice(get("precio_antes")) : null;
+    if (previousPrice !== null && (!Number.isFinite(previousPrice) || previousPrice <= price))
+      errors.push(`Precio antes "${get("precio_antes")}" debe ser mayor que el precio`);
+
     const availability = availabilities[normalize(get("disponibilidad"))];
     if (!availability) errors.push(`Disponibilidad "${get("disponibilidad")}" no válida (Disponible, Agotado o Próximamente)`);
 
@@ -143,6 +149,7 @@ export function parseCatalogCsv(text: string): ImportRow[] {
       gender: gender ?? "Unisex",
       sizeMl,
       price,
+      previousPrice,
       format: get("formato") || null,
       // "Amaderado, Ambarado" → ["Amaderado", "Ambarado"]. Se usa "/" o "|" si el archivo ya separa con comas.
       accords: get("acordes").split(/[,|/]/).map((a) => a.trim()).filter(Boolean),

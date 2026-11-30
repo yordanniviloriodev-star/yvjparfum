@@ -97,6 +97,8 @@ export default function AdminImportPage() {
               isFeatured: row.isFeatured,
               format: row.format,
               accords: row.accords,
+              previousPrice: row.previousPrice,
+              isBestSeller: false,
               notes: [],
             });
             existingKeys.add(key); // por si el archivo trae el mismo perfume dos veces
@@ -136,7 +138,7 @@ export default function AdminImportPage() {
         </ol>
         <p className="mt-3 text-xs text-muted">
           Género: Masculino, Femenino o Unisex · Formato: Set de regalo, Body Mist, Tester, Mini… (vacío = frasco normal) ·
-          Acordes: separados por coma, ej. &quot;Amaderado, Ambarado&quot; · Disponibilidad: Disponible, Agotado o Próximamente · Destacado: escribe
+          Acordes: separados por coma, ej. &quot;Amaderado, Ambarado&quot; · Precio antes: solo si está en oferta (mayor que el precio) · Disponibilidad: Disponible, Agotado o Próximamente · Destacado: escribe
           &quot;si&quot; para que salga en la portada · Imagen: enlace https a la foto oficial (o súbela luego desde el editor).
         </p>
         <div className="mt-6 flex flex-wrap gap-3">

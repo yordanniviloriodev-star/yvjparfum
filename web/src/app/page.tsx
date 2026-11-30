@@ -6,12 +6,15 @@ import { PerfumeMarquee } from "@/components/hero/PerfumeMarquee";
 import { RotatingWord } from "@/components/hero/RotatingWord";
 import { LogoMark } from "@/components/LogoMark";
 import { FragranceFinder } from "@/components/FragranceFinder";
+import { InstagramFeed } from "@/components/InstagramFeed";
+import { Testimonials } from "@/components/Testimonials";
 import { PerfumeCard } from "@/components/PerfumeCard";
 import { SpecialOrderForm } from "@/components/SpecialOrderForm";
 import { SectionHeading } from "@/components/SectionHeading";
 import { inicio } from "@/content/inicio";
 import { api } from "@/lib/api";
 import { sortCategories } from "@/lib/occasions";
+import { testimonios } from "@/content/testimonios";
 import { site, whatsappLink } from "@/lib/site";
 import { buttonOutline, buttonPrimary, container } from "@/lib/ui";
 
@@ -24,7 +27,7 @@ const benefitIcons = { original: ShieldCheck, asesoria: HeartHandshake, entrega:
 export default async function HomePage() {
   const { carrusel } = inicio;
 
-  const [highlighted, inRange, featured, comingSoon, categories] = await Promise.all([
+  const [highlighted, inRange, featured, comingSoon, categories, onSale, bestSellers] = await Promise.all([
     // 1) Los que marcaste con "Portada" en el panel, del más caro al más económico.
     api.perfumes({ availability: "Available", isFeatured: "true", sortBy: "PriceDesc", pageSize: String(carrusel.cantidad) }).catch(() => null),
     // 2) Para completar: disponibles dentro del rango de precio de content/inicio.ts.
@@ -40,6 +43,10 @@ export default async function HomePage() {
     api.perfumes({ availability: "Available", sortBy: "Newest", pageSize: "4" }).catch(() => null),
     api.perfumes({ availability: "ComingSoon", pageSize: "4" }).catch(() => null),
     api.categories().catch(() => []),
+    // Ofertas: los que tienen "precio antes" en el panel.
+    api.perfumes({ availability: "Available", onSale: "true", sortBy: "PriceDesc", pageSize: "8" }).catch(() => null),
+    // Favoritos de los clientes: los que marcaste con «Favorito» en el panel.
+    api.perfumes({ availability: "Available", isBestSeller: "true", sortBy: "PriceDesc", pageSize: "8" }).catch(() => null),
   ]);
 
   // Carrusel: primero los de "Portada" y luego los del rango, sin repetir, hasta "cantidad".
@@ -126,6 +133,33 @@ export default async function HomePage() {
         </p>
       </section>
 
+      {/* ---------- Ofertas (solo aparece si hay perfumes con "precio antes") ---------- */}
+      {onSale && onSale.items.length > 0 && (
+        <section className={`${container} mt-24`}>
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <SectionHeading eyebrow={inicio.ofertas.antetitulo} title={inicio.ofertas.titulo} description={inicio.ofertas.descripcion} />
+            <Link href="/catalogo?onSale=true" className={`${buttonOutline} mb-8`}>{inicio.ofertas.boton}</Link>
+          </div>
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {onSale.items.map((perfume) => (
+              <PerfumeCard key={perfume.id} perfume={perfume} />
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* ---------- Favoritos de los clientes (los marcas con «Favorito» en el panel) ---------- */}
+      {bestSellers && bestSellers.items.length > 0 && (
+        <section className={`${container} mt-24`}>
+          <SectionHeading eyebrow={inicio.favoritos.antetitulo} title={inicio.favoritos.titulo} description={inicio.favoritos.descripcion} />
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {bestSellers.items.map((perfume) => (
+              <PerfumeCard key={perfume.id} perfume={perfume} />
+            ))}
+          </div>
+        </section>
+      )}
+
       {/* ---------- Categorías ---------- */}
       {categories.length > 0 && (
         <section className={`${container} mt-24`}>
@@ -181,6 +215,19 @@ export default async function HomePage() {
           </div>
         </section>
       )}
+
+      {/* ---------- Testimonios (content/testimonios.ts; solo aparece si hay alguno) ---------- */}
+      {testimonios.length > 0 && (
+        <section className={`${container} mt-24`}>
+          <SectionHeading eyebrow={inicio.testimonios.antetitulo} title={inicio.testimonios.titulo} />
+          <Testimonials />
+        </section>
+      )}
+
+      {/* ---------- Instagram ---------- */}
+      <section className={`${container} mt-24`}>
+        <InstagramFeed />
+      </section>
 
       {/* ---------- Encargos: el perfume que no está en el catálogo ---------- */}
       <section className={`${container} mt-24`}>

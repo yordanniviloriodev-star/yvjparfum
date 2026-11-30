@@ -23,6 +23,8 @@ const emptyPerfume: PerfumeInput = {
   availability: "Available",
   isActive: true,
   isFeatured: false,
+  isBestSeller: false,
+  previousPrice: null,
   format: null,
   accords: [],
   notes: [],
@@ -198,6 +200,19 @@ export default function PerfumeEditorPage() {
           </label>
 
           <label>
+            <span className={label}>Precio antes (RD$) — solo si está en oferta</span>
+            <input
+              type="number"
+              min={1}
+              step={50}
+              value={form.previousPrice ?? ""}
+              onChange={(e) => update("previousPrice", e.target.value ? Number(e.target.value) : null)}
+              placeholder="Vacío = sin oferta"
+              className={input}
+            />
+          </label>
+
+          <label>
             <span className={label}>Disponibilidad</span>
             <select value={form.availability} onChange={(e) => update("availability", e.target.value as Availability)} className={input}>
               {(Object.keys(availabilityLabel) as Availability[]).map((a) => <option key={a} value={a}>{availabilityLabel[a]}</option>)}
@@ -217,6 +232,11 @@ export default function PerfumeEditorPage() {
           <label className="flex items-center gap-3 sm:col-span-2">
             <input type="checkbox" checked={form.isFeatured} onChange={(e) => update("isFeatured", e.target.checked)} className="size-4 accent-[var(--accent)]" />
             <span className="text-sm">Destacado en la portada (aparece primero en el carrusel de perfumes del inicio)</span>
+          </label>
+
+          <label className="flex items-center gap-3 sm:col-span-2">
+            <input type="checkbox" checked={form.isBestSeller} onChange={(e) => update("isBestSeller", e.target.checked)} className="size-4 accent-[var(--accent)]" />
+            <span className="text-sm">Favorito de los clientes (aparece en la sección «Favoritos de los clientes» del inicio)</span>
           </label>
         </div>
       </div>

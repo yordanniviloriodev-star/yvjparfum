@@ -1,9 +1,11 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { formatPrice, genderLabel, sizeLabel } from "@/lib/format";
+import { genderLabel } from "@/lib/format";
 import type { PerfumeListItem } from "@/lib/types";
 import { AddToCartButton } from "./AddToCartButton";
 import { AvailabilityBadge } from "./AvailabilityBadge";
+import { FavoriteButton } from "./FavoriteButton";
+import { PriceTag, SaleBadge } from "./PriceTag";
 import { PerfumeImage } from "./PerfumeImage";
 
 export function PerfumeCard({ perfume, children }: { perfume: PerfumeListItem; children?: ReactNode }) {
@@ -11,17 +13,29 @@ export function PerfumeCard({ perfume, children }: { perfume: PerfumeListItem; c
 
   return (
     <article className="group flex flex-col overflow-hidden rounded-3xl border border-border bg-background transition hover:-translate-y-1 hover:shadow-xl hover:shadow-brand/10">
-      <Link href={href} className="relative block aspect-square overflow-hidden bg-surface">
-        <PerfumeImage name={perfume.name} brandName={perfume.brandName} imageUrl={perfume.imageUrl} />
-        {perfume.availability !== "Available" && (
-          <AvailabilityBadge availability={perfume.availability} className="absolute left-3 top-3" />
-        )}
-        {perfume.format && (
-          <span className="absolute right-3 top-3 rounded-full bg-lilac px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-white">
-            {perfume.format}
-          </span>
-        )}
-      </Link>
+      <div className="relative">
+        <Link href={href} className="block aspect-square overflow-hidden bg-surface">
+          <PerfumeImage name={perfume.name} brandName={perfume.brandName} imageUrl={perfume.imageUrl} />
+        </Link>
+
+        {/* Insignias en la esquina: disponibilidad, oferta, favorito de los clientes y presentación */}
+        <div className="pointer-events-none absolute left-3 top-3 flex flex-col items-start gap-1.5">
+          {perfume.availability !== "Available" && <AvailabilityBadge availability={perfume.availability} />}
+          <SaleBadge perfume={perfume} />
+          {perfume.isBestSeller && (
+            <span className="rounded-full bg-turquoise px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-deep">
+              ★ Favorito
+            </span>
+          )}
+          {perfume.format && (
+            <span className="rounded-full bg-navy px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-white">
+              {perfume.format}
+            </span>
+          )}
+        </div>
+
+        <FavoriteButton perfume={perfume} className="absolute right-3 top-3" />
+      </div>
 
       <div className="flex flex-1 flex-col gap-1 p-5">
         <p className="text-xs font-semibold uppercase tracking-widest text-accent">{perfume.brandName}</p>
@@ -38,7 +52,7 @@ export function PerfumeCard({ perfume, children }: { perfume: PerfumeListItem; c
         )}
 
         <div className="mt-auto flex items-center justify-between gap-3 pt-4">
-          <span className="text-lg font-bold">{formatPrice(perfume.price)}</span>
+          <PriceTag perfume={perfume} />
           {perfume.availability === "Available" ? (
             <AddToCartButton perfume={perfume} compact />
           ) : (

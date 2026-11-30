@@ -3,13 +3,17 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ApiUnavailable } from "@/components/ApiUnavailable";
 import { AvailabilityBadge } from "@/components/AvailabilityBadge";
+import { FavoriteButton } from "@/components/FavoriteButton";
 import { PerfumeCard } from "@/components/PerfumeCard";
+import { PriceTag, SaleBadge } from "@/components/PriceTag";
 import { PerfumeImage } from "@/components/PerfumeImage";
 import { PurchaseBox } from "@/components/PurchaseBox";
 import { StockAlertForm } from "@/components/StockAlertForm";
 import { api, ApiError } from "@/lib/api";
 import { formatPrice, genderLabel, noteLevelLabel, sizeLabel } from "@/lib/format";
-import type { NoteLevel, PerfumeDetail } from "@/lib/types";
+import { resolveImageUrl } from "@/lib/config";
+import { site } from "@/lib/site";
+import type { NoteLevel, PerfumeDetail, PerfumeListItem } from "@/lib/types";
 import { container } from "@/lib/ui";
 
 type Params = Promise<{ id: string }>;
@@ -21,9 +25,21 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
 
   try {
     const perfume = await api.perfume(id);
+    const title = `${perfume.name} de ${perfume.brandName} — ${formatPrice(perfume.price)}`;
+    const description = [
+      `${perfume.name} de ${perfume.brandName} (${sizeLabel(perfume)}), perfume original ${perfume.categoryName.toLowerCase()} en República Dominicana.`,
+      perfume.accords.length > 0 ? `Acordes: ${perfume.accords.join(", ")}.` : "",
+      perfume.description ?? "",
+    ]
+      .filter(Boolean)
+      .join(" ")
+      .slice(0, 300);
+
     return {
-      title: `${perfume.name} de ${perfume.brandName}`,
-      description: perfume.description ?? `${perfume.name} de ${perfume.brandName}, ${sizeLabel(perfume)}.`,
+      title,
+      description,
+      alternates: { canonical: `/perfume/${perfume.id}` },
+      openGraph: { title, description, type: "website", url: `/perfume/${perfume.id}` },
     };
   } catch {
     return { title: "Perfume" };
@@ -44,13 +60,38 @@ export default async function PerfumePage({ params }: { params: Params }) {
 
   if (!perfume.isActive) notFound();
 
-  const related = await api
-    .perfumes({ categoryId: String(perfume.categoryId), pageSize: "5", hideComingSoon: "true" })
-    .then((result) => result.items.filter((p) => p.id !== perfume.id).slice(0, 4))
-    .catch(() => []);
+  // "Combina con tu estilo": perfumes que comparten acordes con este.
+  // Se piden los que tengan al menos uno de sus acordes y se ordenan por cuántos comparten.
+  const related = await findSimilar(perfume);
+
+  // Datos de producto para Google (JSON-LD de schema.org): nombre, foto, marca, precio y disponibilidad.
+  const image = resolveImageUrl(perfume.imageUrl);
+  const productJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name: perfume.name,
+    brand: { "@type": "Brand", name: perfume.brandName },
+    category: perfume.categoryName,
+    description: perfume.description ?? `${perfume.name} de ${perfume.brandName}`,
+    ...(image ? { image: [image] } : {}),
+    offers: {
+      "@type": "Offer",
+      url: `${site.url}/perfume/${perfume.id}`,
+      priceCurrency: "DOP",
+      price: perfume.price,
+      itemCondition: "https://schema.org/NewCondition",
+      availability:
+        perfume.availability === "Available"
+          ? "https://schema.org/InStock"
+          : perfume.availability === "ComingSoon"
+            ? "https://schema.org/PreOrder"
+            : "https://schema.org/OutOfStock",
+    },
+  };
 
   return (
     <div className={`${container} py-10`}>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(productJsonLd).replace(/</g, "\\u003c") }} />
       <nav className="mb-8 text-sm text-muted" aria-label="Ruta">
         <Link href="/catalogo" className="hover:text-accent">Catálogo</Link>
         <span className="mx-2">/</span>
@@ -66,17 +107,22 @@ export default async function PerfumePage({ params }: { params: Params }) {
 
         <div>
           <p className="text-sm font-semibold uppercase tracking-[0.25em] text-accent">{perfume.brandName}</p>
-          <h1 className="title-brand mt-2 text-3xl font-semibold sm:text-4xl">{perfume.name}</h1>
+          <div className="mt-2 flex items-start justify-between gap-4">
+            <h1 className="title-brand text-3xl font-semibold sm:text-4xl">{perfume.name}</h1>
+            <FavoriteButton perfume={perfume} className="shrink-0 border border-border" />
+          </div>
 
           <div className="mt-4 flex flex-wrap gap-2 text-sm">
             <AvailabilityBadge availability={perfume.availability} />
+            <SaleBadge perfume={perfume} className="py-1.5 text-xs" />
+            {perfume.isBestSeller && <span className="rounded-full bg-turquoise px-3 py-1 font-semibold text-deep">★ Favorito de los clientes</span>}
             {perfume.sizeMl && <span className="rounded-full bg-surface px-3 py-1">{perfume.sizeMl} ml</span>}
             {perfume.format && <span className="rounded-full bg-lilac px-3 py-1 text-white">{perfume.format}</span>}
             <span className="rounded-full bg-surface px-3 py-1">{genderLabel[perfume.gender]}</span>
             <span className="rounded-full bg-surface px-3 py-1">{perfume.categoryName}</span>
           </div>
 
-          <p className="mt-6 text-3xl font-bold">{formatPrice(perfume.price)}</p>
+          <div className="mt-6"><PriceTag perfume={perfume} size="lg" /></div>
 
           {perfume.accords.length > 0 && (
             <div className="mt-6">
@@ -144,7 +190,8 @@ export default async function PerfumePage({ params }: { params: Params }) {
 
       {related.length > 0 && (
         <section className="mt-20">
-          <h2 className="title-brand mb-6 text-2xl font-semibold">También te puede gustar</h2>
+          <h2 className="title-brand text-2xl font-semibold">Combina con tu estilo</h2>
+          <p className="mb-6 mt-2 text-sm text-muted">Perfumes con acordes parecidos a {perfume.name}.</p>
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {related.map((p) => (
               <PerfumeCard key={p.id} perfume={p} />
@@ -154,4 +201,29 @@ export default async function PerfumePage({ params }: { params: Params }) {
       )}
     </div>
   );
+}
+
+// Busca perfumes parecidos: comparten acordes y, si es posible, el mismo público (o unisex).
+async function findSimilar(perfume: PerfumeDetail): Promise<PerfumeListItem[]> {
+  const params: Record<string, string> = { pageSize: "60", hideComingSoon: "true", availability: "Available" };
+  if (perfume.accords.length > 0) params.accord = perfume.accords.join(",");
+  else params.categoryId = String(perfume.categoryId);
+
+  try {
+    const { items } = await api.perfumes(params);
+    return items
+      .filter((p) => p.id !== perfume.id)
+      .map((p) => ({
+        p,
+        score:
+          p.accords.filter((a) => perfume.accords.includes(a)).length * 2 +
+          (p.gender === perfume.gender ? 1 : 0) +
+          (p.categoryId === perfume.categoryId ? 0.5 : 0),
+      }))
+      .sort((a, b) => b.score - a.score || a.p.price - b.p.price)
+      .slice(0, 4)
+      .map(({ p }) => p);
+  } catch {
+    return [];
+  }
 }

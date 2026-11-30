@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   description: "Perfumes originales nicho, de diseñador y árabes. Busca por nombre, para ella o para él, ocasión, marca y precio.",
 };
 
-const FILTER_KEYS = ["search", "categoryId", "brandId", "gender", "ocasion", "accord", "format", "availability", "sortBy", "minPrice", "maxPrice", "page"];
+const FILTER_KEYS = ["search", "categoryId", "brandId", "gender", "ocasion", "accord", "format", "availability", "onSale", "sortBy", "minPrice", "maxPrice", "page"];
 
 type SearchParams = Promise<Record<string, string | string[] | undefined>>;
 

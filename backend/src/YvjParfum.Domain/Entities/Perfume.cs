@@ -18,6 +18,13 @@ public class Perfume : BaseEntity
     // Si es true, el perfume aparece en la vitrina de la portada.
     public bool IsFeatured { get; set; }
 
+    // Si es true, aparece en la sección "Favoritos de los clientes" (los más vendidos).
+    public bool IsBestSeller { get; set; }
+
+    // Precio anterior para mostrar una oferta: se tacha y se calcula el % de descuento.
+    // Vacío (null) = el perfume no está en oferta.
+    public decimal? PreviousPrice { get; set; }
+
     // Presentación especial: "Set de regalo", "Body Mist", "Tester", "Mini"... Vacío = frasco normal.
     public string? Format { get; set; }
 

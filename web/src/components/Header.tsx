@@ -1,11 +1,12 @@
 "use client";
 
-import { Menu, ShoppingBag, X } from "lucide-react";
+import { Heart, Menu, ShoppingBag, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { container } from "@/lib/ui";
 import { useCart } from "./CartProvider";
+import { useFavorites } from "./FavoritesProvider";
 import { Logo } from "./Logo";
 import { ThemeToggle } from "./ThemeToggle";
 
@@ -13,7 +14,8 @@ const links = [
   { href: "/", label: "Inicio" },
   { href: "/catalogo", label: "Catálogo" },
   { href: "/proximamente", label: "Próximamente" },
-  { href: "/sobre", label: "Sobre YVJPARFUM" },
+  { href: "/como-comprar", label: "Cómo comprar" },
+  { href: "/sobre", label: "Nosotros" },
   { href: "/preguntas-frecuentes", label: "Preguntas" },
   { href: "/contacto", label: "Contacto" },
 ];
@@ -21,6 +23,7 @@ const links = [
 export function Header() {
   const pathname = usePathname();
   const { count, ready } = useCart();
+  const favorites = useFavorites();
   const [open, setOpen] = useState(false);
 
   const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
@@ -46,6 +49,20 @@ export function Header() {
 
         <div className="flex items-center gap-2">
           <ThemeToggle />
+
+          <Link
+            href="/favoritos"
+            aria-label={`Favoritos, ${favorites.items.length} guardados`}
+            className="relative grid size-10 place-items-center rounded-full border border-border transition hover:border-accent hover:text-accent"
+            onClick={() => setOpen(false)}
+          >
+            <Heart className="size-5" />
+            {favorites.ready && favorites.items.length > 0 && (
+              <span className="absolute -right-1 -top-1 grid min-w-5 place-items-center rounded-full bg-lilac px-1 text-[11px] font-bold text-white">
+                {favorites.items.length}
+              </span>
+            )}
+          </Link>
 
           <Link
             href="/carrito"

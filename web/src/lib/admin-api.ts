@@ -77,6 +77,8 @@ export interface PerfumeInput {
   isFeatured: boolean;
   format: string | null;
   accords: string[];
+  previousPrice: number | null;
+  isBestSeller: boolean;
   notes: { fragranceNoteId: number; level: NoteLevel }[];
 }
 
@@ -95,6 +97,8 @@ export function toPerfumeInput(p: PerfumeDetail): PerfumeInput {
     isFeatured: p.isFeatured,
     format: p.format,
     accords: p.accords,
+    previousPrice: p.previousPrice,
+    isBestSeller: p.isBestSeller,
     notes: p.notes.map((n) => ({ fragranceNoteId: n.fragranceNoteId, level: n.level })),
   };
 }

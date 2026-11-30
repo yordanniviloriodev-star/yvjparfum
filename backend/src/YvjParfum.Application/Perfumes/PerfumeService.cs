@@ -117,6 +117,9 @@ public class PerfumeService(
 
     private async Task ValidateReferencesAsync(PerfumeRequest request)
     {
+        if (request.PreviousPrice is not null && request.PreviousPrice <= request.Price)
+            throw new BusinessRuleException("El precio anterior (oferta) debe ser mayor que el precio actual.");
+
         if (!await brands.ExistsAsync(request.BrandId))
             throw new BusinessRuleException($"La marca con id '{request.BrandId}' no existe.");
 
@@ -145,6 +148,8 @@ public class PerfumeService(
         perfume.Availability = request.Availability;
         perfume.IsActive = request.IsActive;
         perfume.IsFeatured = request.IsFeatured;
+        perfume.IsBestSeller = request.IsBestSeller;
+        perfume.PreviousPrice = request.PreviousPrice;
         perfume.Format = string.IsNullOrWhiteSpace(request.Format) ? null : request.Format.Trim();
         perfume.Accords = NormalizeAccords(request.Accords);
 
@@ -205,12 +210,12 @@ public class PerfumeService(
     private static PerfumeListItemDto ToListItem(Perfume p) => new(
         p.Id, p.Name, p.BrandId, p.Brand.Name, p.CategoryId, p.Category.Name,
         p.Gender, p.SizeMl, p.Price, p.ImageUrl, p.IsActive, p.Availability, p.IsFeatured,
-        p.Format, p.Accords);
+        p.Format, p.Accords, p.PreviousPrice, p.IsBestSeller);
 
     private static PerfumeDetailDto ToDetail(Perfume p) => new(
         p.Id, p.Name, p.Description, p.BrandId, p.Brand.Name, p.CategoryId, p.Category.Name,
         p.Gender, p.SizeMl, p.Price, p.ImageUrl, p.IsActive, p.Availability, p.IsFeatured,
-        p.Format, p.Accords,
+        p.Format, p.Accords, p.PreviousPrice, p.IsBestSeller,
         p.Notes
             .OrderBy(n => n.Level)
             .ThenBy(n => n.FragranceNote.Name)

@@ -42,6 +42,12 @@ public class PerfumeRepository(AppDbContext context) : IPerfumeRepository
         if (query.IsFeatured is not null)
             perfumes = perfumes.Where(p => p.IsFeatured == query.IsFeatured);
 
+        if (query.IsBestSeller is not null)
+            perfumes = perfumes.Where(p => p.IsBestSeller == query.IsBestSeller);
+
+        if (query.OnSale)
+            perfumes = perfumes.Where(p => p.PreviousPrice != null && p.PreviousPrice > p.Price);
+
         if (!string.IsNullOrWhiteSpace(query.Accord))
         {
             var accords = query.Accord

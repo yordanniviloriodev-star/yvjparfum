@@ -1,6 +1,8 @@
 // Datos del negocio. Cámbialos aquí y se actualizan en toda la web.
 export const site = {
   name: "YVJPARFUM",
+  // Dirección pública de la web (se configura en .env.local con NEXT_PUBLIC_SITE_URL).
+  url: (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").replace(/\/$/, ""),
   slogan: "Perfumes & Experiencias",
   description:
     "El perfume que necesitas, con la asesoría perfecta para elegir bien.",

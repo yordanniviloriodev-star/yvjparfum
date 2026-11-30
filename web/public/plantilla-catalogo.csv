@@ -1,4 +1,4 @@
-nombre;marca;coleccion;genero;ml;precio;formato;acordes;disponibilidad;imagen;descripcion;destacado
-Khamrah;Lattafa;Árabe;Unisex;100;3500;;Gourmand, Especiado, Ambarado;Disponible;;Canela, dátiles, praliné, vainilla y haba tonka.;si
-Sauvage Eau de Parfum;Dior;Diseñador;Masculino;100;9800;;Aromático, Fresco, Especiado;Disponible;;Bergamota, pimienta, lavanda y ambroxan.;
-Good Girl · Set 3 piezas;Carolina Herrera;Diseñador;Femenino;;8500;Set de regalo;Floral, Gourmand;Agotado;;Perfume + loción corporal + miniatura.;
+nombre;marca;coleccion;genero;ml;precio;precio_antes;formato;acordes;disponibilidad;imagen;descripcion;destacado
+Khamrah;Lattafa;Árabe;Unisex;100;3500;;;Gourmand, Especiado, Ambarado;Disponible;;Canela, dátiles, praliné, vainilla y haba tonka.;si
+Sauvage Eau de Parfum;Dior;Diseñador;Masculino;100;9800;10900;;Aromático, Fresco, Especiado;Disponible;;Bergamota, pimienta, lavanda y ambroxan.;
+Good Girl · Set 3 piezas;Carolina Herrera;Diseñador;Femenino;;8500;;Set de regalo;Floral, Gourmand;Agotado;;Perfume + loción corporal + miniatura.;

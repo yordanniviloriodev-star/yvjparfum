@@ -1,8 +1,8 @@
 import Link from "next/link";
-import { formatPrice } from "@/lib/format";
 import type { PerfumeListItem } from "@/lib/types";
 import { OrderNowButton } from "../OrderNowButton";
 import { PerfumeImage } from "../PerfumeImage";
+import { PriceTag } from "../PriceTag";
 
 // Franja en movimiento continuo con perfumes, en el orden en que llegan.
 // Se pausa al pasar el mouse para que se pueda pulsar "Pedir ahora".
@@ -34,7 +34,7 @@ export function PerfumeMarquee({ perfumes, secondsPerItem = 6 }: { perfumes: Per
             <div className="min-w-0 flex-1">
               <p className="truncate text-[11px] font-semibold uppercase tracking-widest text-turquoise">{perfume.brandName}</p>
               <p className="truncate font-semibold">{perfume.name}</p>
-              <p className="text-sm text-white/70">{formatPrice(perfume.price)}</p>
+              <div className="text-white/80"><PriceTag perfume={perfume} size="sm" /></div>
             </div>
             <OrderNowButton perfume={perfume} className="px-3! py-2! text-xs!" />
           </li>

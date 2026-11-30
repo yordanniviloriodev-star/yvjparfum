@@ -18,6 +18,9 @@ public class PerfumeConfiguration : IEntityTypeConfiguration<Perfume>
         builder.Property(p => p.Price)
                .HasPrecision(10, 2);
 
+        builder.Property(p => p.PreviousPrice)
+               .HasPrecision(10, 2);
+
         builder.Property(p => p.ImageUrl)
                .HasMaxLength(500);
 

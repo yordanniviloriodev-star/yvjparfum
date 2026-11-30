@@ -115,7 +115,12 @@ export function CatalogFilters({ brands, categories, accords, values }: Props) {
         </select>
       </label>
 
-      <div className="flex items-end gap-2 sm:col-span-2 lg:col-span-4 lg:justify-end">
+      <label className="flex items-center gap-3 self-end sm:col-span-2 lg:col-span-2">
+        <input type="checkbox" name="onSale" value="true" defaultChecked={values.onSale === "true"} className="size-4 accent-[var(--accent)]" />
+        <span className="text-sm font-semibold">Solo ofertas</span>
+      </label>
+
+      <div className="flex items-end gap-2 sm:col-span-2 lg:col-span-2 lg:justify-end">
         <Link href="/catalogo" className="rounded-full px-5 py-3 text-sm font-semibold text-muted hover:text-foreground">
           Limpiar
         </Link>
