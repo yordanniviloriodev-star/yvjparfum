@@ -39,6 +39,9 @@ public class PerfumeRepository(AppDbContext context) : IPerfumeRepository
         if (query.HideComingSoon)
             perfumes = perfumes.Where(p => p.Availability != Availability.ComingSoon);
 
+        if (query.IsFeatured is not null)
+            perfumes = perfumes.Where(p => p.IsFeatured == query.IsFeatured);
+
         if (query.MinPrice is not null)
             perfumes = perfumes.Where(p => p.Price >= query.MinPrice);
 

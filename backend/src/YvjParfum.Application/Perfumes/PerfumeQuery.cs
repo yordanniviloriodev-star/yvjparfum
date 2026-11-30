@@ -12,6 +12,7 @@ public class PerfumeQuery
     public Gender? Gender { get; init; }
     public Availability? Availability { get; init; }
     public bool HideComingSoon { get; init; }
+    public bool? IsFeatured { get; init; }
     public decimal? MinPrice { get; init; }
     public decimal? MaxPrice { get; init; }
     public bool IncludeInactive { get; init; }

@@ -130,6 +130,7 @@ public class PerfumeService(
         perfume.CategoryId = request.CategoryId;
         perfume.Availability = request.Availability;
         perfume.IsActive = request.IsActive;
+        perfume.IsFeatured = request.IsFeatured;
 
         ApplyNotes(perfume, request.Notes ?? []);
     }
@@ -174,11 +175,11 @@ public class PerfumeService(
 
     private static PerfumeListItemDto ToListItem(Perfume p) => new(
         p.Id, p.Name, p.BrandId, p.Brand.Name, p.CategoryId, p.Category.Name,
-        p.Gender, p.SizeMl, p.Price, p.ImageUrl, p.IsActive, p.Availability);
+        p.Gender, p.SizeMl, p.Price, p.ImageUrl, p.IsActive, p.Availability, p.IsFeatured);
 
     private static PerfumeDetailDto ToDetail(Perfume p) => new(
         p.Id, p.Name, p.Description, p.BrandId, p.Brand.Name, p.CategoryId, p.Category.Name,
-        p.Gender, p.SizeMl, p.Price, p.ImageUrl, p.IsActive, p.Availability,
+        p.Gender, p.SizeMl, p.Price, p.ImageUrl, p.IsActive, p.Availability, p.IsFeatured,
         p.Notes
             .OrderBy(n => n.Level)
             .ThenBy(n => n.FragranceNote.Name)

@@ -23,6 +23,7 @@ export interface PerfumeListItem {
   imageUrl: string | null;
   isActive: boolean;
   availability: Availability;
+  isFeatured: boolean;
 }
 
 export interface PerfumeNote {

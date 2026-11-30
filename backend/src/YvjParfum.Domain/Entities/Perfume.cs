@@ -14,6 +14,9 @@ public class Perfume : BaseEntity
     public bool IsActive { get; set; } = true;
     public Availability Availability { get; set; } = Availability.Available;
 
+    // Si es true, el perfume aparece en la vitrina de la portada.
+    public bool IsFeatured { get; set; }
+
     public int BrandId { get; set; }
     public Brand Brand { get; set; } = null!;
 

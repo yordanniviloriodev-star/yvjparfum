@@ -24,7 +24,7 @@ export default function AdminPerfumesPage() {
   return (
     <div>
       <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
-        <p className="text-sm text-muted">Cambia el precio o la disponibilidad y pulsa Guardar. Para todo lo demás, usa Editar.</p>
+        <p className="text-sm text-muted">Cambia el precio, la disponibilidad o si aparece en la portada, y pulsa Guardar. Para todo lo demás, usa Editar.</p>
         <Link href="/admin/perfumes/nuevo" className={buttonPrimary}><Plus className="size-4" /> Nuevo perfume</Link>
       </div>
 
@@ -33,12 +33,13 @@ export default function AdminPerfumesPage() {
 
       {perfumes && (
         <div className="overflow-x-auto rounded-3xl border border-border">
-          <table className="w-full min-w-[760px] text-sm">
+          <table className="w-full min-w-[860px] text-sm">
             <thead className="bg-surface text-left text-xs uppercase tracking-wider text-muted">
               <tr>
                 <th className="p-4">Perfume</th>
                 <th className="p-4">Precio (RD$)</th>
                 <th className="p-4">Disponibilidad</th>
+                <th className="p-4">Portada</th>
                 <th className="p-4">Estado</th>
                 <th className="p-4 text-right">Acciones</th>
               </tr>
@@ -60,19 +61,20 @@ function PerfumeRow({ perfume }: { perfume: PerfumeListItem }) {
   const [price, setPrice] = useState(String(perfume.price));
   const [availability, setAvailability] = useState<Availability>(perfume.availability);
   // Los últimos valores guardados, para saber si hay cambios pendientes.
-  const [saved, setSaved] = useState({ price: perfume.price, availability: perfume.availability });
+  const [featured, setFeatured] = useState(perfume.isFeatured);
+  const [saved, setSaved] = useState({ price: perfume.price, availability: perfume.availability, featured: perfume.isFeatured });
   const [status, setStatus] = useState<"idle" | "saving" | "saved" | "error">("idle");
   const [message, setMessage] = useState("");
 
-  const changed = Number(price) !== saved.price || availability !== saved.availability;
+  const changed = Number(price) !== saved.price || availability !== saved.availability || featured !== saved.featured;
 
   async function save() {
     setStatus("saving");
     try {
       // Se lee el perfume completo para no perder sus notas ni su descripción al guardar.
       const detail = await adminApi.perfume(perfume.id);
-      const updated = await adminApi.savePerfume(perfume.id, { ...toPerfumeInput(detail), price: Number(price), availability });
-      setSaved({ price: updated.price, availability: updated.availability });
+      const updated = await adminApi.savePerfume(perfume.id, { ...toPerfumeInput(detail), price: Number(price), availability, isFeatured: featured });
+      setSaved({ price: updated.price, availability: updated.availability, featured: updated.isFeatured });
       setStatus("saved");
       setMessage(
         detail.availability !== "Available" && updated.availability === "Available"
@@ -107,6 +109,15 @@ function PerfumeRow({ perfume }: { perfume: PerfumeListItem }) {
             <option key={value} value={value}>{availabilityLabel[value]}</option>
           ))}
         </select>
+      </td>
+      <td className="p-4 text-center">
+        <input
+          type="checkbox"
+          checked={featured}
+          onChange={(e) => setFeatured(e.target.checked)}
+          className="size-4 accent-[var(--accent)]"
+          aria-label={`Mostrar ${perfume.name} en la portada`}
+        />
       </td>
       <td className="p-4">
         <span className={`rounded-full px-3 py-1 text-xs font-semibold ${perfume.isActive ? "bg-accent/15 text-accent" : "bg-surface text-muted"}`}>

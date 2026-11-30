@@ -22,6 +22,7 @@ const emptyPerfume: PerfumeInput = {
   categoryId: 0,
   availability: "Available",
   isActive: true,
+  isFeatured: false,
   notes: [],
 };
 
@@ -196,6 +197,11 @@ export default function PerfumeEditorPage() {
           <label className="flex items-center gap-3 sm:col-span-2">
             <input type="checkbox" checked={form.isActive} onChange={(e) => update("isActive", e.target.checked)} className="size-4 accent-[var(--accent)]" />
             <span className="text-sm">Visible en la web</span>
+          </label>
+
+          <label className="flex items-center gap-3 sm:col-span-2">
+            <input type="checkbox" checked={form.isFeatured} onChange={(e) => update("isFeatured", e.target.checked)} className="size-4 accent-[var(--accent)]" />
+            <span className="text-sm">Destacado en la portada (aparece en la vitrina «Los más exclusivos»)</span>
           </label>
         </div>
       </div>

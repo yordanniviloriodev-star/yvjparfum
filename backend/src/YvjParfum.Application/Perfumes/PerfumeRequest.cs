@@ -38,6 +38,8 @@ public record PerfumeRequest(
 
     bool IsActive = true,
 
+    bool IsFeatured = false,
+
     List<PerfumeNoteRequest>? Notes = null);
 
 public record PerfumeNoteRequest(

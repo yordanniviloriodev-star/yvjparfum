@@ -21,7 +21,9 @@ const benefits = [
 ];
 
 export default async function HomePage() {
-  const [exclusive, featured, comingSoon, categories] = await Promise.all([
+  const [highlighted, exclusive, featured, comingSoon, categories] = await Promise.all([
+    // Los que marcaste como "Destacado en la portada" en el panel, del más caro al más económico.
+    api.perfumes({ availability: "Available", isFeatured: "true", sortBy: "PriceDesc", pageSize: "10" }).catch(() => null),
     // Los más caros primero, solo los que se pueden pedir ya.
     api.perfumes({ availability: "Available", sortBy: "PriceDesc", pageSize: "10" }).catch(() => null),
     api.perfumes({ availability: "Available", sortBy: "Newest", pageSize: "4" }).catch(() => null),
@@ -29,20 +31,22 @@ export default async function HomePage() {
     api.categories().catch(() => []),
   ]);
 
+  // Si todavía no hay destacados, la vitrina muestra los 5 más caros.
+  const spotlight = highlighted && highlighted.items.length > 0 ? highlighted.items : (exclusive?.items.slice(0, 5) ?? []);
+
   return (
     <>
       {/* ---------- Portada con video ---------- */}
       <section className="relative isolate overflow-hidden bg-deep text-white">
         {/* Capa 1: fondo de color (se ve si el video no carga) */}
         <div className="absolute inset-0 -z-20 bg-linear-to-br from-navy via-deep to-deep" />
-        <div className="pointer-events-none absolute -right-32 -top-32 -z-20 size-[28rem] rounded-full bg-turquoise/20 blur-3xl" />
 
         {/* Capa 2: video */}
         <div className="absolute inset-0 -z-10">
           <HeroVideo />
           {/* Capa 3: degradado para que el texto siempre se lea sobre el video */}
-          <div className="absolute inset-0 bg-linear-to-r from-deep via-deep/85 to-deep/30" />
-          <div className="absolute inset-0 bg-linear-to-t from-deep via-transparent to-deep/40" />
+          <div className="absolute inset-0 bg-linear-to-r from-deep/80 via-deep/45 to-deep/5 lg:from-deep/75 lg:via-deep/25 lg:to-transparent" />
+          <div className="absolute inset-0 bg-linear-to-t from-deep/80 via-transparent to-transparent" />
         </div>
 
         <div className={`${container} grid gap-12 py-20 sm:py-24 lg:grid-cols-[1.2fr_1fr] lg:items-center`}>
@@ -70,7 +74,7 @@ export default async function HomePage() {
             </div>
           </div>
 
-          {exclusive && <HeroSpotlight perfumes={exclusive.items.slice(0, 5)} />}
+          <HeroSpotlight perfumes={spotlight} />
         </div>
 
         {exclusive && <PerfumeMarquee perfumes={exclusive.items} />}

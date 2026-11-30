@@ -74,6 +74,7 @@ export interface PerfumeInput {
   categoryId: number;
   availability: Availability;
   isActive: boolean;
+  isFeatured: boolean;
   notes: { fragranceNoteId: number; level: NoteLevel }[];
 }
 
@@ -89,6 +90,7 @@ export function toPerfumeInput(p: PerfumeDetail): PerfumeInput {
     categoryId: p.categoryId,
     availability: p.availability,
     isActive: p.isActive,
+    isFeatured: p.isFeatured,
     notes: p.notes.map((n) => ({ fragranceNoteId: n.fragranceNoteId, level: n.level })),
   };
 }

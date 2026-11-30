@@ -15,7 +15,8 @@ public record PerfumeListItemDto(
     decimal Price,
     string? ImageUrl,
     bool IsActive,
-    Availability Availability);
+    Availability Availability,
+    bool IsFeatured);
 
 public record PerfumeNoteDto(int FragranceNoteId, string Name, NoteLevel Level);
 
@@ -34,4 +35,5 @@ public record PerfumeDetailDto(
     string? ImageUrl,
     bool IsActive,
     Availability Availability,
+    bool IsFeatured,
     IReadOnlyList<PerfumeNoteDto> Notes);
