@@ -18,8 +18,18 @@ public class PerfumeConfiguration : IEntityTypeConfiguration<Perfume>
         builder.Property(p => p.Price)
                .HasPrecision(10, 2);
 
+        builder.Property(p => p.PreviousPrice)
+               .HasPrecision(10, 2);
+
         builder.Property(p => p.ImageUrl)
                .HasMaxLength(500);
+
+        builder.Property(p => p.Format)
+               .HasMaxLength(40);
+
+        // La lista de acordes se guarda como JSON en una columna nvarchar(max).
+        builder.PrimitiveCollection(p => p.Accords)
+               .IsRequired();
 
         builder.HasOne(p => p.Brand)
                .WithMany(b => b.Perfumes)

@@ -8,6 +8,11 @@
     <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="10.0.15" />
   </ItemGroup>
 
+  <ItemGroup>
+    <!-- El catálogo real va dentro del .dll para que el seeder lo lea sin depender de rutas. -->
+    <EmbeddedResource Include="Persistence\Seed\catalogo-yvjparfum.json" LogicalName="catalogo-yvjparfum.json" />
+  </ItemGroup>
+
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>

@@ -20,8 +20,18 @@ build/
 Thumbs.db
 .DS_Store
 
+# Fotos subidas desde el panel (no se versionan)
+backend/src/YvjParfum.Api/wwwroot/uploads/*
+!backend/src/YvjParfum.Api/wwwroot/uploads/.gitkeep
 
+# Web (Next.js)
+node_modules/
+.next/
+web/.env.local
+next-env.d.ts
 
-
-
-
+# Registro del script de carga del catalogo
+backend/cargar-catalogo.log
+backend/iniciar-api.log
+backend/actualizar-base.log
+ver-en-celular.log
