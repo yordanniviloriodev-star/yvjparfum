@@ -1,8 +1,15 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 
-const VIDEOS = ["/videos/hero-1.mp4", "/videos/hero-2.mp4", "/videos/hero-3.mp4"];
+// Clips de la portada, en orden. "desplazar" mueve el video hacia la derecha en pantallas grandes
+// (en % del ancho) para que la persona no quede detrás del título. 0 = centrado.
+const CLIPS = [
+  { src: "/videos/hero-1.mp4", desplazar: 22 },
+  { src: "/videos/hero-2.mp4", desplazar: 0 },
+  { src: "/videos/hero-3.mp4", desplazar: 0 },
+];
+const VIDEOS = CLIPS.map((clip) => clip.src);
 
 // Video de fondo que reproduce los clips uno tras otro.
 // Si un archivo no existe o el visitante prefiere menos movimiento, queda el fondo de color.
@@ -44,11 +51,18 @@ export function HeroVideo() {
 
   if (reducedMotion || failed.length === VIDEOS.length) return null;
 
+  const shift = CLIPS[index].desplazar;
+
   return (
     <video
       key={VIDEOS[index]}
       ref={videoRef}
-      className="absolute inset-0 size-full animate-fade-in object-cover"
+      // --shift lo usa la clase de abajo: en pantallas grandes (lg) el video se corre a la derecha
+      // y su borde izquierdo se desvanece (mask) para que no se vea un corte recto.
+      style={{ "--shift": `${shift}%` } as CSSProperties}
+      className={`absolute inset-0 size-full animate-fade-in object-cover ${
+        shift > 0 ? "lg:translate-x-(--shift) lg:[mask-image:linear-gradient(to_right,transparent,black_35%)]" : ""
+      }`}
       src={VIDEOS[index]}
       autoPlay
       muted
