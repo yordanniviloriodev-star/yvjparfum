@@ -14,6 +14,8 @@ export const CSV_COLUMNS = [
   "genero",
   "ml",
   "precio",
+  "formato",
+  "acordes",
   "disponibilidad",
   "imagen",
   "descripcion",
@@ -26,8 +28,10 @@ export interface ImportRow {
   brandName: string;
   categoryName: string;
   gender: Gender;
-  sizeMl: number;
+  sizeMl: number | null;
   price: number;
+  format: string | null;
+  accords: string[];
   availability: Availability;
   imageUrl: string | null;
   description: string | null;
@@ -118,8 +122,9 @@ export function parseCatalogCsv(text: string): ImportRow[] {
     const gender = genders[normalize(get("genero") || "unisex")];
     if (!gender) errors.push(`Género "${get("genero")}" no válido (usa Masculino, Femenino o Unisex)`);
 
-    const sizeMl = get("ml") ? Number(get("ml")) : 100;
-    if (!Number.isInteger(sizeMl) || sizeMl <= 0) errors.push(`Tamaño "${get("ml")}" no válido`);
+    // El tamaño puede ir vacío (por ejemplo en los sets de regalo).
+    const sizeMl = get("ml") ? Number(get("ml")) : null;
+    if (sizeMl !== null && (!Number.isInteger(sizeMl) || sizeMl <= 0)) errors.push(`Tamaño "${get("ml")}" no válido`);
 
     const price = parsePrice(get("precio"));
     if (!Number.isFinite(price) || price <= 0) errors.push(`Precio "${get("precio")}" no válido`);
@@ -138,6 +143,9 @@ export function parseCatalogCsv(text: string): ImportRow[] {
       gender: gender ?? "Unisex",
       sizeMl,
       price,
+      format: get("formato") || null,
+      // "Amaderado, Ambarado" → ["Amaderado", "Ambarado"]. Se usa "/" o "|" si el archivo ya separa con comas.
+      accords: get("acordes").split(/[,|/]/).map((a) => a.trim()).filter(Boolean),
       availability: availability ?? "Available",
       imageUrl,
       description: get("descripcion") || null,

@@ -5,6 +5,15 @@ export function formatPrice(value: number): string {
   return `RD$${Math.round(value).toLocaleString("en-US")}`;
 }
 
+// "100 ml"; si es un set sin tamaño, muestra la presentación ("Set de regalo").
+export function sizeLabel(perfume: { sizeMl: number | null; format: string | null }): string {
+  if (perfume.sizeMl) return `${perfume.sizeMl} ml`;
+  return perfume.format ?? "Set";
+}
+
+// Presentaciones que usa el catálogo (para filtros y para el panel).
+export const FORMATS = ["Set de regalo", "Body Mist", "Extrait de Parfum", "Tester", "Mini"];
+
 export const genderLabel: Record<Gender, string> = {
   Masculine: "Masculino",
   Feminine: "Femenino",

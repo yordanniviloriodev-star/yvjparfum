@@ -8,7 +8,7 @@ import { PerfumeImage } from "@/components/PerfumeImage";
 import { PurchaseBox } from "@/components/PurchaseBox";
 import { StockAlertForm } from "@/components/StockAlertForm";
 import { api, ApiError } from "@/lib/api";
-import { formatPrice, genderLabel, noteLevelLabel } from "@/lib/format";
+import { formatPrice, genderLabel, noteLevelLabel, sizeLabel } from "@/lib/format";
 import type { NoteLevel, PerfumeDetail } from "@/lib/types";
 import { container } from "@/lib/ui";
 
@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
     const perfume = await api.perfume(id);
     return {
       title: `${perfume.name} de ${perfume.brandName}`,
-      description: perfume.description ?? `${perfume.name} de ${perfume.brandName}, ${perfume.sizeMl} ml.`,
+      description: perfume.description ?? `${perfume.name} de ${perfume.brandName}, ${sizeLabel(perfume)}.`,
     };
   } catch {
     return { title: "Perfume" };
@@ -70,14 +70,40 @@ export default async function PerfumePage({ params }: { params: Params }) {
 
           <div className="mt-4 flex flex-wrap gap-2 text-sm">
             <AvailabilityBadge availability={perfume.availability} />
-            <span className="rounded-full bg-surface px-3 py-1">{perfume.sizeMl} ml</span>
+            {perfume.sizeMl && <span className="rounded-full bg-surface px-3 py-1">{perfume.sizeMl} ml</span>}
+            {perfume.format && <span className="rounded-full bg-lilac px-3 py-1 text-white">{perfume.format}</span>}
             <span className="rounded-full bg-surface px-3 py-1">{genderLabel[perfume.gender]}</span>
             <span className="rounded-full bg-surface px-3 py-1">{perfume.categoryName}</span>
           </div>
 
           <p className="mt-6 text-3xl font-bold">{formatPrice(perfume.price)}</p>
 
-          {perfume.description && <p className="mt-6 leading-relaxed text-muted">{perfume.description}</p>}
+          {perfume.accords.length > 0 && (
+            <div className="mt-6">
+              <p className="text-xs font-semibold uppercase tracking-wider text-muted">Acordes</p>
+              <div className="mt-2 flex flex-wrap gap-2">
+                {/* Cada acorde lleva al catálogo filtrado por ese acorde. */}
+                {perfume.accords.map((accord) => (
+                  <Link
+                    key={accord}
+                    href={`/catalogo?accord=${encodeURIComponent(accord)}`}
+                    className="rounded-full border border-accent/40 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-accent transition hover:bg-accent hover:text-white"
+                  >
+                    {accord}
+                  </Link>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {perfume.description && (
+            <div className="mt-6">
+              <p className="text-xs font-semibold uppercase tracking-wider text-muted">
+                {perfume.format === "Set de regalo" ? "Contenido" : "Notas principales"}
+              </p>
+              <p className="mt-2 leading-relaxed text-muted">{perfume.description}</p>
+            </div>
+          )}
 
           <div className="mt-8 rounded-3xl border border-border p-6">
             {perfume.availability === "Available" ? (

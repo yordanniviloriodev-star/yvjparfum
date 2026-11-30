@@ -42,6 +42,19 @@ public class PerfumeRepository(AppDbContext context) : IPerfumeRepository
         if (query.IsFeatured is not null)
             perfumes = perfumes.Where(p => p.IsFeatured == query.IsFeatured);
 
+        if (!string.IsNullOrWhiteSpace(query.Accord))
+        {
+            var accord = query.Accord.Trim();
+            // SQL Server busca dentro de la columna JSON (OPENJSON) gracias a EF Core.
+            perfumes = perfumes.Where(p => p.Accords.Contains(accord));
+        }
+
+        if (!string.IsNullOrWhiteSpace(query.Format))
+        {
+            var format = query.Format.Trim();
+            perfumes = perfumes.Where(p => p.Format == format);
+        }
+
         if (query.MinPrice is not null)
             perfumes = perfumes.Where(p => p.Price >= query.MinPrice);
 
@@ -81,7 +94,15 @@ public class PerfumeRepository(AppDbContext context) : IPerfumeRepository
             .Include(p => p.Notes)
             .FirstOrDefaultAsync(p => p.Id == id);
 
-    public Task<bool> ExistsAsync(string name, int brandId, int sizeMl, int? excludeId = null) =>
+    // Trae solo la columna de acordes de los perfumes activos; el conteo se hace en el servicio.
+    public Task<List<List<string>>> GetActiveAccordsAsync() =>
+        context.Perfumes
+            .AsNoTracking()
+            .Where(p => p.IsActive)
+            .Select(p => p.Accords)
+            .ToListAsync();
+
+    public Task<bool> ExistsAsync(string name, int brandId, int? sizeMl, int? excludeId = null) =>
         context.Perfumes.AnyAsync(p =>
             p.Name == name &&
             p.BrandId == brandId &&

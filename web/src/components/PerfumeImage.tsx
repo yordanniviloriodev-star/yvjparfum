@@ -12,8 +12,14 @@ export function PerfumeImage({ name, brandName, imageUrl }: Props) {
   const src = resolveImageUrl(imageUrl);
 
   if (src) {
-    // eslint-disable-next-line @next/next/no-img-element
-    return <img src={src} alt={`${name} de ${brandName}`} loading="lazy" className="size-full object-contain p-6" />;
+    // Las fotos del catálogo traen fondo blanco: el contenedor también es blanco
+    // para que no se vea un "recuadro" sobre fondos grises u oscuros.
+    return (
+      <div className="size-full bg-white">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={src} alt={`${name} de ${brandName}`} loading="lazy" className="size-full object-contain p-[8%]" />
+      </div>
+    );
   }
 
   return (

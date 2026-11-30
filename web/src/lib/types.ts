@@ -18,12 +18,19 @@ export interface PerfumeListItem {
   categoryId: number;
   categoryName: string;
   gender: Gender;
-  sizeMl: number;
+  sizeMl: number | null; // null en los sets de regalo
   price: number;
   imageUrl: string | null;
   isActive: boolean;
   availability: Availability;
   isFeatured: boolean;
+  format: string | null; // "Set de regalo", "Body Mist", "Tester"...
+  accords: string[]; // ["Amaderado", "Ambarado", ...]
+}
+
+export interface AccordCount {
+  name: string;
+  count: number;
 }
 
 export interface PerfumeNote {

@@ -29,6 +29,20 @@ public class PerfumeService(
             totalCount);
     }
 
+    // Lista de acordes con cuántos perfumes los tienen, del más común al menos común.
+    public async Task<List<AccordCountDto>> GetAccordsAsync()
+    {
+        var accordLists = await perfumes.GetActiveAccordsAsync();
+
+        return accordLists
+            .SelectMany(list => list)
+            .GroupBy(accord => accord)
+            .Select(group => new AccordCountDto(group.Key, group.Count()))
+            .OrderByDescending(a => a.Count)
+            .ThenBy(a => a.Name)
+            .ToList();
+    }
+
     public async Task<PerfumeDetailDto> GetByIdAsync(int id)
     {
         var perfume = await perfumes.GetDetailAsync(id)
@@ -44,7 +58,7 @@ public class PerfumeService(
         await ValidateReferencesAsync(request);
 
         if (await perfumes.ExistsAsync(name, request.BrandId, request.SizeMl))
-            throw new ConflictException($"Ya existe '{name}' de {request.SizeMl} ml para esa marca.");
+            throw new ConflictException($"Ya existe '{name}'{SizeText(request.SizeMl)} para esa marca.");
 
         var perfume = new Perfume();
         ApplyRequest(perfume, request, name);
@@ -65,7 +79,7 @@ public class PerfumeService(
         await ValidateReferencesAsync(request);
 
         if (await perfumes.ExistsAsync(name, request.BrandId, request.SizeMl, excludeId: id))
-            throw new ConflictException($"Ya existe '{name}' de {request.SizeMl} ml para esa marca.");
+            throw new ConflictException($"Ya existe '{name}'{SizeText(request.SizeMl)} para esa marca.");
 
         var wasAvailable = perfume.Availability == Availability.Available;
 
@@ -131,11 +145,26 @@ public class PerfumeService(
         perfume.Availability = request.Availability;
         perfume.IsActive = request.IsActive;
         perfume.IsFeatured = request.IsFeatured;
+        perfume.Format = string.IsNullOrWhiteSpace(request.Format) ? null : request.Format.Trim();
+        perfume.Accords = NormalizeAccords(request.Accords);
 
         ApplyNotes(perfume, request.Notes ?? []);
     }
 
-    // Acepta un enlace de internet (http/https) o una imagen subida al servidor (/uploads/...).
+    private static string SizeText(int? sizeMl) => sizeMl is null ? "" : $" de {sizeMl} ml";
+
+    // "  AMADERADO", "amaderado" y "Amaderado" quedan igual: "Amaderado". Sin repetidos ni vacíos.
+    public static List<string> NormalizeAccords(IEnumerable<string>? accords) =>
+        (accords ?? [])
+            .Select(a => a.Trim())
+            .Where(a => a.Length > 0)
+            .Select(a => a.Length > 40 ? a[..40] : a)
+            .Select(a => char.ToUpperInvariant(a[0]) + a[1..].ToLowerInvariant())
+            .Distinct()
+            .ToList();
+
+    // Acepta un enlace de internet (http/https), una imagen subida al servidor (/uploads/...)
+    // o una foto del catálogo que viene con la API (/catalogo/...).
     private static string? NormalizeImageUrl(string? imageUrl)
     {
         if (string.IsNullOrWhiteSpace(imageUrl))
@@ -146,7 +175,7 @@ public class PerfumeService(
         var isWebUrl = Uri.TryCreate(url, UriKind.Absolute, out var uri)
             && (uri.Scheme == Uri.UriSchemeHttp || uri.Scheme == Uri.UriSchemeHttps);
 
-        if (!isWebUrl && !url.StartsWith("/uploads/"))
+        if (!isWebUrl && !url.StartsWith("/uploads/") && !url.StartsWith("/catalogo/"))
             throw new BusinessRuleException("La imagen debe ser un enlace que empiece por http:// o https://.");
 
         return url;
@@ -175,11 +204,13 @@ public class PerfumeService(
 
     private static PerfumeListItemDto ToListItem(Perfume p) => new(
         p.Id, p.Name, p.BrandId, p.Brand.Name, p.CategoryId, p.Category.Name,
-        p.Gender, p.SizeMl, p.Price, p.ImageUrl, p.IsActive, p.Availability, p.IsFeatured);
+        p.Gender, p.SizeMl, p.Price, p.ImageUrl, p.IsActive, p.Availability, p.IsFeatured,
+        p.Format, p.Accords);
 
     private static PerfumeDetailDto ToDetail(Perfume p) => new(
         p.Id, p.Name, p.Description, p.BrandId, p.Brand.Name, p.CategoryId, p.Category.Name,
         p.Gender, p.SizeMl, p.Price, p.ImageUrl, p.IsActive, p.Availability, p.IsFeatured,
+        p.Format, p.Accords,
         p.Notes
             .OrderBy(n => n.Level)
             .ThenBy(n => n.FragranceNote.Name)

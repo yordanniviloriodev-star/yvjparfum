@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { formatPrice, genderLabel } from "@/lib/format";
+import { formatPrice, genderLabel, sizeLabel } from "@/lib/format";
 import type { PerfumeListItem } from "@/lib/types";
 import { AddToCartButton } from "./AddToCartButton";
 import { AvailabilityBadge } from "./AvailabilityBadge";
@@ -16,6 +16,11 @@ export function PerfumeCard({ perfume, children }: { perfume: PerfumeListItem; c
         {perfume.availability !== "Available" && (
           <AvailabilityBadge availability={perfume.availability} className="absolute left-3 top-3" />
         )}
+        {perfume.format && (
+          <span className="absolute right-3 top-3 rounded-full bg-lilac px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-white">
+            {perfume.format}
+          </span>
+        )}
       </Link>
 
       <div className="flex flex-1 flex-col gap-1 p-5">
@@ -26,8 +31,11 @@ export function PerfumeCard({ perfume, children }: { perfume: PerfumeListItem; c
           </h3>
         </Link>
         <p className="text-sm text-muted">
-          {perfume.sizeMl} ml · {genderLabel[perfume.gender]} · {perfume.categoryName}
+          {perfume.sizeMl ? `${perfume.sizeMl} ml · ` : ""}{genderLabel[perfume.gender]} · {perfume.categoryName}
         </p>
+        {perfume.accords.length > 0 && (
+          <p className="text-xs text-accent">{perfume.accords.slice(0, 3).join(" · ")}</p>
+        )}
 
         <div className="mt-auto flex items-center justify-between gap-3 pt-4">
           <span className="text-lg font-bold">{formatPrice(perfume.price)}</span>

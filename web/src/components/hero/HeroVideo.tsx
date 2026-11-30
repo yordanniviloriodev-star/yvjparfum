@@ -5,7 +5,7 @@ import { useEffect, useRef, useState, type CSSProperties } from "react";
 // Clips de la portada, en orden. "desplazar" mueve el video hacia la derecha en pantallas grandes
 // (en % del ancho) para que la persona no quede detrás del título. 0 = centrado.
 const CLIPS = [
-  { src: "/videos/hero-1.mp4", desplazar: 22 },
+  { src: "/videos/hero-1.mp4", desplazar: 15 },
   { src: "/videos/hero-2.mp4", desplazar: 0 },
   { src: "/videos/hero-3.mp4", desplazar: 0 },
 ];

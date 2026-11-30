@@ -6,10 +6,20 @@ import { adminApi, type CatalogResource } from "@/lib/admin-api";
 import { ApiError } from "@/lib/api";
 import { normalize, parseCatalogCsv, type ImportRow } from "@/lib/catalog-import";
 import { formatPrice } from "@/lib/format";
-import type { NamedItem } from "@/lib/types";
+import type { NamedItem, PerfumeListItem } from "@/lib/types";
 import { buttonOutline, buttonPrimary } from "@/lib/ui";
 
 type Result = { line: number; name: string; status: "creado" | "omitido" | "error"; message?: string };
+
+// Trae todos los perfumes (de 100 en 100) para saber cuáles ya existen.
+async function loadAllPerfumes(): Promise<PerfumeListItem[]> {
+  const first = await adminApi.perfumes({ page: "1" });
+  const all = [...first.items];
+  for (let page = 2; page <= first.totalPages; page++) {
+    all.push(...(await adminApi.perfumes({ page: String(page) })).items);
+  }
+  return all;
+}
 
 // Importa muchos perfumes de una vez desde un archivo CSV (Excel → Guardar como → CSV).
 export default function AdminImportPage() {
@@ -54,16 +64,17 @@ export default function AdminImportPage() {
       const [brands, categories, existing] = await Promise.all([
         adminApi.list("brands").then(toMap),
         adminApi.list("categories").then(toMap),
-        adminApi.perfumes(),
+        loadAllPerfumes(),
       ]);
-      const existingKeys = new Set(existing.items.map((p) => `${normalize(p.name)}|${normalize(p.brandName)}`));
+      const keyOf = (name: string, brand: string, sizeMl: number | null) => `${normalize(name)}|${normalize(brand)}|${sizeMl ?? ""}`;
+      const existingKeys = new Set(existing.map((p) => keyOf(p.name, p.brandName, p.sizeMl)));
 
       // 2) Creamos los perfumes uno por uno (así sabemos exactamente cuál falló).
       const output: Result[] = [];
       setProgress({ done: 0, total: validRows.length });
 
       for (const [index, row] of validRows.entries()) {
-        const key = `${normalize(row.name)}|${normalize(row.brandName)}`;
+        const key = keyOf(row.name, row.brandName, row.sizeMl);
 
         if (existingKeys.has(key)) {
           output.push({ line: row.line, name: row.name, status: "omitido", message: "Ya existe en el catálogo" });
@@ -84,6 +95,8 @@ export default function AdminImportPage() {
               availability: row.availability,
               isActive: true,
               isFeatured: row.isFeatured,
+              format: row.format,
+              accords: row.accords,
               notes: [],
             });
             existingKeys.add(key); // por si el archivo trae el mismo perfume dos veces
@@ -117,12 +130,13 @@ export default function AdminImportPage() {
         <h2 className="title-brand text-xl font-semibold">Importar catálogo desde Excel</h2>
         <ol className="mt-4 list-decimal space-y-1 pl-5 text-sm text-muted">
           <li>Descarga la plantilla y ábrela en Excel.</li>
-          <li>Llena una fila por perfume. Solo son obligatorios nombre, marca, colección y precio.</li>
+          <li>Llena una fila por perfume. Solo son obligatorios nombre, marca, colección y precio (el tamaño puede ir vacío en los sets).</li>
           <li>Guarda como <strong>CSV UTF-8 (delimitado por comas)</strong> y súbelo aquí.</li>
           <li>Revisa la vista previa y pulsa <strong>Importar</strong>. Las marcas y colecciones nuevas se crean solas.</li>
         </ol>
         <p className="mt-3 text-xs text-muted">
-          Género: Masculino, Femenino o Unisex · Disponibilidad: Disponible, Agotado o Próximamente · Destacado: escribe
+          Género: Masculino, Femenino o Unisex · Formato: Set de regalo, Body Mist, Tester, Mini… (vacío = frasco normal) ·
+          Acordes: separados por coma, ej. &quot;Amaderado, Ambarado&quot; · Disponibilidad: Disponible, Agotado o Próximamente · Destacado: escribe
           &quot;si&quot; para que salga en la portada · Imagen: enlace https a la foto oficial (o súbela luego desde el editor).
         </p>
         <div className="mt-6 flex flex-wrap gap-3">
@@ -166,7 +180,7 @@ export default function AdminImportPage() {
                     <td className="p-3 text-muted">{row.line}</td>
                     <td className="p-3">
                       <p className="font-semibold">{row.name || "—"}</p>
-                      <p className="text-xs text-muted">{row.brandName} · {row.sizeMl} ml</p>
+                      <p className="text-xs text-muted">{row.brandName} · {row.sizeMl ? `${row.sizeMl} ml` : row.format ?? "sin tamaño"}</p>
                     </td>
                     <td className="p-3">{row.categoryName}</td>
                     <td className="p-3">{Number.isFinite(row.price) ? formatPrice(row.price) : "—"}</td>

@@ -50,7 +50,7 @@ export function CartView() {
       "¡Hola YVJPARFUM! Quiero hacer este pedido:",
       "",
       ...items.map(
-        (item) => `• ${item.quantity} x ${item.name} - ${item.brandName} (${item.sizeMl} ml): ${formatPrice(item.price * item.quantity)}`,
+        (item) => `• ${item.quantity} x ${item.name} - ${item.brandName} (${item.sizeMl ? `${item.sizeMl} ml` : "set"}): ${formatPrice(item.price * item.quantity)}`,
       ),
       "",
       `Subtotal: ${formatPrice(subtotal)}`,
@@ -81,7 +81,7 @@ export function CartView() {
             <div className="flex flex-1 flex-col">
               <p className="text-xs font-semibold uppercase tracking-widest text-accent">{item.brandName}</p>
               <Link href={`/perfume/${item.id}`} className="font-semibold hover:text-accent">{item.name}</Link>
-              <p className="text-sm text-muted">{item.sizeMl} ml · {formatPrice(item.price)} c/u</p>
+              <p className="text-sm text-muted">{item.sizeMl ? `${item.sizeMl} ml · ` : ""}{formatPrice(item.price)} c/u</p>
 
               <div className="mt-auto flex flex-wrap items-center justify-between gap-3 pt-3">
                 <div className="flex items-center rounded-full border border-border">

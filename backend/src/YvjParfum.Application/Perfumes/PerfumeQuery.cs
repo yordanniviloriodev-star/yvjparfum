@@ -16,6 +16,12 @@ public class PerfumeQuery
     public decimal? MinPrice { get; init; }
     public decimal? MaxPrice { get; init; }
     public bool IncludeInactive { get; init; }
+
+    // Filtra por un acorde, por ejemplo: ?accord=Gourmand
+    public string? Accord { get; init; }
+
+    // Filtra por presentación, por ejemplo: ?format=Set de regalo
+    public string? Format { get; init; }
     public PerfumeSort SortBy { get; init; } = PerfumeSort.Name;
 
     [Range(1, int.MaxValue, ErrorMessage = "La página debe ser 1 o mayor.")]

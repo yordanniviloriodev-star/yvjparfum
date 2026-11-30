@@ -1,6 +1,6 @@
 "use client";
 
-import { Plus } from "lucide-react";
+import { Plus, Search } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { PerfumeImage } from "@/components/PerfumeImage";
@@ -10,16 +10,29 @@ import { availabilityLabel } from "@/lib/format";
 import type { Availability, PerfumeListItem } from "@/lib/types";
 import { buttonPrimary, input } from "@/lib/ui";
 
+const PAGE_SIZE = "25";
+
 export default function AdminPerfumesPage() {
   const [perfumes, setPerfumes] = useState<PerfumeListItem[] | null>(null);
   const [error, setError] = useState("");
+  const [search, setSearch] = useState("");
+  const [query, setQuery] = useState(""); // la búsqueda que ya se aplicó
+  const [page, setPage] = useState(1);
+  const [totalPages, setTotalPages] = useState(1);
+  const [totalCount, setTotalCount] = useState(0);
 
+  // Se vuelve a pedir la lista cada vez que cambia la búsqueda o la página.
   useEffect(() => {
+    setPerfumes(null);
     adminApi
-      .perfumes()
-      .then((result) => setPerfumes(result.items))
+      .perfumes({ search: query, page: String(page), pageSize: PAGE_SIZE })
+      .then((result) => {
+        setPerfumes(result.items);
+        setTotalPages(result.totalPages);
+        setTotalCount(result.totalCount);
+      })
       .catch((err) => setError(err instanceof ApiError ? err.message : "No se pudieron cargar los perfumes."));
-  }, []);
+  }, [query, page]);
 
   return (
     <div>
@@ -27,6 +40,22 @@ export default function AdminPerfumesPage() {
         <p className="text-sm text-muted">Cambia el precio, la disponibilidad o si aparece en la portada, y pulsa Guardar. Para todo lo demás, usa Editar.</p>
         <Link href="/admin/perfumes/nuevo" className={buttonPrimary}><Plus className="size-4" /> Nuevo perfume</Link>
       </div>
+
+      <form
+        onSubmit={(e) => {
+          e.preventDefault();
+          setPage(1);
+          setQuery(search.trim());
+        }}
+        className="mb-6 flex flex-wrap items-center gap-3"
+      >
+        <div className="relative w-full max-w-sm">
+          <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted" />
+          <input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Buscar por nombre o marca" className={`${input} pl-9`} />
+        </div>
+        <button type="submit" className="rounded-full bg-surface px-4 py-2 text-sm font-semibold hover:text-accent">Buscar</button>
+        <span className="text-sm text-muted">{totalCount} perfumes</span>
+      </form>
 
       {error && <p className="mb-4 rounded-2xl bg-red-500/10 p-4 text-sm text-red-600 dark:text-red-400">{error}</p>}
       {!perfumes && !error && <p className="text-muted">Cargando perfumes…</p>}
@@ -50,6 +79,14 @@ export default function AdminPerfumesPage() {
               ))}
             </tbody>
           </table>
+        </div>
+      )}
+
+      {totalPages > 1 && (
+        <div className="mt-6 flex items-center justify-center gap-3 text-sm">
+          <button type="button" disabled={page <= 1} onClick={() => setPage(page - 1)} className="rounded-full bg-surface px-4 py-2 font-semibold disabled:opacity-40">← Anterior</button>
+          <span className="text-muted">Página {page} de {totalPages}</span>
+          <button type="button" disabled={page >= totalPages} onClick={() => setPage(page + 1)} className="rounded-full bg-surface px-4 py-2 font-semibold disabled:opacity-40">Siguiente →</button>
         </div>
       )}
     </div>
@@ -96,7 +133,7 @@ function PerfumeRow({ perfume }: { perfume: PerfumeListItem }) {
           </div>
           <div>
             <p className="font-semibold">{perfume.name}</p>
-            <p className="text-xs text-muted">{perfume.brandName} · {perfume.sizeMl} ml</p>
+            <p className="text-xs text-muted">{perfume.brandName}{perfume.sizeMl ? ` · ${perfume.sizeMl} ml` : ""}</p>
           </div>
         </div>
       </td>

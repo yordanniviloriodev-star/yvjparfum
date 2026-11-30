@@ -11,7 +11,7 @@ export const inicio = {
     titulo: "Encuentra la fragancia que refleja",
     palabrasQueRotan: ["tu historia", "tu estilo", "tu esencia", "tu momento"],
     // Texto debajo del título.
-    subtitulo: "Perfumes originales árabes, de diseñador y nicho, con la asesoría que necesitas para elegir bien.",
+    subtitulo: "Perfumes nicho, de diseñador y arabes, con la asesoría que necesitas para elegir bien.",
     botonCatalogo: "Ver catálogo",
     botonAsesoria: "Pedir asesoría",
     mensajeWhatsApp: "¡Hola YVJPARFUM! Quisiera asesoría para elegir un perfume.",

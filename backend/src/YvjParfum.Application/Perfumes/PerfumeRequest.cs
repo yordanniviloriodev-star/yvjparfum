@@ -15,8 +15,9 @@ public record PerfumeRequest(
     [EnumDataType(typeof(Gender), ErrorMessage = "El género no es válido.")]
     Gender Gender,
 
+    // Opcional: los sets de regalo no tienen un solo tamaño.
     [Range(1, 1000, ErrorMessage = "El tamaño debe estar entre 1 y 1000 ml.")]
-    int SizeMl,
+    int? SizeMl,
 
     [Range(typeof(decimal), "0.01", "99999999.99",
         ParseLimitsInInvariantCulture = true,
@@ -40,7 +41,13 @@ public record PerfumeRequest(
 
     bool IsFeatured = false,
 
-    List<PerfumeNoteRequest>? Notes = null);
+    List<PerfumeNoteRequest>? Notes = null,
+
+    [StringLength(40, ErrorMessage = "La presentación no puede pasar de 40 caracteres.")]
+    string? Format = null,
+
+    [MaxLength(8, ErrorMessage = "Un perfume puede tener como máximo 8 acordes.")]
+    List<string>? Accords = null);
 
 public record PerfumeNoteRequest(
     [Range(1, int.MaxValue, ErrorMessage = "Debes indicar la nota olfativa.")]

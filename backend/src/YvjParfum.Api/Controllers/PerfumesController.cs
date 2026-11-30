@@ -14,6 +14,11 @@ public class PerfumesController(PerfumeService perfumeService) : ControllerBase
     public async Task<ActionResult<PagedResult<PerfumeListItemDto>>> GetAll([FromQuery] PerfumeQuery query) =>
         Ok(await perfumeService.GetPagedAsync(query));
 
+    // GET /api/perfumes/accords → [{ "name": "Amaderado", "count": 116 }, ...]
+    [HttpGet("accords")]
+    public async Task<ActionResult<List<AccordCountDto>>> GetAccords() =>
+        Ok(await perfumeService.GetAccordsAsync());
+
     [HttpGet("{id:int}")]
     public async Task<ActionResult<PerfumeDetailDto>> GetById(int id) =>
         Ok(await perfumeService.GetByIdAsync(id));

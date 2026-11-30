@@ -3,7 +3,7 @@ export const site = {
   name: "YVJPARFUM",
   slogan: "Perfumes & Experiencias",
   description:
-    "Perfumes originales árabes, de diseñador y nicho en República Dominicana, con asesoría personalizada.",
+    "Perfumes nicho, de diseñador y arabes, con la asesoría que necesitas para elegir bien.",
   whatsappNumber: "18292642947",
   whatsappDisplay: "829-264-2947",
   instagram: "yvjparfum",

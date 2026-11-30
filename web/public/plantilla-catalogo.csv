@@ -1,4 +1,4 @@
-nombre;marca;coleccion;genero;ml;precio;disponibilidad;imagen;descripcion;destacado
-Khamrah;Lattafa;Árabes;Unisex;100;3500;Disponible;;Dulce y especiado, con dátiles, canela y vainilla.;si
-Sauvage Eau de Parfum;Dior;Diseñador;Masculino;100;9800;Disponible;;Fresco y especiado, ideal para todos los días.;
-Good Girl;Carolina Herrera;Diseñador;Femenino;80;8500;Agotado;;;
+nombre;marca;coleccion;genero;ml;precio;formato;acordes;disponibilidad;imagen;descripcion;destacado
+Khamrah;Lattafa;Árabe;Unisex;100;3500;;Gourmand, Especiado, Ambarado;Disponible;;Canela, dátiles, praliné, vainilla y haba tonka.;si
+Sauvage Eau de Parfum;Dior;Diseñador;Masculino;100;9800;;Aromático, Fresco, Especiado;Disponible;;Bergamota, pimienta, lavanda y ambroxan.;
+Good Girl · Set 3 piezas;Carolina Herrera;Diseñador;Femenino;;8500;Set de regalo;Floral, Gourmand;Agotado;;Perfume + loción corporal + miniatura.;

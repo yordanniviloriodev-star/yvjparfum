@@ -1,0 +1,6180 @@
+[
+ {
+  "name": "Odyssey Aoud · Body Spray",
+  "brand": "Armaf",
+  "category": "Árabe",
+  "gender": "Masculine",
+  "sizeMl": 200,
+  "price": 799,
+  "format": "Body Mist",
+  "accords": [
+   "Oud",
+   "Amaderado",
+   "Especiado"
+  ],
+  "description": null,
+  "image": "/catalogo/armaf-odyssey-aoud-body-spray-200.webp",
+  "isNew": false
+ },
+ {
+  "name": "Odyssey Homme · Body Spray",
+  "brand": "Armaf",
+  "category": "Árabe",
+  "gender": "Masculine",
+  "sizeMl": 200,
+  "price": 799,
+  "format": "Body Mist",
+  "accords": [
+   "Aromático",
+   "Ambarado",
+   "Amaderado"
+  ],
+  "description": "Cardamomo, mandarina, neroli, azahar, rosa, vainilla, ámbar, maderas y sándalo.",
+  "image": "/catalogo/armaf-odyssey-homme-body-spray-200.webp",
+  "isNew": false
+ },
+ {
+  "name": "Odyssey Tyrant · Body Spray",
+  "brand": "Armaf",
+  "category": "Árabe",
+  "gender": "Masculine",
+  "sizeMl": 200,
+  "price": 799,
+  "format": "Body Mist",
+  "accords": [
+   "Especiado",
+   "Ambarado",
+   "Amaderado"
+  ],
+  "description": null,
+  "image": "/catalogo/armaf-odyssey-tyrant-body-spray-200.webp",
+  "isNew": false
+ },
+ {
+  "name": "Club de Nuit Intense Man",
+  "brand": "Armaf",
+  "category": "Árabe",
+  "gender": "Masculine",
+  "sizeMl": 10,
+  "price": 1099,
+  "format": "Mini",
+  "accords": [
+   "Ahumado",
+   "Frutal",
+   "Amaderado"
+  ],
+  "description": "Piña, grosella negra, limón, bergamota, abedul, jazmín, ámbar gris y almizcle.",
+  "image": "/catalogo/armaf-club-de-nuit-intense-man-10.webp",
+  "isNew": false
+ },
+ {
+  "name": "Falcone Black Coal",
+  "brand": "Le Falconé",
+  "category": "Árabe",
+  "gender": "Masculine",
+  "sizeMl": 100,
+  "price": 2299,
+  "format": null,
+  "accords": [
+   "Especiado",
+   "Cuero",
+   "Ambarado"
+  ],
+  "description": "Cardamomo, azafrán, elemí, naranja, manzana, rosa, canela, cuero, vainilla, cedro y ámbar.",
+  "image": "/catalogo/le-falcone-falcone-black-coal-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Falcone Jasper",
+  "brand": "Le Falconé",
+  "category": "Árabe",
+  "gender": "Masculine",
+  "sizeMl": 100,
+  "price": 2299,
+  "format": null,
+  "accords": [
+   "Especiado",
+   "Amaderado",
+   "Ambarado"
+  ],
+  "description": "Nuez moscada, pimienta negra, bergamota, limón, azafrán, cedro, iris, haba tonka, vainilla y pachulí.",
+  "image": "/catalogo/le-falcone-falcone-jasper-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Alpine Homme Sport",
+  "brand": "Maison Alhambra",
+  "category": "Árabe",
+  "gender": "Masculine",
+  "sizeMl": 100,
+  "price": 2299,
+  "format": null,
+  "accords": [
+   "Fresco",
+   "Aromático",
+   "Amaderado"
+  ],
+  "description": null,
+  "image": "/catalogo/maison-alhambra-alpine-homme-sport-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Club de Nuit Urban Man",
+  "brand": "Armaf",
+  "category": "Árabe",
+  "gender": "Masculine",
+  "sizeMl": 100,
+  "price": 2399,
+  "format": null,
+  "accords": [
+   "Fresco",
+   "Especiado",
+   "Amaderado"
+  ],
+  "description": "Bergamota, menta, toronja, cardamomo, jengibre, lavanda, cedro, nuez moscada y pachulí.",
+  "image": "/catalogo/armaf-club-de-nuit-urban-man-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Odyssey Mandarin Sky",
+  "brand": "Armaf",
+  "category": "Árabe",
+  "gender": "Masculine",
+  "sizeMl": 100,
+  "price": 2399,
+  "format": null,
+  "accords": [
+   "Cítrico",
+   "Dulce",
+   "Ambarado"
+  ],
+  "description": "Mandarina, naranja, caramelo, haba tonka y vainilla.",
+  "image": "/catalogo/armaf-odyssey-mandarin-sky-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Asad Zanzibar",
+  "brand": "Lattafa",
+  "category": "Árabe",
+  "gender": "Masculine",
+  "sizeMl": 100,
+  "price": 2399,
+  "format": null,
+  "accords": [
+   "Vainilla",
+   "Atalcado",
+   "Especiado"
+  ],
+  "description": "Lavanda, pimienta negra, agua de coco, iris, sal, vainilla e incienso.",
+  "image": "/catalogo/lattafa-asad-zanzibar-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Fakhar Black",
+  "brand": "Lattafa",
+  "category": "Árabe",
+  "gender": "Masculine",
+  "sizeMl": 100,
+  "price": 2399,
+  "format": null,
+  "accords": [
+   "Aromático",
+   "Fresco",
+   "Amaderado"
+  ],
+  "description": "Manzana, jengibre, bergamota, lavanda, salvia, haba tonka, vetiver y cedro.",
+  "image": "/catalogo/lattafa-fakhar-black-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Nitro Red",
+  "brand": "Dumont",
+  "category": "Árabe",
+  "gender": "Masculine",
+  "sizeMl": 100,
+  "price": 2499,
+  "format": null,
+  "accords": [
+   "Especiado",
+   "Cítrico",
+   "Amaderado"
+  ],
+  "description": "Manzana, lavanda, bergamota, sandía, cedro, cálamo, ámbar, sándalo y pachulí.",
+  "image": "/catalogo/dumont-nitro-red-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Club de Nuit Intense Man",
+  "brand": "Armaf",
+  "category": "Árabe",
+  "gender": "Masculine",
+  "sizeMl": 105,
+  "price": 2599,
+  "format": null,
+  "accords": [
+   "Ahumado",
+   "Frutal",
+   "Amaderado"
+  ],
+  "description": "Piña, grosella negra, limón, bergamota, abedul, jazmín, ámbar gris y almizcle.",
+  "image": "/catalogo/armaf-club-de-nuit-intense-man-105.webp",
+  "isNew": false
+ },
+ {
+  "name": "Odyssey Homme",
+  "brand": "Armaf",
+  "category": "Árabe",
+  "gender": "Masculine",
+  "sizeMl": 100,
+  "price": 2599,
+  "format": null,
+  "accords": [
+   "Aromático",
+   "Ambarado",
+   "Amaderado"
+  ],
+  "description": "Cardamomo, mandarina, neroli, azahar, rosa, vainilla, ámbar, maderas y sándalo.",
+  "image": "/catalogo/armaf-odyssey-homme-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Royal Supreme Conquer",
+  "brand": "Rave",
+  "category": "Árabe",
+  "gender": "Masculine",
+  "sizeMl": 100,
+  "price": 2599,
+  "format": null,
+  "accords": [
+   "Fresco",
+   "Aromático",
+   "Amaderado"
+  ],
+  "description": null,
+  "image": "/catalogo/rave-royal-supreme-conquer-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Blue Jeans",
+  "brand": "Versace",
+  "category": "Diseñador",
+  "gender": "Masculine",
+  "sizeMl": 100,
+  "price": 2699,
+  "format": null,
+  "accords": [
+   "Aromático",
+   "Fougère",
+   "Ambarado"
+  ],
+  "description": "Bergamota, lavanda, anís, salvia, vainilla y sándalo.",
+  "image": "/catalogo/versace-blue-jeans-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Odyssey Aoud",
+  "brand": "Armaf",
+  "category": "Árabe",
+  "gender": "Masculine",
+  "sizeMl": 100,
+  "price": 2799,
+  "format": null,
+  "accords": [
+   "Oud",
+   "Amaderado",
+   "Especiado"
+  ],
+  "description": null,
+  "image": "/catalogo/armaf-odyssey-aoud-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Odyssey Mega",
+  "brand": "Armaf",
+  "category": "Árabe",
+  "gender": "Masculine",
+  "sizeMl": 100,
+  "price": 2799,
+  "format": null,
+  "accords": [
+   "Cítrico",
+   "Aromático",
+   "Fresco"
+  ],
+  "description": "Limón, bergamota, naranja, jengibre, menta, piña, salvia, enebro y geranio.",
+  "image": "/catalogo/armaf-odyssey-mega-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Asad Elixir",
+  "brand": "Lattafa",
+  "category": "Árabe",
+  "gender": "Masculine",
+  "sizeMl": 100,
+  "price": 2799,
+  "format": null,
+  "accords": [
+   "Ambarado",
+   "Especiado",
+   "Amaderado"
+  ],
+  "description": null,
+  "image": "/catalogo/lattafa-asad-elixir-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Odyssey Tyrant",
+  "brand": "Armaf",
+  "category": "Árabe",
+  "gender": "Masculine",
+  "sizeMl": 100,
+  "price": 2999,
+  "format": null,
+  "accords": [
+   "Especiado",
+   "Ambarado",
+   "Amaderado"
+  ],
+  "description": null,
+  "image": "/catalogo/armaf-odyssey-tyrant-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Chrome Legend",
+  "brand": "Azzaro",
+  "category": "Diseñador",
+  "gender": "Masculine",
+  "sizeMl": 100,
+  "price": 2999,
+  "format": null,
+  "accords": [
+   "Cítrico",
+   "Verde",
+   "Acuático"
+  ],
+  "description": "Té verde, higo, bergamota, notas marinas, almizcle y madera.",
+  "image": "/catalogo/azzaro-chrome-legend-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "F by Ferragamo Black",
+  "brand": "Ferragamo",
+  "category": "Diseñador",
+  "gender": "Masculine",
+  "sizeMl": 100,
+  "price": 2999,
+  "format": null,
+  "accords": [
+   "Aromático",
+   "Especiado",
+   "Amaderado"
+  ],
+  "description": "Pomelo, pimienta, lavanda, café, haba tonka y cuero.",
+  "image": "/catalogo/ferragamo-f-by-ferragamo-black-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Chrome",
+  "brand": "Azzaro",
+  "category": "Diseñador",
+  "gender": "Masculine",
+  "sizeMl": 30,
+  "price": 3099,
+  "format": null,
+  "accords": [
+   "Cítrico",
+   "Acuático",
+   "Aromático"
+  ],
+  "description": "Limón, bergamota, piña, notas marinas, jazmín, almizcle blanco y cedro.",
+  "image": "/catalogo/azzaro-chrome-30.webp",
+  "isNew": false
+ },
+ {
+  "name": "CK One Shock for Him",
+  "brand": "Calvin Klein",
+  "category": "Diseñador",
+  "gender": "Masculine",
+  "sizeMl": 200,
+  "price": 3099,
+  "format": null,
+  "accords": [
+   "Especiado",
+   "Ambarado",
+   "Aromático"
+  ],
+  "description": "Pepino, mandarina, pimienta negra, cardamomo, tabaco, pachulí y ámbar.",
+  "image": "/catalogo/calvin-klein-ck-one-shock-for-him-200.webp",
+  "isNew": false
+ },
+ {
+  "name": "Only The Brave",
+  "brand": "Diesel",
+  "category": "Diseñador",
+  "gender": "Masculine",
+  "sizeMl": 50,
+  "price": 3099,
+  "format": null,
+  "accords": [
+   "Cuero",
+   "Cítrico",
+   "Amaderado"
+  ],
+  "description": "Limón, mandarina, violeta, cuero, cedro, ámbar y benjuí.",
+  "image": "/catalogo/diesel-only-the-brave-50.webp",
+  "isNew": false
+ },
+ {
+  "name": "Paco Rabanne Pour Homme",
+  "brand": "Rabanne",
+  "category": "Diseñador",
+  "gender": "Masculine",
+  "sizeMl": 100,
+  "price": 3099,
+  "format": null,
+  "accords": [
+   "Aromático",
+   "Verde",
+   "Fougère"
+  ],
+  "description": "Romero, lavanda, salvia, geranio, miel, musgo de roble y ámbar.",
+  "image": "/catalogo/rabanne-paco-rabanne-pour-homme-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Eternity Aqua for Men",
+  "brand": "Calvin Klein",
+  "category": "Diseñador",
+  "gender": "Masculine",
+  "sizeMl": 100,
+  "price": 3299,
+  "format": null,
+  "accords": [
+   "Acuático",
+   "Fresco",
+   "Verde"
+  ],
+  "description": "Pepino, notas marinas, menta, salvia, musgo y madera de cedro.",
+  "image": "/catalogo/calvin-klein-eternity-aqua-for-men-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Only The Brave Eau de Parfum",
+  "brand": "Diesel",
+  "category": "Diseñador",
+  "gender": "Masculine",
+  "sizeMl": 50,
+  "price": 3399,
+  "format": null,
+  "accords": [
+   "Cuero",
+   "Ambarado",
+   "Amaderado"
+  ],
+  "description": "Limón, cuero, ámbar, cedro y benjuí.",
+  "image": "/catalogo/diesel-only-the-brave-eau-de-parfum-50.webp",
+  "isNew": false
+ },
+ {
+  "name": "Asad · Set 2 piezas",
+  "brand": "Lattafa",
+  "category": "Árabe",
+  "gender": "Masculine",
+  "sizeMl": null,
+  "price": 3499,
+  "format": "Set de regalo",
+  "accords": [
+   "Especiado",
+   "Ambarado",
+   "Amaderado"
+  ],
+  "description": "Pimienta negra, piña, tabaco, café, iris, vainilla, ámbar y pachulí.",
+  "image": "/catalogo/lattafa-asad-set-2-piezas-set.webp",
+  "isNew": false
+ },
+ {
+  "name": "Asad · Set 3 piezas",
+  "brand": "Lattafa",
+  "category": "Árabe",
+  "gender": "Masculine",
+  "sizeMl": null,
+  "price": 3499,
+  "format": "Set de regalo",
+  "accords": [
+   "Especiado",
+   "Ambarado",
+   "Amaderado"
+  ],
+  "description": "Pimienta negra, piña, tabaco, café, iris, vainilla, ámbar y pachulí.",
+  "image": "/catalogo/lattafa-asad-set-3-piezas-set.webp",
+  "isNew": false
+ },
+ {
+  "name": "Amber Oud Dubai Night",
+  "brand": "Al Haramain",
+  "category": "Árabe",
+  "gender": "Masculine",
+  "sizeMl": 75,
+  "price": 3799,
+  "format": null,
+  "accords": [
+   "Ambarado",
+   "Especiado",
+   "Dulce"
+  ],
+  "description": null,
+  "image": "/catalogo/al-haramain-amber-oud-dubai-night-75.webp",
+  "isNew": false
+ },
+ {
+  "name": "Chrome Azure",
+  "brand": "Azzaro",
+  "category": "Diseñador",
+  "gender": "Masculine",
+  "sizeMl": 100,
+  "price": 3799,
+  "format": null,
+  "accords": [
+   "Fresco",
+   "Acuático",
+   "Cítrico"
+  ],
+  "description": "Bergamota, limón, pimienta rosa, notas marinas, salvia, almizcle y madera.",
+  "image": "/catalogo/azzaro-chrome-azure-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Coach Green",
+  "brand": "Coach",
+  "category": "Diseñador",
+  "gender": "Masculine",
+  "sizeMl": 100,
+  "price": 3799,
+  "format": null,
+  "accords": [
+   "Verde",
+   "Aromático",
+   "Amaderado"
+  ],
+  "description": "Mandarina, té verde, menta, salvia, vetiver y madera.",
+  "image": "/catalogo/coach-coach-green-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Acqua di Giò Parfum",
+  "brand": "Giorgio Armani",
+  "category": "Diseñador",
+  "gender": "Masculine",
+  "sizeMl": 30,
+  "price": 3799,
+  "format": null,
+  "accords": [
+   "Acuático",
+   "Aromático",
+   "Amaderado"
+  ],
+  "description": "Bergamota, notas marinas, salvia, geranio, romero, pachulí e incienso.",
+  "image": "/catalogo/giorgio-armani-acqua-di-gio-parfum-30.webp",
+  "isNew": false
+ },
+ {
+  "name": "Club de Nuit Man · Set",
+  "brand": "Armaf",
+  "category": "Árabe",
+  "gender": "Masculine",
+  "sizeMl": null,
+  "price": 3999,
+  "format": "Set de regalo",
+  "accords": [
+   "Cítrico",
+   "Aromático",
+   "Amaderado"
+  ],
+  "description": "Mandarina, toronja, menta, canela, clavo, jengibre, pimienta, ámbar y especias.",
+  "image": "/catalogo/armaf-club-de-nuit-man-set-set.webp",
+  "isNew": false
+ },
+ {
+  "name": "Legend Red",
+  "brand": "Montblanc",
+  "category": "Diseñador",
+  "gender": "Masculine",
+  "sizeMl": 100,
+  "price": 3999,
+  "format": null,
+  "accords": [
+   "Frutal",
+   "Amaderado",
+   "Especiado"
+  ],
+  "description": "Naranja sanguina, cardamomo, cedro y madera ambarada.",
+  "image": "/catalogo/montblanc-legend-red-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Wanted Eau de Parfum",
+  "brand": "Azzaro",
+  "category": "Diseñador",
+  "gender": "Masculine",
+  "sizeMl": 50,
+  "price": 4199,
+  "format": null,
+  "accords": [
+   "Especiado",
+   "Amaderado",
+   "Aromático"
+  ],
+  "description": "Limón, jengibre, cardamomo, enebro, vetiver y haba tonka.",
+  "image": "/catalogo/azzaro-wanted-eau-de-parfum-50.webp",
+  "isNew": false
+ },
+ {
+  "name": "Club de Nuit Intense Man · Set 4 piezas",
+  "brand": "Armaf",
+  "category": "Árabe",
+  "gender": "Masculine",
+  "sizeMl": null,
+  "price": 4299,
+  "format": "Set de regalo",
+  "accords": [
+   "Ahumado",
+   "Frutal",
+   "Amaderado"
+  ],
+  "description": "Piña, grosella negra, limón, bergamota, abedul, jazmín, ámbar gris y almizcle.",
+  "image": "/catalogo/armaf-club-de-nuit-intense-man-set-4-piezas-set.webp",
+  "isNew": false
+ },
+ {
+  "name": "Odyssey Mandarin Sky · Set 4 piezas",
+  "brand": "Armaf",
+  "category": "Árabe",
+  "gender": "Masculine",
+  "sizeMl": null,
+  "price": 4299,
+  "format": "Set de regalo",
+  "accords": [
+   "Cítrico",
+   "Dulce",
+   "Ambarado"
+  ],
+  "description": "Mandarina, naranja, caramelo, haba tonka y vainilla.",
+  "image": "/catalogo/armaf-odyssey-mandarin-sky-set-4-piezas-set.webp",
+  "isNew": false
+ },
+ {
+  "name": "Azzaro Pour Homme Eau de Parfum",
+  "brand": "Azzaro",
+  "category": "Diseñador",
+  "gender": "Masculine",
+  "sizeMl": 100,
+  "price": 4499,
+  "format": null,
+  "accords": [
+   "Aromático",
+   "Especiado",
+   "Amaderado"
+  ],
+  "description": "Bergamota, lavanda, anís, cardamomo, vetiver y madera ambarada.",
+  "image": "/catalogo/azzaro-azzaro-pour-homme-eau-de-parfum-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Gentleman Réserve Privée",
+  "brand": "Givenchy",
+  "category": "Diseñador",
+  "gender": "Masculine",
+  "sizeMl": 60,
+  "price": 4499,
+  "format": null,
+  "accords": [
+   "Licoroso",
+   "Ambarado",
+   "Amaderado"
+  ],
+  "description": "Bergamota, iris, whisky, ámbar y madera de cedro.",
+  "image": "/catalogo/givenchy-gentleman-reserve-privee-60.webp",
+  "isNew": false
+ },
+ {
+  "name": "Michael Kors Pour Homme",
+  "brand": "Michael Kors",
+  "category": "Diseñador",
+  "gender": "Masculine",
+  "sizeMl": 100,
+  "price": 4499,
+  "format": null,
+  "accords": [
+   "Aromático",
+   "Especiado",
+   "Amaderado"
+  ],
+  "description": "Pomelo, bergamota, cardamomo, cedro y vetiver.",
+  "image": "/catalogo/michael-kors-michael-kors-pour-homme-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Invictus",
+  "brand": "Rabanne",
+  "category": "Diseñador",
+  "gender": "Masculine",
+  "sizeMl": 50,
+  "price": 4499,
+  "format": null,
+  "accords": [
+   "Fresco",
+   "Acuático",
+   "Amaderado"
+  ],
+  "description": "Toronja, notas marinas, mandarina, laurel, jazmín, guayaco y ámbar gris.",
+  "image": "/catalogo/rabanne-invictus-50.webp",
+  "isNew": false
+ },
+ {
+  "name": "π (Pi)",
+  "brand": "Givenchy",
+  "category": "Diseñador",
+  "gender": "Masculine",
+  "sizeMl": 100,
+  "price": 4599,
+  "format": null,
+  "accords": [
+   "Ambarado",
+   "Dulce",
+   "Atalcado"
+  ],
+  "description": "Mandarina, albahaca, almendra, vainilla, haba tonka y benjuí.",
+  "image": "/catalogo/givenchy-pi-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Amber Oud Dubai Night",
+  "brand": "Al Haramain",
+  "category": "Árabe",
+  "gender": "Masculine",
+  "sizeMl": 100,
+  "price": 4699,
+  "format": null,
+  "accords": [
+   "Ambarado",
+   "Especiado",
+   "Dulce"
+  ],
+  "description": null,
+  "image": "/catalogo/al-haramain-amber-oud-dubai-night-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "212 Sexy Men",
+  "brand": "Carolina Herrera",
+  "category": "Diseñador",
+  "gender": "Masculine",
+  "sizeMl": 100,
+  "price": 4699,
+  "format": null,
+  "accords": [
+   "Especiado",
+   "Dulce",
+   "Amaderado"
+  ],
+  "description": "Bergamota, mandarina, pimienta, cardamomo, vainilla, gardenia, sándalo y almizcle.",
+  "image": "/catalogo/carolina-herrera-212-sexy-men-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Light Blue pour Homme",
+  "brand": "Dolce&Gabbana",
+  "category": "Diseñador",
+  "gender": "Masculine",
+  "sizeMl": 100,
+  "price": 4699,
+  "format": null,
+  "accords": [
+   "Cítrico",
+   "Aromático",
+   "Acuático"
+  ],
+  "description": "Pomelo, bergamota, enebro, pimienta, romero, almizcle y musgo de roble.",
+  "image": "/catalogo/dolce-gabbana-light-blue-pour-homme-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "The One for Men EDT",
+  "brand": "Dolce&Gabbana",
+  "category": "Diseñador",
+  "gender": "Masculine",
+  "sizeMl": 100,
+  "price": 4799,
+  "format": null,
+  "accords": [
+   "Especiado",
+   "Tabaco",
+   "Ambarado"
+  ],
+  "description": "Toronja, albahaca, cardamomo, jengibre, tabaco, ámbar y cedro.",
+  "image": "/catalogo/dolce-gabbana-the-one-for-men-edt-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "The One Gold for Men",
+  "brand": "Dolce&Gabbana",
+  "category": "Diseñador",
+  "gender": "Masculine",
+  "sizeMl": 100,
+  "price": 4999,
+  "format": null,
+  "accords": [
+   "Especiado",
+   "Ambarado",
+   "Amaderado"
+  ],
+  "description": "Jengibre, cardamomo, cilantro, incienso, ámbar y pachulí.",
+  "image": "/catalogo/dolce-gabbana-the-one-gold-for-men-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "1 Million · Tester",
+  "brand": "Rabanne",
+  "category": "Diseñador",
+  "gender": "Masculine",
+  "sizeMl": 100,
+  "price": 5099,
+  "format": "Tester",
+  "accords": [
+   "Especiado",
+   "Dulce",
+   "Cuero"
+  ],
+  "description": "Toronja, menta, mandarina roja, canela, rosa, cuero y ámbar.",
+  "image": "/catalogo/rabanne-1-million-tester-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Invictus · Tester",
+  "brand": "Rabanne",
+  "category": "Diseñador",
+  "gender": "Masculine",
+  "sizeMl": 100,
+  "price": 5099,
+  "format": "Tester",
+  "accords": [
+   "Fresco",
+   "Acuático",
+   "Amaderado"
+  ],
+  "description": "Toronja, notas marinas, mandarina, laurel, jazmín, guayaco y ámbar gris.",
+  "image": "/catalogo/rabanne-invictus-tester-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Stronger With You",
+  "brand": "Emporio Armani",
+  "category": "Diseñador",
+  "gender": "Masculine",
+  "sizeMl": 100,
+  "price": 5199,
+  "format": null,
+  "accords": [
+   "Especiado",
+   "Dulce",
+   "Aromático"
+  ],
+  "description": "Cardamomo, pimienta rosa, violeta, salvia, castaña, vainilla y cedro.",
+  "image": "/catalogo/emporio-armani-stronger-with-you-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Stronger With You Parfum",
+  "brand": "Emporio Armani",
+  "category": "Diseñador",
+  "gender": "Masculine",
+  "sizeMl": 50,
+  "price": 5199,
+  "format": null,
+  "accords": [
+   "Ambarado",
+   "Dulce",
+   "Especiado"
+  ],
+  "description": "Vainilla, castaña, cardamomo, lavanda y notas ambarinas.",
+  "image": "/catalogo/emporio-armani-stronger-with-you-parfum-50.webp",
+  "isNew": false
+ },
+ {
+  "name": "Polo Black",
+  "brand": "Ralph Lauren",
+  "category": "Diseñador",
+  "gender": "Masculine",
+  "sizeMl": 100,
+  "price": 5199,
+  "format": null,
+  "accords": [
+   "Frutal",
+   "Aromático",
+   "Amaderado"
+  ],
+  "description": "Mango, mandarina, salvia, ajenjo, pachulí y sándalo.",
+  "image": "/catalogo/ralph-lauren-polo-black-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Polo Red · Set",
+  "brand": "Ralph Lauren",
+  "category": "Diseñador",
+  "gender": "Masculine",
+  "sizeMl": null,
+  "price": 5199,
+  "format": "Set de regalo",
+  "accords": [
+   "Especiado",
+   "Cítrico",
+   "Amaderado"
+  ],
+  "description": "Toronja, arándano rojo, azafrán, lavanda, café y madera roja.",
+  "image": "/catalogo/ralph-lauren-polo-red-set-set.webp",
+  "isNew": false
+ },
+ {
+  "name": "The One for Men EDP",
+  "brand": "Dolce&Gabbana",
+  "category": "Diseñador",
+  "gender": "Masculine",
+  "sizeMl": 150,
+  "price": 5299,
+  "format": null,
+  "accords": [
+   "Ambarado",
+   "Especiado",
+   "Tabaco"
+  ],
+  "description": "Pomelo, cilantro, cardamomo, jengibre, tabaco, ámbar y cedro.",
+  "image": "/catalogo/dolce-gabbana-the-one-for-men-edp-150.webp",
+  "isNew": false
+ },
+ {
+  "name": "CH Men Sport",
+  "brand": "Carolina Herrera",
+  "category": "Diseñador",
+  "gender": "Masculine",
+  "sizeMl": 100,
+  "price": 5399,
+  "format": null,
+  "accords": [
+   "Fresco",
+   "Aromático",
+   "Amaderado"
+  ],
+  "description": "Toronja, bergamota, jengibre, menta, vetiver y madera de cedro.",
+  "image": "/catalogo/carolina-herrera-ch-men-sport-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "K by Dolce&Gabbana Parfum",
+  "brand": "Dolce&Gabbana",
+  "category": "Diseñador",
+  "gender": "Masculine",
+  "sizeMl": 100,
+  "price": 5399,
+  "format": null,
+  "accords": [
+   "Aromático",
+   "Especiado",
+   "Amaderado"
+  ],
+  "description": "Bergamota, limón, cardamomo, lavanda, cedro, vetiver y pachulí.",
+  "image": "/catalogo/dolce-gabbana-k-by-dolce-gabbana-parfum-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "The One Pour Homme Parfum",
+  "brand": "Dolce&Gabbana",
+  "category": "Diseñador",
+  "gender": "Masculine",
+  "sizeMl": 100,
+  "price": 5399,
+  "format": null,
+  "accords": [
+   "Ambarado",
+   "Especiado",
+   "Amaderado"
+  ],
+  "description": "Cardamomo, pimienta negra, tabaco, ámbar y madera de cedro.",
+  "image": "/catalogo/dolce-gabbana-the-one-pour-homme-parfum-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Gentleman Eau de Parfum Boisée",
+  "brand": "Givenchy",
+  "category": "Diseñador",
+  "gender": "Masculine",
+  "sizeMl": 100,
+  "price": 5399,
+  "format": null,
+  "accords": [
+   "Amaderado",
+   "Gourmand",
+   "Especiado"
+  ],
+  "description": "Cacao, lirio, canela, cardamomo, vainilla y madera de sándalo.",
+  "image": "/catalogo/givenchy-gentleman-eau-de-parfum-boisee-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Gentleman Réserve Privée",
+  "brand": "Givenchy",
+  "category": "Diseñador",
+  "gender": "Masculine",
+  "sizeMl": 100,
+  "price": 5399,
+  "format": null,
+  "accords": [
+   "Licoroso",
+   "Ambarado",
+   "Amaderado"
+  ],
+  "description": "Bergamota, iris, whisky, ámbar y madera de cedro.",
+  "image": "/catalogo/givenchy-gentleman-reserve-privee-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Gentleman Society",
+  "brand": "Givenchy",
+  "category": "Diseñador",
+  "gender": "Masculine",
+  "sizeMl": 100,
+  "price": 5399,
+  "format": null,
+  "accords": [
+   "Amaderado",
+   "Aromático",
+   "Floral"
+  ],
+  "description": "Salvia, cardamomo, narciso, vetiver, vainilla y madera de cedro.",
+  "image": "/catalogo/givenchy-gentleman-society-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Boss The Scent · Set 3 piezas",
+  "brand": "Hugo Boss",
+  "category": "Diseñador",
+  "gender": "Masculine",
+  "sizeMl": null,
+  "price": 5399,
+  "format": "Set de regalo",
+  "accords": [
+   "Especiado",
+   "Ambarado",
+   "Cuero"
+  ],
+  "description": "Jengibre, maninka, lavanda, cuero y madera.",
+  "image": "/catalogo/hugo-boss-boss-the-scent-set-3-piezas-set.webp",
+  "isNew": false
+ },
+ {
+  "name": "Uomo Born in Roma",
+  "brand": "Valentino",
+  "category": "Diseñador",
+  "gender": "Masculine",
+  "sizeMl": 50,
+  "price": 5399,
+  "format": null,
+  "accords": [
+   "Aromático",
+   "Mineral",
+   "Amaderado"
+  ],
+  "description": "Sal, jengibre, salvia, violeta y vetiver.",
+  "image": "/catalogo/valentino-uomo-born-in-roma-50.webp",
+  "isNew": false
+ },
+ {
+  "name": "Uomo Born in Roma Coral Fantasy",
+  "brand": "Valentino",
+  "category": "Diseñador",
+  "gender": "Masculine",
+  "sizeMl": 50,
+  "price": 5399,
+  "format": null,
+  "accords": [
+   "Frutal",
+   "Aromático",
+   "Amaderado"
+  ],
+  "description": "Manzana, bergamota, salvia, haba tonka y vetiver.",
+  "image": "/catalogo/valentino-uomo-born-in-roma-coral-fantasy-50.webp",
+  "isNew": false
+ },
+ {
+  "name": "Uomo Born in Roma Green Stravaganza",
+  "brand": "Valentino",
+  "category": "Diseñador",
+  "gender": "Masculine",
+  "sizeMl": 50,
+  "price": 5399,
+  "format": null,
+  "accords": [
+   "Verde",
+   "Aromático",
+   "Amaderado"
+  ],
+  "description": "Bergamota, té verde, salvia, vetiver y madera.",
+  "image": "/catalogo/valentino-uomo-born-in-roma-green-stravaganza-50.webp",
+  "isNew": false
+ },
+ {
+  "name": "Eros Parfum",
+  "brand": "Versace",
+  "category": "Diseñador",
+  "gender": "Masculine",
+  "sizeMl": 100,
+  "price": 5399,
+  "format": null,
+  "accords": [
+   "Ambarado",
+   "Especiado",
+   "Amaderado"
+  ],
+  "description": "Menta, limón, pimienta, geranio, ámbar, cedro y vainilla.",
+  "image": "/catalogo/versace-eros-parfum-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Eros Eau de Parfum",
+  "brand": "Versace",
+  "category": "Diseñador",
+  "gender": "Masculine",
+  "sizeMl": 100,
+  "price": 5499,
+  "format": null,
+  "accords": [
+   "Aromático",
+   "Dulce",
+   "Ambarado"
+  ],
+  "description": "Menta, manzana verde, limón, vainilla, haba tonka y cedro.",
+  "image": "/catalogo/versace-eros-eau-de-parfum-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Eros Flame",
+  "brand": "Versace",
+  "category": "Diseñador",
+  "gender": "Masculine",
+  "sizeMl": 100,
+  "price": 5499,
+  "format": null,
+  "accords": [
+   "Cítrico",
+   "Especiado",
+   "Amaderado"
+  ],
+  "description": "Naranja sanguina, limón, pimienta negra, romero, vainilla y cedro.",
+  "image": "/catalogo/versace-eros-flame-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Luna Rossa Carbon",
+  "brand": "Prada",
+  "category": "Diseñador",
+  "gender": "Masculine",
+  "sizeMl": 100,
+  "price": 5599,
+  "format": null,
+  "accords": [
+   "Aromático",
+   "Metálico",
+   "Fresco"
+  ],
+  "description": "Bergamota, pimienta, lavanda, notas metálicas, ambroxan y pachulí.",
+  "image": "/catalogo/prada-luna-rossa-carbon-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "212 Men NYC",
+  "brand": "Carolina Herrera",
+  "category": "Diseñador",
+  "gender": "Masculine",
+  "sizeMl": 100,
+  "price": 5699,
+  "format": null,
+  "accords": [
+   "Especiado",
+   "Verde",
+   "Amaderado"
+  ],
+  "description": "Bergamota, hojas verdes, jengibre, especias, sándalo, incienso y almizcle.",
+  "image": "/catalogo/carolina-herrera-212-men-nyc-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "The One for Men · Set",
+  "brand": "Dolce&Gabbana",
+  "category": "Diseñador",
+  "gender": "Masculine",
+  "sizeMl": null,
+  "price": 5699,
+  "format": "Set de regalo",
+  "accords": [
+   "Especiado",
+   "Tabaco",
+   "Ambarado"
+  ],
+  "description": "Toronja, albahaca, cardamomo, jengibre, tabaco, ámbar y cedro.",
+  "image": "/catalogo/dolce-gabbana-the-one-for-men-set-set.webp",
+  "isNew": false
+ },
+ {
+  "name": "Le Male",
+  "brand": "Jean Paul Gaultier",
+  "category": "Diseñador",
+  "gender": "Masculine",
+  "sizeMl": 75,
+  "price": 5699,
+  "format": null,
+  "accords": [
+   "Aromático",
+   "Ambarado",
+   "Atalcado"
+  ],
+  "description": "Lavanda, menta, cardamomo, canela, vainilla y haba tonka.",
+  "image": "/catalogo/jean-paul-gaultier-le-male-75.webp",
+  "isNew": false
+ },
+ {
+  "name": "Le Male Le Parfum",
+  "brand": "Jean Paul Gaultier",
+  "category": "Diseñador",
+  "gender": "Masculine",
+  "sizeMl": 75,
+  "price": 5699,
+  "format": null,
+  "accords": [
+   "Ambarado",
+   "Aromático",
+   "Atalcado"
+  ],
+  "description": "Cardamomo, lavanda, iris, vainilla y madera.",
+  "image": "/catalogo/jean-paul-gaultier-le-male-le-parfum-75.webp",
+  "isNew": false
+ },
+ {
+  "name": "Invictus",
+  "brand": "Rabanne",
+  "category": "Diseñador",
+  "gender": "Masculine",
+  "sizeMl": 100,
+  "price": 5699,
+  "format": null,
+  "accords": [
+   "Fresco",
+   "Acuático",
+   "Amaderado"
+  ],
+  "description": "Toronja, notas marinas, mandarina, laurel, jazmín, guayaco y ámbar gris.",
+  "image": "/catalogo/rabanne-invictus-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Guilty Essence Pour Homme",
+  "brand": "Gucci",
+  "category": "Diseñador",
+  "gender": "Masculine",
+  "sizeMl": 100,
+  "price": 5899,
+  "format": null,
+  "accords": [
+   "Aromático",
+   "Verde",
+   "Amaderado"
+  ],
+  "description": "Bergamota, hojas verdes, lavanda, pachulí y madera de cedro.",
+  "image": "/catalogo/gucci-guilty-essence-pour-homme-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Uomo Born in Roma Intense",
+  "brand": "Valentino",
+  "category": "Diseñador",
+  "gender": "Masculine",
+  "sizeMl": 50,
+  "price": 5899,
+  "format": null,
+  "accords": [
+   "Ambarado",
+   "Aromático",
+   "Dulce"
+  ],
+  "description": "Vainilla, lavanda y vetiver.",
+  "image": "/catalogo/valentino-uomo-born-in-roma-intense-50.webp",
+  "isNew": false
+ },
+ {
+  "name": "Eros Energy",
+  "brand": "Versace",
+  "category": "Diseñador",
+  "gender": "Masculine",
+  "sizeMl": 100,
+  "price": 5899,
+  "format": null,
+  "accords": [
+   "Cítrico",
+   "Fresco",
+   "Amaderado"
+  ],
+  "description": "Bergamota, limón, naranja sanguina, pimienta rosa, almizcle y pachulí.",
+  "image": "/catalogo/versace-eros-energy-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Eros Parfum",
+  "brand": "Versace",
+  "category": "Diseñador",
+  "gender": "Masculine",
+  "sizeMl": 200,
+  "price": 5899,
+  "format": null,
+  "accords": [
+   "Ambarado",
+   "Especiado",
+   "Amaderado"
+  ],
+  "description": "Menta, limón, pimienta, geranio, ámbar, cedro y vainilla.",
+  "image": "/catalogo/versace-eros-parfum-200.webp",
+  "isNew": false
+ },
+ {
+  "name": "Spicebomb Night Vision",
+  "brand": "Viktor&Rolf",
+  "category": "Diseñador",
+  "gender": "Masculine",
+  "sizeMl": 100,
+  "price": 5899,
+  "format": null,
+  "accords": [
+   "Especiado",
+   "Frutal",
+   "Amaderado"
+  ],
+  "description": "Manzana verde, pimienta, cardamomo, lavanda, vainilla y madera.",
+  "image": "/catalogo/viktor-rolf-spicebomb-night-vision-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "212 VIP Black",
+  "brand": "Carolina Herrera",
+  "category": "Diseñador",
+  "gender": "Masculine",
+  "sizeMl": 100,
+  "price": 6099,
+  "format": null,
+  "accords": [
+   "Aromático",
+   "Ambarado",
+   "Dulce"
+  ],
+  "description": "Absenta, anís, lavanda, vainilla negra y almizcle.",
+  "image": "/catalogo/carolina-herrera-212-vip-black-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Bad Boy",
+  "brand": "Carolina Herrera",
+  "category": "Diseñador",
+  "gender": "Masculine",
+  "sizeMl": 150,
+  "price": 6199,
+  "format": null,
+  "accords": [
+   "Especiado",
+   "Amaderado",
+   "Dulce"
+  ],
+  "description": "Pimienta blanca y negra, bergamota, salvia, cacao, haba tonka y ámbar.",
+  "image": "/catalogo/carolina-herrera-bad-boy-150.webp",
+  "isNew": false
+ },
+ {
+  "name": "212 Heroes Forever Young",
+  "brand": "Carolina Herrera",
+  "category": "Diseñador",
+  "gender": "Masculine",
+  "sizeMl": 100,
+  "price": 6299,
+  "format": null,
+  "accords": [
+   "Fresco",
+   "Aromático",
+   "Amaderado"
+  ],
+  "description": "Pera, bergamota, lavanda, salvia, cuero, vetiver y almizcle.",
+  "image": "/catalogo/carolina-herrera-212-heroes-forever-young-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Acqua di Giò Pour Homme",
+  "brand": "Giorgio Armani",
+  "category": "Diseñador",
+  "gender": "Masculine",
+  "sizeMl": 100,
+  "price": 6299,
+  "format": null,
+  "accords": [
+   "Cítrico",
+   "Acuático",
+   "Aromático"
+  ],
+  "description": "Lima, limón, bergamota, notas marinas, jazmín, romero, pachulí y cedro.",
+  "image": "/catalogo/giorgio-armani-acqua-di-gio-pour-homme-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Spicebomb",
+  "brand": "Viktor&Rolf",
+  "category": "Diseñador",
+  "gender": "Masculine",
+  "sizeMl": 100,
+  "price": 6399,
+  "format": null,
+  "accords": [
+   "Especiado",
+   "Ambarado",
+   "Tabaco"
+  ],
+  "description": "Toronja, pimienta, chile, canela, azafrán, tabaco y cuero.",
+  "image": "/catalogo/viktor-rolf-spicebomb-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Bad Boy Extreme",
+  "brand": "Carolina Herrera",
+  "category": "Diseñador",
+  "gender": "Masculine",
+  "sizeMl": 100,
+  "price": 6499,
+  "format": null,
+  "accords": [
+   "Ambarado",
+   "Especiado",
+   "Gourmand"
+  ],
+  "description": "Cacao, haba tonka, pimienta, cardamomo, ámbar y madera.",
+  "image": "/catalogo/carolina-herrera-bad-boy-extreme-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Born in Roma Yellow Dream Uomo",
+  "brand": "Valentino",
+  "category": "Diseñador",
+  "gender": "Masculine",
+  "sizeMl": 100,
+  "price": 6599,
+  "format": null,
+  "accords": [
+   "Cítrico",
+   "Aromático",
+   "Amaderado"
+  ],
+  "description": "Limón, mandarina, jengibre, hojas de violeta y madera.",
+  "image": "/catalogo/valentino-born-in-roma-yellow-dream-uomo-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "CH Men",
+  "brand": "Carolina Herrera",
+  "category": "Diseñador",
+  "gender": "Masculine",
+  "sizeMl": 100,
+  "price": 6699,
+  "format": null,
+  "accords": [
+   "Cuero",
+   "Especiado",
+   "Amaderado"
+  ],
+  "description": "Bergamota, toronja, azafrán, cuero, gamuza, vetiver y ámbar.",
+  "image": "/catalogo/carolina-herrera-ch-men-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Phantom · Set 2 piezas",
+  "brand": "Rabanne",
+  "category": "Diseñador",
+  "gender": "Masculine",
+  "sizeMl": null,
+  "price": 6699,
+  "format": "Set de regalo",
+  "accords": [
+   "Aromático",
+   "Cítrico",
+   "Amaderado"
+  ],
+  "description": "Limón, lavanda, manzana, vainilla, vetiver y pachulí.",
+  "image": "/catalogo/rabanne-phantom-set-2-piezas-set.webp",
+  "isNew": false
+ },
+ {
+  "name": "Le Male Pride Edition",
+  "brand": "Jean Paul Gaultier",
+  "category": "Diseñador",
+  "gender": "Masculine",
+  "sizeMl": 125,
+  "price": 6899,
+  "format": null,
+  "accords": [
+   "Aromático",
+   "Ambarado",
+   "Atalcado"
+  ],
+  "description": "Lavanda, menta, cardamomo, canela, vainilla y haba tonka.",
+  "image": "/catalogo/jean-paul-gaultier-le-male-pride-edition-125.webp",
+  "isNew": false
+ },
+ {
+  "name": "The Most Wanted Intense · Set 3 piezas",
+  "brand": "Azzaro",
+  "category": "Diseñador",
+  "gender": "Masculine",
+  "sizeMl": null,
+  "price": 6999,
+  "format": "Set de regalo",
+  "accords": [
+   "Ambarado",
+   "Especiado",
+   "Caramelo"
+  ],
+  "description": "Cardamomo, toffee y madera ambarada. Incluye shampoo Wanted y miniatura de viaje.",
+  "image": "/catalogo/azzaro-the-most-wanted-intense-set-3-piezas-set.webp",
+  "isNew": false
+ },
+ {
+  "name": "Bvlgari Man Terrae Essence",
+  "brand": "Bvlgari",
+  "category": "Diseñador",
+  "gender": "Masculine",
+  "sizeMl": 100,
+  "price": 7199,
+  "format": null,
+  "accords": [
+   "Amaderado",
+   "Terroso",
+   "Cítrico"
+  ],
+  "description": "Bergamota, toronja, hojas de higuera, cedro, vetiver y ámbar.",
+  "image": "/catalogo/bvlgari-bvlgari-man-terrae-essence-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "212 VIP Black · Set 3 piezas",
+  "brand": "Carolina Herrera",
+  "category": "Diseñador",
+  "gender": "Masculine",
+  "sizeMl": null,
+  "price": 7299,
+  "format": "Set de regalo",
+  "accords": [
+   "Aromático",
+   "Ambarado",
+   "Dulce"
+  ],
+  "description": "Absenta, anís, lavanda, vainilla negra y almizcle.",
+  "image": "/catalogo/carolina-herrera-212-vip-black-set-3-piezas-set.webp",
+  "isNew": false
+ },
+ {
+  "name": "Stronger With You Intensely",
+  "brand": "Emporio Armani",
+  "category": "Diseñador",
+  "gender": "Masculine",
+  "sizeMl": 100,
+  "price": 7499,
+  "format": null,
+  "accords": [
+   "Ambarado",
+   "Dulce",
+   "Especiado"
+  ],
+  "description": "Pimienta rosa, enebro, canela, lavanda, toffee, vainilla, ámbar y haba tonka.",
+  "image": "/catalogo/emporio-armani-stronger-with-you-intensely-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "1 Million Royal",
+  "brand": "Rabanne",
+  "category": "Diseñador",
+  "gender": "Masculine",
+  "sizeMl": 100,
+  "price": 7499,
+  "format": null,
+  "accords": [
+   "Aromático",
+   "Amaderado",
+   "Especiado"
+  ],
+  "description": "Bergamota, lavanda, salvia, cardamomo, sándalo y cedro.",
+  "image": "/catalogo/rabanne-1-million-royal-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Forever Wanted Elixir",
+  "brand": "Azzaro",
+  "category": "Diseñador",
+  "gender": "Masculine",
+  "sizeMl": 100,
+  "price": 7599,
+  "format": null,
+  "accords": [
+   "Ambarado",
+   "Especiado",
+   "Amaderado"
+  ],
+  "description": "Versión elixir de la línea Wanted de Azzaro.",
+  "image": "/catalogo/azzaro-forever-wanted-elixir-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Phantom Legion",
+  "brand": "Rabanne",
+  "category": "Diseñador",
+  "gender": "Masculine",
+  "sizeMl": 100,
+  "price": 7699,
+  "format": null,
+  "accords": [
+   "Aromático",
+   "Fresco",
+   "Amaderado"
+  ],
+  "description": "Menta, limón, lavanda, vetiver y almizcle.",
+  "image": "/catalogo/rabanne-phantom-legion-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Phantom Parfum · Set 3 piezas",
+  "brand": "Rabanne",
+  "category": "Diseñador",
+  "gender": "Masculine",
+  "sizeMl": null,
+  "price": 7699,
+  "format": "Set de regalo",
+  "accords": [
+   "Aromático",
+   "Ambarado",
+   "Especiado"
+  ],
+  "description": "Lavanda, limón, vainilla, vetiver y pachulí.",
+  "image": "/catalogo/rabanne-phantom-parfum-set-3-piezas-set.webp",
+  "isNew": false
+ },
+ {
+  "name": "Luna Rossa Black",
+  "brand": "Prada",
+  "category": "Diseñador",
+  "gender": "Masculine",
+  "sizeMl": 100,
+  "price": 7799,
+  "format": null,
+  "accords": [
+   "Ambarado",
+   "Especiado",
+   "Amaderado"
+  ],
+  "description": "Bergamota, angélica, pachulí, ámbar, cumarina y almizcle.",
+  "image": "/catalogo/prada-luna-rossa-black-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Y Eau de Parfum Intense",
+  "brand": "Yves Saint Laurent",
+  "category": "Diseñador",
+  "gender": "Masculine",
+  "sizeMl": 60,
+  "price": 7799,
+  "format": null,
+  "accords": [
+   "Aromático",
+   "Ambarado",
+   "Amaderado"
+  ],
+  "description": "Bergamota, jengibre, salvia, geranio, haba tonka y cedro.",
+  "image": "/catalogo/yves-saint-laurent-y-eau-de-parfum-intense-60.webp",
+  "isNew": false
+ },
+ {
+  "name": "Bvlgari Man in Black · Set",
+  "brand": "Bvlgari",
+  "category": "Diseñador",
+  "gender": "Masculine",
+  "sizeMl": null,
+  "price": 7999,
+  "format": "Set de regalo",
+  "accords": [
+   "Especiado",
+   "Ambarado",
+   "Cuero"
+  ],
+  "description": "Ron, especias, cuero, nardo, iris, haba tonka y benjuí.",
+  "image": "/catalogo/bvlgari-bvlgari-man-in-black-set-set.webp",
+  "isNew": false
+ },
+ {
+  "name": "Stronger With You Absolutely",
+  "brand": "Emporio Armani",
+  "category": "Diseñador",
+  "gender": "Masculine",
+  "sizeMl": 100,
+  "price": 7999,
+  "format": null,
+  "accords": [
+   "Ambarado",
+   "Dulce",
+   "Licoroso"
+  ],
+  "description": "Ron, bergamota, castaña, lavanda, vainilla y pachulí.",
+  "image": "/catalogo/emporio-armani-stronger-with-you-absolutely-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Spicebomb · Edición especial",
+  "brand": "Viktor&Rolf",
+  "category": "Diseñador",
+  "gender": "Masculine",
+  "sizeMl": 100,
+  "price": 8199,
+  "format": null,
+  "accords": [
+   "Especiado",
+   "Ambarado",
+   "Tabaco"
+  ],
+  "description": "Pimienta, canela, azafrán, tabaco y cuero.",
+  "image": "/catalogo/viktor-rolf-spicebomb-edicion-especial-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Stronger With You Parfum",
+  "brand": "Emporio Armani",
+  "category": "Diseñador",
+  "gender": "Masculine",
+  "sizeMl": 100,
+  "price": 8399,
+  "format": null,
+  "accords": [
+   "Ambarado",
+   "Dulce",
+   "Especiado"
+  ],
+  "description": "Vainilla, castaña, cardamomo, lavanda y notas ambarinas.",
+  "image": "/catalogo/emporio-armani-stronger-with-you-parfum-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Bad Boy Cobalt Elixir",
+  "brand": "Carolina Herrera",
+  "category": "Diseñador",
+  "gender": "Masculine",
+  "sizeMl": 100,
+  "price": 8499,
+  "format": null,
+  "accords": [
+   "Especiado",
+   "Ambarado",
+   "Amaderado"
+  ],
+  "description": "Pimienta, cardamomo, lavanda, vainilla, haba tonka y pachulí.",
+  "image": "/catalogo/carolina-herrera-bad-boy-cobalt-elixir-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "MYSLF Eau de Parfum",
+  "brand": "Yves Saint Laurent",
+  "category": "Diseñador",
+  "gender": "Masculine",
+  "sizeMl": 100,
+  "price": 8499,
+  "format": null,
+  "accords": [
+   "Floral",
+   "Amaderado",
+   "Aromático"
+  ],
+  "description": "Bergamota, azahar, pachulí y madera ambarada.",
+  "image": "/catalogo/yves-saint-laurent-myslf-eau-de-parfum-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Luna Rossa Carbon · Set",
+  "brand": "Prada",
+  "category": "Diseñador",
+  "gender": "Masculine",
+  "sizeMl": null,
+  "price": 8799,
+  "format": "Set de regalo",
+  "accords": [
+   "Aromático",
+   "Metálico",
+   "Fresco"
+  ],
+  "description": "Bergamota, pimienta, lavanda, notas metálicas, ambroxan y pachulí.",
+  "image": "/catalogo/prada-luna-rossa-carbon-set-set.webp",
+  "isNew": false
+ },
+ {
+  "name": "Luna Rossa Black · Set",
+  "brand": "Prada",
+  "category": "Diseñador",
+  "gender": "Masculine",
+  "sizeMl": null,
+  "price": 9599,
+  "format": "Set de regalo",
+  "accords": [
+   "Ambarado",
+   "Especiado",
+   "Amaderado"
+  ],
+  "description": "Bergamota, angélica, pachulí, ámbar, cumarina y almizcle.",
+  "image": "/catalogo/prada-luna-rossa-black-set-set.webp",
+  "isNew": false
+ },
+ {
+  "name": "Le Male in Blue",
+  "brand": "Jean Paul Gaultier",
+  "category": "Diseñador",
+  "gender": "Masculine",
+  "sizeMl": 100,
+  "price": 9699,
+  "format": null,
+  "accords": [
+   "Aromático",
+   "Especiado",
+   "Ambarado"
+  ],
+  "description": "Lavanda, cardamomo, notas marinas, ámbar y madera.",
+  "image": "/catalogo/jean-paul-gaultier-le-male-in-blue-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Acqua di Giò Profondo",
+  "brand": "Giorgio Armani",
+  "category": "Diseñador",
+  "gender": "Masculine",
+  "sizeMl": 200,
+  "price": 10499,
+  "format": null,
+  "accords": [
+   "Acuático",
+   "Aromático",
+   "Fresco"
+  ],
+  "description": "Notas marinas, bergamota, mandarina verde, romero, lavanda, ciprés y ámbar mineral.",
+  "image": "/catalogo/giorgio-armani-acqua-di-gio-profondo-200.webp",
+  "isNew": false
+ },
+ {
+  "name": "Allure Homme Sport",
+  "brand": "Chanel",
+  "category": "Diseñador",
+  "gender": "Masculine",
+  "sizeMl": 100,
+  "price": 13099,
+  "format": null,
+  "accords": [
+   "Cítrico",
+   "Fresco",
+   "Almizclado"
+  ],
+  "description": "Naranja, notas marinas, aldehídos, pimienta, haba tonka, vetiver y almizcle blanco.",
+  "image": "/catalogo/chanel-allure-homme-sport-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Bleu de Chanel Parfum",
+  "brand": "Chanel",
+  "category": "Diseñador",
+  "gender": "Masculine",
+  "sizeMl": 100,
+  "price": 14499,
+  "format": null,
+  "accords": [
+   "Amaderado",
+   "Cítrico",
+   "Aromático"
+  ],
+  "description": "Limón, bergamota, menta, lavanda, sándalo de Nueva Caledonia y cedro.",
+  "image": "/catalogo/chanel-bleu-de-chanel-parfum-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "The Scent of Peace for Him",
+  "brand": "Bond No. 9",
+  "category": "Nicho",
+  "gender": "Masculine",
+  "sizeMl": 100,
+  "price": 17899,
+  "format": null,
+  "accords": [
+   "Fresco",
+   "Frutal",
+   "Amaderado"
+  ],
+  "description": "Bergamota, piña, enebro, grosella negra, cedro, vetiver, pachulí, musgo y almizcle.",
+  "image": "/catalogo/bond-no-9-the-scent-of-peace-for-him-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Tabarome",
+  "brand": "Creed",
+  "category": "Nicho",
+  "gender": "Masculine",
+  "sizeMl": 100,
+  "price": 17899,
+  "format": null,
+  "accords": [
+   "Tabaco",
+   "Especiado",
+   "Amaderado"
+  ],
+  "description": "Bergamota, jengibre, tabaco, pachulí, ámbar y sándalo.",
+  "image": "/catalogo/creed-tabarome-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Perseus",
+  "brand": "Parfums de Marly",
+  "category": "Nicho",
+  "gender": "Masculine",
+  "sizeMl": 125,
+  "price": 20699,
+  "format": null,
+  "accords": [
+   "Aromático",
+   "Fresco",
+   "Amaderado"
+  ],
+  "description": "Bergamota, pimienta rosa, lavanda, especias y maderas.",
+  "image": "/catalogo/parfums-de-marly-perseus-125.webp",
+  "isNew": false
+ },
+ {
+  "name": "Amber Romance · Body Mist",
+  "brand": "Victoria's Secret",
+  "category": "Diseñador",
+  "gender": "Feminine",
+  "sizeMl": 250,
+  "price": 1099,
+  "format": "Body Mist",
+  "accords": [
+   "Ambarado",
+   "Gourmand",
+   "Vainilla"
+  ],
+  "description": "Crema, ámbar y vainilla.",
+  "image": "/catalogo/victoria-s-secret-amber-romance-body-mist-250.webp",
+  "isNew": false
+ },
+ {
+  "name": "Aqua Kiss · Body Mist",
+  "brand": "Victoria's Secret",
+  "category": "Diseñador",
+  "gender": "Feminine",
+  "sizeMl": 250,
+  "price": 1099,
+  "format": "Body Mist",
+  "accords": [
+   "Floral",
+   "Fresco",
+   "Acuático"
+  ],
+  "description": "Margarita, gotas de lluvia y freesia.",
+  "image": "/catalogo/victoria-s-secret-aqua-kiss-body-mist-250.webp",
+  "isNew": false
+ },
+ {
+  "name": "Bare Vanilla · Body Mist",
+  "brand": "Victoria's Secret",
+  "category": "Diseñador",
+  "gender": "Feminine",
+  "sizeMl": 250,
+  "price": 1099,
+  "format": "Body Mist",
+  "accords": [
+   "Gourmand",
+   "Vainilla",
+   "Almizclado"
+  ],
+  "description": "Vainilla batida y cachemira.",
+  "image": "/catalogo/victoria-s-secret-bare-vanilla-body-mist-250.webp",
+  "isNew": false
+ },
+ {
+  "name": "Coconut Passion · Body Mist",
+  "brand": "Victoria's Secret",
+  "category": "Diseñador",
+  "gender": "Feminine",
+  "sizeMl": 250,
+  "price": 1099,
+  "format": "Body Mist",
+  "accords": [
+   "Gourmand",
+   "Coco",
+   "Vainilla"
+  ],
+  "description": "Coco, vainilla y almizcle.",
+  "image": "/catalogo/victoria-s-secret-coconut-passion-body-mist-250.webp",
+  "isNew": false
+ },
+ {
+  "name": "Love Spell · Body Mist",
+  "brand": "Victoria's Secret",
+  "category": "Diseñador",
+  "gender": "Feminine",
+  "sizeMl": 250,
+  "price": 1099,
+  "format": "Body Mist",
+  "accords": [
+   "Frutal",
+   "Floral",
+   "Dulce"
+  ],
+  "description": "Flor de cerezo y durazno.",
+  "image": "/catalogo/victoria-s-secret-love-spell-body-mist-250.webp",
+  "isNew": false
+ },
+ {
+  "name": "Midnight Bloom · Body Mist",
+  "brand": "Victoria's Secret",
+  "category": "Diseñador",
+  "gender": "Feminine",
+  "sizeMl": 250,
+  "price": 1099,
+  "format": "Body Mist",
+  "accords": [
+   "Floral",
+   "Frutal"
+  ],
+  "description": "Flores de medianoche y frutos rojos.",
+  "image": "/catalogo/victoria-s-secret-midnight-bloom-body-mist-250.webp",
+  "isNew": false
+ },
+ {
+  "name": "Pure Seduction · Body Mist",
+  "brand": "Victoria's Secret",
+  "category": "Diseñador",
+  "gender": "Feminine",
+  "sizeMl": 250,
+  "price": 1099,
+  "format": "Body Mist",
+  "accords": [
+   "Frutal",
+   "Floral",
+   "Jugoso"
+  ],
+  "description": "Ciruela roja y fresia.",
+  "image": "/catalogo/victoria-s-secret-pure-seduction-body-mist-250.webp",
+  "isNew": false
+ },
+ {
+  "name": "Velvet Petals · Body Mist",
+  "brand": "Victoria's Secret",
+  "category": "Diseñador",
+  "gender": "Feminine",
+  "sizeMl": 250,
+  "price": 1099,
+  "format": "Body Mist",
+  "accords": [
+   "Floral",
+   "Gourmand"
+  ],
+  "description": "Pétalos de flores y glaseado de almendra.",
+  "image": "/catalogo/victoria-s-secret-velvet-petals-body-mist-250.webp",
+  "isNew": false
+ },
+ {
+  "name": "Rio Radiance · Cheirosa '87",
+  "brand": "Sol De Janeiro",
+  "category": "Diseñador",
+  "gender": "Feminine",
+  "sizeMl": null,
+  "price": 1899,
+  "format": null,
+  "accords": [
+   "Floral blanco",
+   "Coco",
+   "Dulce"
+  ],
+  "description": "Leche de coco, arena, nardo, ylang- ylang, vainilla y ámbar.",
+  "image": "/catalogo/sol-de-janeiro-rio-radiance-cheirosa-87-set.webp",
+  "isNew": false
+ },
+ {
+  "name": "Cheirosa '40 · Jet Set",
+  "brand": "Sol De Janeiro",
+  "category": "Diseñador",
+  "gender": "Feminine",
+  "sizeMl": null,
+  "price": 2199,
+  "format": "Set de regalo",
+  "accords": [
+   "Frutal",
+   "Gourmand",
+   "Ambarado"
+  ],
+  "description": "Cereza negra, ciruela, chocolate, vainilla y ámbar.",
+  "image": "/catalogo/sol-de-janeiro-cheirosa-40-jet-set-set.webp",
+  "isNew": false
+ },
+ {
+  "name": "Cheirosa '40 · Bruma",
+  "brand": "Sol De Janeiro",
+  "category": "Diseñador",
+  "gender": "Feminine",
+  "sizeMl": 240,
+  "price": 2299,
+  "format": "Body Mist",
+  "accords": [
+   "Frutal",
+   "Gourmand",
+   "Ambarado"
+  ],
+  "description": "Cereza negra, ciruela, chocolate, vainilla y ámbar.",
+  "image": "/catalogo/sol-de-janeiro-cheirosa-40-bruma-240.webp",
+  "isNew": false
+ },
+ {
+  "name": "Cheirosa '59 · Jet Set",
+  "brand": "Sol De Janeiro",
+  "category": "Diseñador",
+  "gender": "Feminine",
+  "sizeMl": null,
+  "price": 2299,
+  "format": "Set de regalo",
+  "accords": [
+   "Floral",
+   "Gourmand",
+   "Cremoso"
+  ],
+  "description": "Jazmín, flor de pitahaya, vainilla y almizcle.",
+  "image": "/catalogo/sol-de-janeiro-cheirosa-59-jet-set-set.webp",
+  "isNew": false
+ },
+ {
+  "name": "Cheirosa '62 · Bruma",
+  "brand": "Sol De Janeiro",
+  "category": "Diseñador",
+  "gender": "Feminine",
+  "sizeMl": 240,
+  "price": 2299,
+  "format": "Body Mist",
+  "accords": [
+   "Gourmand",
+   "Dulce",
+   "Cremoso"
+  ],
+  "description": "Pistacho, almendra, caramelo salado, vainilla y sándalo.",
+  "image": "/catalogo/sol-de-janeiro-cheirosa-62-bruma-240.webp",
+  "isNew": false
+ },
+ {
+  "name": "Cheirosa '71 · Bruma",
+  "brand": "Sol De Janeiro",
+  "category": "Diseñador",
+  "gender": "Feminine",
+  "sizeMl": 240,
+  "price": 2299,
+  "format": "Body Mist",
+  "accords": [
+   "Frutal",
+   "Gourmand",
+   "Dulce"
+  ],
+  "description": "Frutos rojos, coco, caramelo y vainilla.",
+  "image": "/catalogo/sol-de-janeiro-cheirosa-71-bruma-240.webp",
+  "isNew": false
+ },
+ {
+  "name": "Bombshell",
+  "brand": "Zakat",
+  "category": "Árabe",
+  "gender": "Feminine",
+  "sizeMl": 100,
+  "price": 2299,
+  "format": null,
+  "accords": [
+   "Gourmand",
+   "Frutal",
+   "Dulce"
+  ],
+  "description": "Azúcar, frutos rojos, mandarina, vainilla, cacao, rosa, haba tonka, ámbar y almizcle.",
+  "image": "/catalogo/zakat-bombshell-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Dahlia",
+  "brand": "Zakat",
+  "category": "Árabe",
+  "gender": "Feminine",
+  "sizeMl": 100,
+  "price": 2299,
+  "format": null,
+  "accords": [
+   "Floral",
+   "Frutal",
+   "Amaderado"
+  ],
+  "description": "Lichi, bergamota, rosa, magnolia, cedro de Virginia y almizcle.",
+  "image": "/catalogo/zakat-dahlia-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Halaya",
+  "brand": "Zakat",
+  "category": "Árabe",
+  "gender": "Feminine",
+  "sizeMl": 100,
+  "price": 2299,
+  "format": null,
+  "accords": [
+   "Gourmand",
+   "Frutal",
+   "Floral"
+  ],
+  "description": "Bergamota, mandarina, durazno blanco, azahar, vetiver, akigalawood y almizcle.",
+  "image": "/catalogo/zakat-halaya-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Club de Nuit White Imperiale",
+  "brand": "Armaf",
+  "category": "Árabe",
+  "gender": "Feminine",
+  "sizeMl": 100,
+  "price": 2399,
+  "format": null,
+  "accords": [
+   "Floral",
+   "Frutal",
+   "Almizclado"
+  ],
+  "description": "Lichi, bergamota, nuez moscada, rosa turca, vainilla, almizcle, peonía, incienso y cashmeran.",
+  "image": "/catalogo/armaf-club-de-nuit-white-imperiale-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Fursan White",
+  "brand": "Khadlaj",
+  "category": "Árabe",
+  "gender": "Feminine",
+  "sizeMl": 100,
+  "price": 2399,
+  "format": null,
+  "accords": [
+   "Aromático",
+   "Fresco",
+   "Amaderado"
+  ],
+  "description": null,
+  "image": "/catalogo/khadlaj-fursan-white-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Fakhar Rose",
+  "brand": "Lattafa",
+  "category": "Árabe",
+  "gender": "Feminine",
+  "sizeMl": 100,
+  "price": 2399,
+  "format": null,
+  "accords": [
+   "Floral",
+   "Frutal",
+   "Almizclado"
+  ],
+  "description": "Frutas, lirio, granada, aldehídos, nardo, jazmín, gardenia, ylang-ylang y madreselva.",
+  "image": "/catalogo/lattafa-fakhar-rose-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Yara",
+  "brand": "Lattafa",
+  "category": "Árabe",
+  "gender": "Feminine",
+  "sizeMl": 100,
+  "price": 2399,
+  "format": null,
+  "accords": [
+   "Gourmand",
+   "Frutal",
+   "Atalcado"
+  ],
+  "description": "Orquídea, heliotropo, mandarina, frutas tropicales, gourmand, vainilla y almizcle.",
+  "image": "/catalogo/lattafa-yara-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Yara Candy",
+  "brand": "Lattafa",
+  "category": "Árabe",
+  "gender": "Feminine",
+  "sizeMl": 100,
+  "price": 2399,
+  "format": null,
+  "accords": [
+   "Gourmand",
+   "Frutal",
+   "Dulce"
+  ],
+  "description": null,
+  "image": "/catalogo/lattafa-yara-candy-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Yara Tous",
+  "brand": "Lattafa",
+  "category": "Árabe",
+  "gender": "Feminine",
+  "sizeMl": 100,
+  "price": 2399,
+  "format": null,
+  "accords": [
+   "Frutal",
+   "Tropical",
+   "Dulce"
+  ],
+  "description": null,
+  "image": "/catalogo/lattafa-yara-tous-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Red Jeans",
+  "brand": "Versace",
+  "category": "Diseñador",
+  "gender": "Feminine",
+  "sizeMl": 100,
+  "price": 2499,
+  "format": null,
+  "accords": [
+   "Floral",
+   "Frutal",
+   "Almizclado"
+  ],
+  "description": "Mandarina, fresia, violeta, jazmín, sándalo y almizcle.",
+  "image": "/catalogo/versace-red-jeans-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Tag Her Donna Colorata",
+  "brand": "Armaf",
+  "category": "Árabe",
+  "gender": "Feminine",
+  "sizeMl": 100,
+  "price": 2599,
+  "format": null,
+  "accords": [
+   "Frutal",
+   "Floral",
+   "Dulce"
+  ],
+  "description": null,
+  "image": "/catalogo/armaf-tag-her-donna-colorata-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Tag Her Donna di Terra",
+  "brand": "Armaf",
+  "category": "Árabe",
+  "gender": "Feminine",
+  "sizeMl": 100,
+  "price": 2599,
+  "format": null,
+  "accords": [
+   "Floral",
+   "Frutal",
+   "Ambarado"
+  ],
+  "description": null,
+  "image": "/catalogo/armaf-tag-her-donna-di-terra-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Yara Moi",
+  "brand": "Lattafa",
+  "category": "Árabe",
+  "gender": "Feminine",
+  "sizeMl": 100,
+  "price": 2599,
+  "format": null,
+  "accords": [
+   "Floral",
+   "Frutal",
+   "Atalcado"
+  ],
+  "description": "Jazmín, durazno, caramelo, ámbar, pachulí y sándalo.",
+  "image": "/catalogo/lattafa-yara-moi-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "9am",
+  "brand": "Afnan",
+  "category": "Árabe",
+  "gender": "Feminine",
+  "sizeMl": 100,
+  "price": 2699,
+  "format": null,
+  "accords": [
+   "Cítrico",
+   "Floral",
+   "Almizclado"
+  ],
+  "description": "Limón, mandarina, cardamomo, pimienta rosa, lavanda, azahar, manzana verde, rosa y almizcle.",
+  "image": "/catalogo/afnan-9am-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Berry On Top",
+  "brand": "Lattafa",
+  "category": "Árabe",
+  "gender": "Feminine",
+  "sizeMl": 100,
+  "price": 2699,
+  "format": null,
+  "accords": [
+   "Frutal",
+   "Gourmand",
+   "Dulce"
+  ],
+  "description": "Fresa, frutos rojos, crema, vainilla y almizcle.",
+  "image": "/catalogo/lattafa-berry-on-top-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Eclaire",
+  "brand": "Lattafa",
+  "category": "Árabe",
+  "gender": "Feminine",
+  "sizeMl": 100,
+  "price": 2699,
+  "format": null,
+  "accords": [
+   "Gourmand",
+   "Lácteo",
+   "Dulce"
+  ],
+  "description": "Caramelo, leche, azúcar, miel, flores blancas, vainilla y almizcle.",
+  "image": "/catalogo/lattafa-eclaire-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Fantasy Naked",
+  "brand": "Britney Spears",
+  "category": "Diseñador",
+  "gender": "Feminine",
+  "sizeMl": 100,
+  "price": 2799,
+  "format": null,
+  "accords": [
+   "Frutal",
+   "Floral",
+   "Dulce"
+  ],
+  "description": "Frambuesa, pera, flor de durazno, jazmín, vainilla y almizcle.",
+  "image": "/catalogo/britney-spears-fantasy-naked-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Yara Elixir",
+  "brand": "Lattafa",
+  "category": "Árabe",
+  "gender": "Feminine",
+  "sizeMl": 100,
+  "price": 2799,
+  "format": null,
+  "accords": [
+   "Frutal",
+   "Gourmand",
+   "Dulce"
+  ],
+  "description": null,
+  "image": "/catalogo/lattafa-yara-elixir-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Yara · Set 4 piezas",
+  "brand": "Lattafa",
+  "category": "Árabe",
+  "gender": "Feminine",
+  "sizeMl": 25,
+  "price": 3099,
+  "format": "Set de regalo",
+  "accords": [
+   "Gourmand",
+   "Frutal",
+   "Atalcado"
+  ],
+  "description": "Orquídea, heliotropo, mandarina, acorde gourmand, frutas tropicales, vainilla, almizcle y sándalo.",
+  "image": "/catalogo/lattafa-yara-set-4-piezas-25.webp",
+  "isNew": false
+ },
+ {
+  "name": "Haya",
+  "brand": "Lattafa",
+  "category": "Árabe",
+  "gender": "Feminine",
+  "sizeMl": 100,
+  "price": 3199,
+  "format": null,
+  "accords": [
+   "Frutal",
+   "Floral",
+   "Dulce"
+  ],
+  "description": null,
+  "image": "/catalogo/lattafa-haya-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "5th Avenue · Set 3 piezas",
+  "brand": "Elizabeth Arden",
+  "category": "Diseñador",
+  "gender": "Feminine",
+  "sizeMl": null,
+  "price": 3299,
+  "format": "Set de regalo",
+  "accords": [
+   "Floral",
+   "Fresco",
+   "Almizclado"
+  ],
+  "description": "Eau de parfum 5th Avenue con loción corporal y gel limpiador.",
+  "image": "/catalogo/elizabeth-arden-5th-avenue-set-3-piezas-set.webp",
+  "isNew": false
+ },
+ {
+  "name": "Guess 1981 · Set 3 piezas",
+  "brand": "Guess",
+  "category": "Diseñador",
+  "gender": "Feminine",
+  "sizeMl": null,
+  "price": 3499,
+  "format": "Set de regalo",
+  "accords": [
+   "Floral",
+   "Amaderado",
+   "Almizclado"
+  ],
+  "description": "Violeta, jazmín, iris, sándalo, cedro y almizcle.",
+  "image": "/catalogo/guess-guess-1981-set-3-piezas-set.webp",
+  "isNew": false
+ },
+ {
+  "name": "Odyssey Candee · Set 4 piezas",
+  "brand": "Armaf",
+  "category": "Árabe",
+  "gender": "Feminine",
+  "sizeMl": null,
+  "price": 3799,
+  "format": "Set de regalo",
+  "accords": [
+   "Gourmand",
+   "Dulce",
+   "Frutal"
+  ],
+  "description": null,
+  "image": "/catalogo/armaf-odyssey-candee-set-4-piezas-set.webp",
+  "isNew": false
+ },
+ {
+  "name": "Game of Spades Queen",
+  "brand": "Jo Milano Paris",
+  "category": "Árabe",
+  "gender": "Feminine",
+  "sizeMl": 100,
+  "price": 3799,
+  "format": null,
+  "accords": [
+   "Floral blanco",
+   "Rosa",
+   "Almizclado"
+  ],
+  "description": "Mandarina, fresia, jazmín sambac, rosa, lirio, almizcle, sándalo y ámbar.",
+  "image": "/catalogo/jo-milano-paris-game-of-spades-queen-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Game of Spades Win",
+  "brand": "Jo Milano Paris",
+  "category": "Árabe",
+  "gender": "Feminine",
+  "sizeMl": 100,
+  "price": 3799,
+  "format": null,
+  "accords": [],
+  "description": "Fragancia de la línea Game of Spades de Jo Milano Paris.",
+  "image": "/catalogo/jo-milano-paris-game-of-spades-win-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Lolita Lempicka · Edición limitada",
+  "brand": "Lolita Lempicka",
+  "category": "Diseñador",
+  "gender": "Feminine",
+  "sizeMl": 100,
+  "price": 3799,
+  "format": null,
+  "accords": [
+   "Gourmand",
+   "Anisado",
+   "Atalcado"
+  ],
+  "description": "Anís, violeta, regaliz, cereza, vainilla y haba tonka.",
+  "image": "/catalogo/lolita-lempicka-lolita-lempicka-edicion-limitada-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Club de Nuit Maleka",
+  "brand": "Armaf",
+  "category": "Árabe",
+  "gender": "Feminine",
+  "sizeMl": 100,
+  "price": 4099,
+  "format": null,
+  "accords": [
+   "Floral",
+   "Frutal",
+   "Dulce"
+  ],
+  "description": null,
+  "image": "/catalogo/armaf-club-de-nuit-maleka-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Sweet Like Candy · Set",
+  "brand": "Ariana Grande",
+  "category": "Diseñador",
+  "gender": "Feminine",
+  "sizeMl": 50,
+  "price": 4399,
+  "format": "Set de regalo",
+  "accords": [
+   "Gourmand",
+   "Frutal",
+   "Dulce"
+  ],
+  "description": "Mora, malvavisco, vainilla y almizcle.",
+  "image": "/catalogo/ariana-grande-sweet-like-candy-set-50.webp",
+  "isNew": false
+ },
+ {
+  "name": "Zodiac Libra",
+  "brand": "Jo Milano Paris",
+  "category": "Árabe",
+  "gender": "Feminine",
+  "sizeMl": 100,
+  "price": 4499,
+  "format": null,
+  "accords": [],
+  "description": "Colección Zodiac de Jo Milano Paris.",
+  "image": "/catalogo/jo-milano-paris-zodiac-libra-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Crystal Noir",
+  "brand": "Versace",
+  "category": "Diseñador",
+  "gender": "Feminine",
+  "sizeMl": 100,
+  "price": 4499,
+  "format": null,
+  "accords": [
+   "Floral",
+   "Especiado",
+   "Ambarado"
+  ],
+  "description": "Pimienta, jengibre, cardamomo, coco, gardenia, azahar, peonía, ámbar, almizcle y sándalo.",
+  "image": "/catalogo/versace-crystal-noir-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Hawas for Her",
+  "brand": "Rasasi",
+  "category": "Árabe",
+  "gender": "Feminine",
+  "sizeMl": 100,
+  "price": 4599,
+  "format": null,
+  "accords": [
+   "Frutal",
+   "Floral",
+   "Gourmand"
+  ],
+  "description": "Toronja, granada, manzana roja, jazmín, iris, pachulí, vetiver y praliné.",
+  "image": "/catalogo/rasasi-hawas-for-her-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Island Bliss",
+  "brand": "Armaf",
+  "category": "Árabe",
+  "gender": "Feminine",
+  "sizeMl": 100,
+  "price": 4699,
+  "format": null,
+  "accords": [
+   "Frutal",
+   "Tropical",
+   "Dulce"
+  ],
+  "description": null,
+  "image": "/catalogo/armaf-island-bliss-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Dolce Blue Jasmine",
+  "brand": "Dolce&Gabbana",
+  "category": "Diseñador",
+  "gender": "Feminine",
+  "sizeMl": 100,
+  "price": 4899,
+  "format": null,
+  "accords": [
+   "Floral",
+   "Frutal",
+   "Fresco"
+  ],
+  "description": "Pera, notas cítricas, jazmín, azahar, almizcle y madera.",
+  "image": "/catalogo/dolce-gabbana-dolce-blue-jasmine-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Dolce Garden",
+  "brand": "Dolce&Gabbana",
+  "category": "Diseñador",
+  "gender": "Feminine",
+  "sizeMl": 100,
+  "price": 4899,
+  "format": null,
+  "accords": [
+   "Floral",
+   "Gourmand",
+   "Dulce"
+  ],
+  "description": "Mandarina, coco, frangipani, magnolia, almendra, vainilla y sándalo.",
+  "image": "/catalogo/dolce-gabbana-dolce-garden-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Light Blue",
+  "brand": "Dolce&Gabbana",
+  "category": "Diseñador",
+  "gender": "Feminine",
+  "sizeMl": 100,
+  "price": 4999,
+  "format": null,
+  "accords": [
+   "Cítrico",
+   "Frutal",
+   "Fresco"
+  ],
+  "description": "Limón siciliano, manzana, cedro, jazmín, rosa blanca y almizcle.",
+  "image": "/catalogo/dolce-gabbana-light-blue-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Cloud Intense",
+  "brand": "Ariana Grande",
+  "category": "Diseñador",
+  "gender": "Feminine",
+  "sizeMl": 100,
+  "price": 5099,
+  "format": null,
+  "accords": [
+   "Gourmand",
+   "Cremoso",
+   "Ambarado"
+  ],
+  "description": "Lavanda, pera, coco, praliné, vainilla y almizcle.",
+  "image": "/catalogo/ariana-grande-cloud-intense-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Dolce Lily",
+  "brand": "Dolce&Gabbana",
+  "category": "Diseñador",
+  "gender": "Feminine",
+  "sizeMl": 100,
+  "price": 5199,
+  "format": null,
+  "accords": [
+   "Floral",
+   "Frutal",
+   "Almizclado"
+  ],
+  "description": "Pera, lirio, flor de durazno, almizcle y madera suave.",
+  "image": "/catalogo/dolce-gabbana-dolce-lily-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Donna Born in Roma",
+  "brand": "Valentino",
+  "category": "Diseñador",
+  "gender": "Feminine",
+  "sizeMl": 30,
+  "price": 5199,
+  "format": null,
+  "accords": [
+   "Floral",
+   "Gourmand",
+   "Ambarado"
+  ],
+  "description": "Grosella negra, bergamota, jazmín, vainilla bourbon y cashmeran.",
+  "image": "/catalogo/valentino-donna-born-in-roma-30.webp",
+  "isNew": false
+ },
+ {
+  "name": "Donna Born in Roma Coral Fantasy",
+  "brand": "Valentino",
+  "category": "Diseñador",
+  "gender": "Feminine",
+  "sizeMl": 30,
+  "price": 5199,
+  "format": null,
+  "accords": [
+   "Frutal",
+   "Floral",
+   "Dulce"
+  ],
+  "description": "Pera, bergamota, rosa, vainilla y cashmeran.",
+  "image": "/catalogo/valentino-donna-born-in-roma-coral-fantasy-30.webp",
+  "isNew": false
+ },
+ {
+  "name": "Donna Born in Roma",
+  "brand": "Valentino",
+  "category": "Diseñador",
+  "gender": "Feminine",
+  "sizeMl": 50,
+  "price": 5399,
+  "format": null,
+  "accords": [
+   "Floral",
+   "Gourmand",
+   "Ambarado"
+  ],
+  "description": "Grosella negra, bergamota, jazmín, vainilla bourbon y cashmeran.",
+  "image": "/catalogo/valentino-donna-born-in-roma-50.webp",
+  "isNew": false
+ },
+ {
+  "name": "Q Eau de Parfum Intense",
+  "brand": "Dolce&Gabbana",
+  "category": "Diseñador",
+  "gender": "Feminine",
+  "sizeMl": 100,
+  "price": 5699,
+  "format": null,
+  "accords": [
+   "Frutal",
+   "Floral",
+   "Ambarado"
+  ],
+  "description": "Cereza, limón, frambuesa, jazmín, heliotropo, ámbar y vainilla.",
+  "image": "/catalogo/dolce-gabbana-q-eau-de-parfum-intense-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Light Blue Eau Intense",
+  "brand": "Dolce&Gabbana",
+  "category": "Diseñador",
+  "gender": "Feminine",
+  "sizeMl": 100,
+  "price": 5899,
+  "format": null,
+  "accords": [
+   "Cítrico",
+   "Frutal",
+   "Acuático"
+  ],
+  "description": "Limón, manzana verde, jazmín, ámbar gris y almizcle.",
+  "image": "/catalogo/dolce-gabbana-light-blue-eau-intense-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Donna Born in Roma",
+  "brand": "Valentino",
+  "category": "Diseñador",
+  "gender": "Feminine",
+  "sizeMl": 100,
+  "price": 6099,
+  "format": null,
+  "accords": [
+   "Floral",
+   "Gourmand",
+   "Ambarado"
+  ],
+  "description": "Grosella negra, bergamota, jazmín, vainilla bourbon y cashmeran.",
+  "image": "/catalogo/valentino-donna-born-in-roma-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Lady Million Empire",
+  "brand": "Rabanne",
+  "category": "Diseñador",
+  "gender": "Feminine",
+  "sizeMl": 100,
+  "price": 6199,
+  "format": null,
+  "accords": [
+   "Gourmand",
+   "Frutal",
+   "Floral"
+  ],
+  "description": "Higo, pera, algodón de azúcar, flor de azahar y madera.",
+  "image": "/catalogo/rabanne-lady-million-empire-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Pour Femme Dylan Purple · Set 4 piezas",
+  "brand": "Versace",
+  "category": "Diseñador",
+  "gender": "Feminine",
+  "sizeMl": null,
+  "price": 6699,
+  "format": "Set de regalo",
+  "accords": [
+   "Frutal",
+   "Floral",
+   "Ambarado"
+  ],
+  "description": "Pera, bergamota, mandarina, fresia, ámbar y pachulí.",
+  "image": "/catalogo/versace-pour-femme-dylan-purple-set-4-piezas-set.webp",
+  "isNew": false
+ },
+ {
+  "name": "Devotion · Set",
+  "brand": "Dolce&Gabbana",
+  "category": "Diseñador",
+  "gender": "Feminine",
+  "sizeMl": null,
+  "price": 6899,
+  "format": "Set de regalo",
+  "accords": [
+   "Gourmand",
+   "Floral",
+   "Cítrico"
+  ],
+  "description": "Limón confitado, azahar, vainilla, panettone y almizcle.",
+  "image": "/catalogo/dolce-gabbana-devotion-set-set.webp",
+  "isNew": false
+ },
+ {
+  "name": "212 VIP Rosé",
+  "brand": "Carolina Herrera",
+  "category": "Diseñador",
+  "gender": "Feminine",
+  "sizeMl": 100,
+  "price": 7099,
+  "format": null,
+  "accords": [
+   "Frutal",
+   "Floral",
+   "Espumoso"
+  ],
+  "description": "Champán rosado, pimienta rosa, flor de durazno, madera y almizcle.",
+  "image": "/catalogo/carolina-herrera-212-vip-rose-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "212 Heroes for Her",
+  "brand": "Carolina Herrera",
+  "category": "Diseñador",
+  "gender": "Feminine",
+  "sizeMl": 100,
+  "price": 7399,
+  "format": null,
+  "accords": [
+   "Floral",
+   "Frutal",
+   "Gourmand"
+  ],
+  "description": "Cereza, pimienta rosa, peonía, rosa, praliné, vainilla y almizcle.",
+  "image": "/catalogo/carolina-herrera-212-heroes-for-her-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Scandal",
+  "brand": "Jean Paul Gaultier",
+  "category": "Diseñador",
+  "gender": "Feminine",
+  "sizeMl": 100,
+  "price": 8199,
+  "format": null,
+  "accords": [
+   "Gourmand",
+   "Floral",
+   "Dulce"
+  ],
+  "description": "Naranja sanguina, miel, gardenia, jazmín, cera de abejas y pachulí.",
+  "image": "/catalogo/jean-paul-gaultier-scandal-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Divine",
+  "brand": "Jean Paul Gaultier",
+  "category": "Diseñador",
+  "gender": "Feminine",
+  "sizeMl": 100,
+  "price": 8499,
+  "format": null,
+  "accords": [
+   "Floral",
+   "Marino",
+   "Gourmand"
+  ],
+  "description": "Notas marinas, lirio, merengue y frutos rojos.",
+  "image": "/catalogo/jean-paul-gaultier-divine-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Scandal Le Parfum",
+  "brand": "Jean Paul Gaultier",
+  "category": "Diseñador",
+  "gender": "Feminine",
+  "sizeMl": 100,
+  "price": 8499,
+  "format": null,
+  "accords": [
+   "Gourmand",
+   "Ambarado",
+   "Floral"
+  ],
+  "description": "Durazno, miel, haba tonka, sándalo y madera.",
+  "image": "/catalogo/jean-paul-gaultier-scandal-le-parfum-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Good Girl",
+  "brand": "Carolina Herrera",
+  "category": "Diseñador",
+  "gender": "Feminine",
+  "sizeMl": 100,
+  "price": 8799,
+  "format": null,
+  "accords": [
+   "Floral blanco",
+   "Gourmand",
+   "Ambarado"
+  ],
+  "description": "Almendra, café, jazmín sambac, nardo, cacao, haba tonka y vainilla.",
+  "image": "/catalogo/carolina-herrera-good-girl-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Scandal Le Parfum · Set 2 piezas",
+  "brand": "Jean Paul Gaultier",
+  "category": "Diseñador",
+  "gender": "Feminine",
+  "sizeMl": null,
+  "price": 8799,
+  "format": "Set de regalo",
+  "accords": [
+   "Gourmand",
+   "Ambarado",
+   "Floral"
+  ],
+  "description": "Durazno, miel, haba tonka, sándalo y madera.",
+  "image": "/catalogo/jean-paul-gaultier-scandal-le-parfum-set-2-piezas-set.webp",
+  "isNew": false
+ },
+ {
+  "name": "Fame · Set",
+  "brand": "Rabanne",
+  "category": "Diseñador",
+  "gender": "Feminine",
+  "sizeMl": null,
+  "price": 9099,
+  "format": "Set de regalo",
+  "accords": [
+   "Frutal",
+   "Floral",
+   "Ambarado"
+  ],
+  "description": "Mango, bergamota, jazmín, incienso y vainilla.",
+  "image": "/catalogo/rabanne-fame-set-set.webp",
+  "isNew": false
+ },
+ {
+  "name": "Good Girl Blush",
+  "brand": "Carolina Herrera",
+  "category": "Diseñador",
+  "gender": "Feminine",
+  "sizeMl": 100,
+  "price": 9599,
+  "format": null,
+  "accords": [
+   "Floral",
+   "Atalcado",
+   "Ambarado"
+  ],
+  "description": "Bergamota, peonía, ylang-ylang, vainilla y haba tonka.",
+  "image": "/catalogo/carolina-herrera-good-girl-blush-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Very Good Girl",
+  "brand": "Carolina Herrera",
+  "category": "Diseñador",
+  "gender": "Feminine",
+  "sizeMl": 100,
+  "price": 9699,
+  "format": null,
+  "accords": [
+   "Frutal",
+   "Floral",
+   "Dulce"
+  ],
+  "description": "Grosella roja, litchi, rosa, vainilla y vetiver.",
+  "image": "/catalogo/carolina-herrera-very-good-girl-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Good Girl Blush · Set 2 piezas",
+  "brand": "Carolina Herrera",
+  "category": "Diseñador",
+  "gender": "Feminine",
+  "sizeMl": null,
+  "price": 9999,
+  "format": "Set de regalo",
+  "accords": [
+   "Floral",
+   "Atalcado",
+   "Ambarado"
+  ],
+  "description": "Bergamota, peonía, ylang-ylang, vainilla y haba tonka.",
+  "image": "/catalogo/carolina-herrera-good-girl-blush-set-2-piezas-set.webp",
+  "isNew": false
+ },
+ {
+  "name": "Prada Candy · Set",
+  "brand": "Prada",
+  "category": "Diseñador",
+  "gender": "Feminine",
+  "sizeMl": null,
+  "price": 9999,
+  "format": "Set de regalo",
+  "accords": [
+   "Gourmand",
+   "Caramelo",
+   "Atalcado"
+  ],
+  "description": "Caramelo, almizcle, benjuí y vainilla.",
+  "image": "/catalogo/prada-prada-candy-set-set.webp",
+  "isNew": false
+ },
+ {
+  "name": "Sì Passione · Set",
+  "brand": "Giorgio Armani",
+  "category": "Diseñador",
+  "gender": "Feminine",
+  "sizeMl": null,
+  "price": 10099,
+  "format": "Set de regalo",
+  "accords": [
+   "Frutal",
+   "Floral",
+   "Ambarado"
+  ],
+  "description": "Grosella negra, pera, pimienta rosa, rosa, jazmín, vainilla y cedro.",
+  "image": "/catalogo/giorgio-armani-si-passione-set-set.webp",
+  "isNew": false
+ },
+ {
+  "name": "Sì · Set 3 piezas",
+  "brand": "Giorgio Armani",
+  "category": "Diseñador",
+  "gender": "Feminine",
+  "sizeMl": null,
+  "price": 10099,
+  "format": "Set de regalo",
+  "accords": [
+   "Chipre",
+   "Frutal",
+   "Dulce"
+  ],
+  "description": "Grosella negra, rosa de mayo, fresia, vainilla, pachulí y madera ambarada.",
+  "image": "/catalogo/giorgio-armani-si-set-3-piezas-set.webp",
+  "isNew": false
+ },
+ {
+  "name": "La Vie Est Belle Elixir",
+  "brand": "Lancôme",
+  "category": "Diseñador",
+  "gender": "Feminine",
+  "sizeMl": 100,
+  "price": 10299,
+  "format": null,
+  "accords": [
+   "Gourmand",
+   "Frutal",
+   "Floral"
+  ],
+  "description": "Frambuesa, rosa, jazmín, vainilla, café y praliné.",
+  "image": "/catalogo/lancome-la-vie-est-belle-elixir-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Good Girl Blush Bowtastic Edition",
+  "brand": "Carolina Herrera",
+  "category": "Diseñador",
+  "gender": "Feminine",
+  "sizeMl": 100,
+  "price": 10699,
+  "format": null,
+  "accords": [
+   "Floral",
+   "Atalcado",
+   "Ambarado"
+  ],
+  "description": "Bergamota, peonía, ylang-ylang, vainilla y haba tonka.",
+  "image": "/catalogo/carolina-herrera-good-girl-blush-bowtastic-edition-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "The Scent of Peace",
+  "brand": "Bond No. 9",
+  "category": "Nicho",
+  "gender": "Feminine",
+  "sizeMl": 50,
+  "price": 10899,
+  "format": null,
+  "accords": [
+   "Fresco",
+   "Floral",
+   "Almizclado"
+  ],
+  "description": "Toronja, grosella negra, lirio de los valles, hedione, cedro y almizcle.",
+  "image": "/catalogo/bond-no-9-the-scent-of-peace-50.webp",
+  "isNew": false
+ },
+ {
+  "name": "Donna Born in Roma Extradose",
+  "brand": "Valentino",
+  "category": "Diseñador",
+  "gender": "Feminine",
+  "sizeMl": 100,
+  "price": 11699,
+  "format": null,
+  "accords": [
+   "Floral",
+   "Gourmand",
+   "Ambarado"
+  ],
+  "description": "Grosella negra, jazmín, vainilla y madera.",
+  "image": "/catalogo/valentino-donna-born-in-roma-extradose-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Black Opium · Set",
+  "brand": "Yves Saint Laurent",
+  "category": "Diseñador",
+  "gender": "Feminine",
+  "sizeMl": null,
+  "price": 11699,
+  "format": "Set de regalo",
+  "accords": [
+   "Gourmand",
+   "Café",
+   "Floral"
+  ],
+  "description": "Café, vainilla, azahar, jazmín, pera y pachulí.",
+  "image": "/catalogo/yves-saint-laurent-black-opium-set-set.webp",
+  "isNew": false
+ },
+ {
+  "name": "Nuits de NoHo",
+  "brand": "Bond No. 9",
+  "category": "Nicho",
+  "gender": "Feminine",
+  "sizeMl": 100,
+  "price": 14399,
+  "format": null,
+  "accords": [
+   "Floral",
+   "Vainilla"
+  ],
+  "description": "Jazmín, vainilla cremosa y pachulí suave.",
+  "image": "/catalogo/bond-no-9-nuits-de-noho-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Delina Exclusif",
+  "brand": "Parfums de Marly",
+  "category": "Nicho",
+  "gender": "Feminine",
+  "sizeMl": 75,
+  "price": 21499,
+  "format": null,
+  "accords": [
+   "Floral",
+   "Frutal",
+   "Ambarado"
+  ],
+  "description": "Litchi, pera, rosa turca, incienso, oud y vainilla.",
+  "image": "/catalogo/parfums-de-marly-delina-exclusif-75.webp",
+  "isNew": false
+ },
+ {
+  "name": "Oriana · Set",
+  "brand": "Parfums de Marly",
+  "category": "Nicho",
+  "gender": "Feminine",
+  "sizeMl": null,
+  "price": 21499,
+  "format": "Set de regalo",
+  "accords": [
+   "Gourmand",
+   "Frutal",
+   "Floral"
+  ],
+  "description": "Frambuesa, pera, rosa, vainilla y almizcle.",
+  "image": "/catalogo/parfums-de-marly-oriana-set-set.webp",
+  "isNew": false
+ },
+ {
+  "name": "Odyssey Spectra · Body Spray",
+  "brand": "Armaf",
+  "category": "Árabe",
+  "gender": "Unisex",
+  "sizeMl": 200,
+  "price": 799,
+  "format": "Body Mist",
+  "accords": [
+   "Fresco",
+   "Especiado",
+   "Amaderado"
+  ],
+  "description": null,
+  "image": "/catalogo/armaf-odyssey-spectra-body-spray-200.webp",
+  "isNew": false
+ },
+ {
+  "name": "The Black 92",
+  "brand": "Emper",
+  "category": "Árabe",
+  "gender": "Unisex",
+  "sizeMl": 100,
+  "price": 2299,
+  "format": null,
+  "accords": [
+   "Amaderado",
+   "Ahumado",
+   "Especiado"
+  ],
+  "description": null,
+  "image": "/catalogo/emper-the-black-92-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Ejaazi",
+  "brand": "Lattafa",
+  "category": "Árabe",
+  "gender": "Unisex",
+  "sizeMl": 100,
+  "price": 2299,
+  "format": null,
+  "accords": [
+   "Ambarado",
+   "Especiado",
+   "Amaderado"
+  ],
+  "description": "Cítricos, naranja, lavanda, cardamomo, mirto, pimienta, pachulí, hoja de canela y lirio de los valles.",
+  "image": "/catalogo/lattafa-ejaazi-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Hayaati Gold Elixir",
+  "brand": "Lattafa",
+  "category": "Árabe",
+  "gender": "Unisex",
+  "sizeMl": 100,
+  "price": 2299,
+  "format": null,
+  "accords": [
+   "Ambarado",
+   "Dulce",
+   "Amaderado"
+  ],
+  "description": "Bergamota, toronja, grosella negra, cuero, azafrán, durazno, vainilla, ámbar y almizcle.",
+  "image": "/catalogo/lattafa-hayaati-gold-elixir-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Majestic Kurt",
+  "brand": "Le Falconé",
+  "category": "Árabe",
+  "gender": "Unisex",
+  "sizeMl": 100,
+  "price": 2299,
+  "format": null,
+  "accords": [
+   "Frutal",
+   "Floral",
+   "Cálido"
+  ],
+  "description": null,
+  "image": "/catalogo/le-falcone-majestic-kurt-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Majestic Supreme",
+  "brand": "Le Falconé",
+  "category": "Árabe",
+  "gender": "Unisex",
+  "sizeMl": 100,
+  "price": 2299,
+  "format": null,
+  "accords": [],
+  "description": "Fragancia árabe de Le Falconé.",
+  "image": "/catalogo/le-falcone-majestic-supreme-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Cheirosa '76 · Bruma",
+  "brand": "Sol De Janeiro",
+  "category": "Diseñador",
+  "gender": "Unisex",
+  "sizeMl": 240,
+  "price": 2299,
+  "format": "Body Mist",
+  "accords": [
+   "Frutal",
+   "Floral",
+   "Cremoso"
+  ],
+  "description": "Maracuyá, frambuesa, flor de cerezo y vainilla.",
+  "image": "/catalogo/sol-de-janeiro-cheirosa-76-bruma-240.webp",
+  "isNew": false
+ },
+ {
+  "name": "Crystal Aurum",
+  "brand": "Zakat",
+  "category": "Árabe",
+  "gender": "Unisex",
+  "sizeMl": 100,
+  "price": 2299,
+  "format": null,
+  "accords": [
+   "Licoroso",
+   "Especiado",
+   "Dulce"
+  ],
+  "description": "Coñac, canela, haba tonka, roble, vainilla, sándalo y praliné.",
+  "image": "/catalogo/zakat-crystal-aurum-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Crystal Garnate",
+  "brand": "Zakat",
+  "category": "Árabe",
+  "gender": "Unisex",
+  "sizeMl": 100,
+  "price": 2299,
+  "format": null,
+  "accords": [
+   "Ambarado",
+   "Frutal",
+   "Amaderado"
+  ],
+  "description": "Ciruela, grosella, oud, rosa, azafrán y madera ambarada.",
+  "image": "/catalogo/zakat-crystal-garnate-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Crystal Lazuli",
+  "brand": "Zakat",
+  "category": "Árabe",
+  "gender": "Unisex",
+  "sizeMl": 100,
+  "price": 2299,
+  "format": null,
+  "accords": [
+   "Cítrico",
+   "Aromático",
+   "Floral"
+  ],
+  "description": "Bergamota, mandarina, limón, lavanda, romero, azahar, neroli, jazmín, ámbar y ambreta.",
+  "image": "/catalogo/zakat-crystal-lazuli-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "9am Dive",
+  "brand": "Afnan",
+  "category": "Árabe",
+  "gender": "Unisex",
+  "sizeMl": 100,
+  "price": 2399,
+  "format": null,
+  "accords": [
+   "Frutal",
+   "Verde",
+   "Fresco"
+  ],
+  "description": "Notas cítricas, manzana verde, especias frescas y madera.",
+  "image": "/catalogo/afnan-9am-dive-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Odyssey Limoni Fresh",
+  "brand": "Armaf",
+  "category": "Árabe",
+  "gender": "Unisex",
+  "sizeMl": 100,
+  "price": 2399,
+  "format": null,
+  "accords": [
+   "Cítrico",
+   "Fresco",
+   "Verde"
+  ],
+  "description": null,
+  "image": "/catalogo/armaf-odyssey-limoni-fresh-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Odyssey Spectra",
+  "brand": "Armaf",
+  "category": "Árabe",
+  "gender": "Unisex",
+  "sizeMl": 100,
+  "price": 2399,
+  "format": null,
+  "accords": [
+   "Fresco",
+   "Especiado",
+   "Amaderado"
+  ],
+  "description": null,
+  "image": "/catalogo/armaf-odyssey-spectra-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Bade'e Al Oud Amethyst",
+  "brand": "Lattafa",
+  "category": "Árabe",
+  "gender": "Unisex",
+  "sizeMl": 100,
+  "price": 2399,
+  "format": null,
+  "accords": [
+   "Oud",
+   "Ambarado",
+   "Floral"
+  ],
+  "description": "Pimienta rosa, bergamota, rosa turca, rosa búlgara, jazmín, oud, ámbar y vainilla.",
+  "image": "/catalogo/lattafa-bade-e-al-oud-amethyst-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Bade'e Al Oud Oud for Glory",
+  "brand": "Lattafa",
+  "category": "Árabe",
+  "gender": "Unisex",
+  "sizeMl": 100,
+  "price": 2399,
+  "format": null,
+  "accords": [
+   "Oud",
+   "Ahumado",
+   "Especiado"
+  ],
+  "description": "Azafrán, nuez moscada, lavanda, oud, pachulí y almizcle.",
+  "image": "/catalogo/lattafa-bade-e-al-oud-oud-for-glory-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Bade'e Al Oud Sublime",
+  "brand": "Lattafa",
+  "category": "Árabe",
+  "gender": "Unisex",
+  "sizeMl": 100,
+  "price": 2399,
+  "format": null,
+  "accords": [
+   "Frutal",
+   "Floral",
+   "Ambarado"
+  ],
+  "description": null,
+  "image": "/catalogo/lattafa-bade-e-al-oud-sublime-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Eclaire Banoffi",
+  "brand": "Lattafa",
+  "category": "Árabe",
+  "gender": "Unisex",
+  "sizeMl": 100,
+  "price": 2399,
+  "format": null,
+  "accords": [
+   "Gourmand",
+   "Banana",
+   "Caramelo"
+  ],
+  "description": null,
+  "image": "/catalogo/lattafa-eclaire-banoffi-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Fakhar Gold",
+  "brand": "Lattafa",
+  "category": "Árabe",
+  "gender": "Unisex",
+  "sizeMl": 100,
+  "price": 2399,
+  "format": null,
+  "accords": [
+   "Ambarado",
+   "Dulce",
+   "Amaderado"
+  ],
+  "description": null,
+  "image": "/catalogo/lattafa-fakhar-gold-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Mayar Cherry Intense",
+  "brand": "Lattafa",
+  "category": "Árabe",
+  "gender": "Unisex",
+  "sizeMl": 100,
+  "price": 2399,
+  "format": null,
+  "accords": [
+   "Frutal",
+   "Cereza",
+   "Dulce"
+  ],
+  "description": null,
+  "image": "/catalogo/lattafa-mayar-cherry-intense-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Al Qiam Gold",
+  "brand": "Lattafa Pride",
+  "category": "Árabe",
+  "gender": "Unisex",
+  "sizeMl": 100,
+  "price": 2399,
+  "format": null,
+  "accords": [
+   "Ambarado",
+   "Dulce",
+   "Especiado"
+  ],
+  "description": "Frambuesa, azafrán, cuero, pachulí, oud, ámbar, benjuí, guayaco y vetiver.",
+  "image": "/catalogo/lattafa-pride-al-qiam-gold-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Odyssey Go Mango",
+  "brand": "Armaf",
+  "category": "Árabe",
+  "gender": "Unisex",
+  "sizeMl": 100,
+  "price": 2599,
+  "format": null,
+  "accords": [
+   "Frutal",
+   "Tropical",
+   "Dulce"
+  ],
+  "description": null,
+  "image": "/catalogo/armaf-odyssey-go-mango-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "9th Avenue New York · Metropolis",
+  "brand": "Emper",
+  "category": "Árabe",
+  "gender": "Unisex",
+  "sizeMl": 100,
+  "price": 2599,
+  "format": null,
+  "accords": [
+   "Frutal",
+   "Floral",
+   "Amaderado"
+  ],
+  "description": null,
+  "image": "/catalogo/emper-9th-avenue-new-york-metropolis-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Metropolis Gold",
+  "brand": "Emper",
+  "category": "Árabe",
+  "gender": "Unisex",
+  "sizeMl": 100,
+  "price": 2599,
+  "format": null,
+  "accords": [],
+  "description": "Fragancia de la línea Metropolis de Emper.",
+  "image": "/catalogo/emper-metropolis-gold-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Safeer",
+  "brand": "Lattafa",
+  "category": "Árabe",
+  "gender": "Unisex",
+  "sizeMl": 100,
+  "price": 2699,
+  "format": null,
+  "accords": [
+   "Amaderado",
+   "Especiado",
+   "Ambarado"
+  ],
+  "description": "Toronja, bergamota, jengibre, pimienta negra, caramelo, jazmín, heliotropo, guayaco y almizcle.",
+  "image": "/catalogo/lattafa-safeer-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Wazeer",
+  "brand": "Lattafa",
+  "category": "Árabe",
+  "gender": "Unisex",
+  "sizeMl": 100,
+  "price": 2699,
+  "format": null,
+  "accords": [
+   "Amaderado",
+   "Cuero",
+   "Especiado"
+  ],
+  "description": "Coñac, azafrán, nuez moscada, manzana, cedro, sándalo, whisky, roble y mirra.",
+  "image": "/catalogo/lattafa-wazeer-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Glacier Ultra",
+  "brand": "Maison Alhambra",
+  "category": "Árabe",
+  "gender": "Unisex",
+  "sizeMl": 100,
+  "price": 2699,
+  "format": null,
+  "accords": [
+   "Fresco",
+   "Aromático",
+   "Amaderado"
+  ],
+  "description": null,
+  "image": "/catalogo/maison-alhambra-glacier-ultra-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "9PM Elixir",
+  "brand": "Afnan",
+  "category": "Árabe",
+  "gender": "Unisex",
+  "sizeMl": 100,
+  "price": 2799,
+  "format": null,
+  "accords": [
+   "Ambarado",
+   "Dulce",
+   "Especiado"
+  ],
+  "description": null,
+  "image": "/catalogo/afnan-9pm-elixir-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Supremacy Gold",
+  "brand": "Afnan",
+  "category": "Árabe",
+  "gender": "Unisex",
+  "sizeMl": 100,
+  "price": 2899,
+  "format": null,
+  "accords": [
+   "Ambarado",
+   "Dulce",
+   "Especiado"
+  ],
+  "description": "Nuez moscada, violeta, flor de durazno, comino, iris, pachulí, ámbar, vainilla y oud.",
+  "image": "/catalogo/afnan-supremacy-gold-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Supremacy Noir",
+  "brand": "Afnan",
+  "category": "Árabe",
+  "gender": "Unisex",
+  "sizeMl": 100,
+  "price": 2899,
+  "format": null,
+  "accords": [
+   "Ambarado",
+   "Especiado",
+   "Amaderado"
+  ],
+  "description": "Abeto, bergamota, violeta, pino, cuero, lavanda, pachulí y ládano.",
+  "image": "/catalogo/afnan-supremacy-noir-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "CK Be",
+  "brand": "Calvin Klein",
+  "category": "Diseñador",
+  "gender": "Unisex",
+  "sizeMl": 200,
+  "price": 2999,
+  "format": null,
+  "accords": [
+   "Aromático",
+   "Almizclado",
+   "Fresco"
+  ],
+  "description": "Bergamota, lavanda, menta, magnolia, almizcle, sándalo y haba tonka.",
+  "image": "/catalogo/calvin-klein-ck-be-200.webp",
+  "isNew": false
+ },
+ {
+  "name": "Amber Oud Aqua Dubai",
+  "brand": "Al Haramain",
+  "category": "Árabe",
+  "gender": "Unisex",
+  "sizeMl": 75,
+  "price": 3099,
+  "format": null,
+  "accords": [
+   "Fresco",
+   "Acuático",
+   "Ambarado"
+  ],
+  "description": null,
+  "image": "/catalogo/al-haramain-amber-oud-aqua-dubai-75.webp",
+  "isNew": false
+ },
+ {
+  "name": "Amber Oud Rouge",
+  "brand": "Al Haramain",
+  "category": "Árabe",
+  "gender": "Unisex",
+  "sizeMl": 100,
+  "price": 3099,
+  "format": null,
+  "accords": [
+   "Ambarado",
+   "Frutal",
+   "Dulce"
+  ],
+  "description": "Azafrán, jazmín, ámbar gris, almizcle y cedro blanco.",
+  "image": "/catalogo/al-haramain-amber-oud-rouge-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Bade'e Al Oud Oud for Glory · Set",
+  "brand": "Lattafa",
+  "category": "Árabe",
+  "gender": "Unisex",
+  "sizeMl": null,
+  "price": 3099,
+  "format": "Set de regalo",
+  "accords": [
+   "Oud",
+   "Ahumado",
+   "Especiado"
+  ],
+  "description": "Azafrán, nuez moscada, lavanda, oud, pachulí y almizcle.",
+  "image": "/catalogo/lattafa-bade-e-al-oud-oud-for-glory-set-set.webp",
+  "isNew": false
+ },
+ {
+  "name": "Nebras",
+  "brand": "Lattafa",
+  "category": "Árabe",
+  "gender": "Unisex",
+  "sizeMl": 100,
+  "price": 3099,
+  "format": null,
+  "accords": [
+   "Gourmand",
+   "Cacao",
+   "Vainilla"
+  ],
+  "description": "Frutos rojos, mandarina, vainilla, cacao, rosa, azúcar, haba tonka, almizcle y ámbar.",
+  "image": "/catalogo/lattafa-nebras-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Art of Universe",
+  "brand": "Lattafa Pride",
+  "category": "Árabe",
+  "gender": "Unisex",
+  "sizeMl": 100,
+  "price": 3099,
+  "format": null,
+  "accords": [
+   "Ambarado",
+   "Dulce",
+   "Floral"
+  ],
+  "description": null,
+  "image": "/catalogo/lattafa-pride-art-of-universe-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Vintage Radio",
+  "brand": "Lattafa Pride",
+  "category": "Árabe",
+  "gender": "Unisex",
+  "sizeMl": 100,
+  "price": 3099,
+  "format": null,
+  "accords": [
+   "Ambarado",
+   "Cuero",
+   "Especiado"
+  ],
+  "description": null,
+  "image": "/catalogo/lattafa-pride-vintage-radio-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "CK One Gold",
+  "brand": "Calvin Klein",
+  "category": "Diseñador",
+  "gender": "Unisex",
+  "sizeMl": 100,
+  "price": 3199,
+  "format": null,
+  "accords": [
+   "Cítrico",
+   "Amaderado",
+   "Especiado"
+  ],
+  "description": "Bergamota, higo, jengibre, cuero, vetiver y madera de gaiac.",
+  "image": "/catalogo/calvin-klein-ck-one-gold-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "CK One",
+  "brand": "Calvin Klein",
+  "category": "Diseñador",
+  "gender": "Unisex",
+  "sizeMl": 200,
+  "price": 3299,
+  "format": null,
+  "accords": [
+   "Cítrico",
+   "Fresco",
+   "Almizclado"
+  ],
+  "description": "Limón, bergamota, piña, té verde, jazmín, almizcle y ámbar.",
+  "image": "/catalogo/calvin-klein-ck-one-200.webp",
+  "isNew": false
+ },
+ {
+  "name": "Night Shadow",
+  "brand": "Zimaya",
+  "category": "Árabe",
+  "gender": "Unisex",
+  "sizeMl": 100,
+  "price": 3299,
+  "format": null,
+  "accords": [
+   "Amaderado",
+   "Ambarado",
+   "Especiado"
+  ],
+  "description": null,
+  "image": "/catalogo/zimaya-night-shadow-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Odyssey Eau de Montagne",
+  "brand": "Armaf",
+  "category": "Árabe",
+  "gender": "Unisex",
+  "sizeMl": 100,
+  "price": 3399,
+  "format": null,
+  "accords": [
+   "Fresco",
+   "Aromático",
+   "Verde"
+  ],
+  "description": null,
+  "image": "/catalogo/armaf-odyssey-eau-de-montagne-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Odyssey Revolution",
+  "brand": "Armaf",
+  "category": "Árabe",
+  "gender": "Unisex",
+  "sizeMl": 100,
+  "price": 3399,
+  "format": null,
+  "accords": [
+   "Fresco",
+   "Especiado",
+   "Amaderado"
+  ],
+  "description": null,
+  "image": "/catalogo/armaf-odyssey-revolution-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Bade'e Al Oud Sublime · Set",
+  "brand": "Lattafa",
+  "category": "Árabe",
+  "gender": "Unisex",
+  "sizeMl": null,
+  "price": 3399,
+  "format": "Set de regalo",
+  "accords": [
+   "Frutal",
+   "Floral",
+   "Ambarado"
+  ],
+  "description": null,
+  "image": "/catalogo/lattafa-bade-e-al-oud-sublime-set-set.webp",
+  "isNew": false
+ },
+ {
+  "name": "Odyssey Mandarin Sky Elixir",
+  "brand": "Armaf",
+  "category": "Árabe",
+  "gender": "Unisex",
+  "sizeMl": 100,
+  "price": 3699,
+  "format": null,
+  "accords": [
+   "Cítrico",
+   "Dulce",
+   "Ambarado"
+  ],
+  "description": null,
+  "image": "/catalogo/armaf-odyssey-mandarin-sky-elixir-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Odyssey Black Forest",
+  "brand": "Armaf",
+  "category": "Árabe",
+  "gender": "Unisex",
+  "sizeMl": 100,
+  "price": 3799,
+  "format": null,
+  "accords": [
+   "Gourmand",
+   "Chocolate",
+   "Cereza"
+  ],
+  "description": null,
+  "image": "/catalogo/armaf-odyssey-black-forest-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Odyssey Mandarin Sky Vintage Edition",
+  "brand": "Armaf",
+  "category": "Árabe",
+  "gender": "Unisex",
+  "sizeMl": 100,
+  "price": 3799,
+  "format": null,
+  "accords": [
+   "Cítrico",
+   "Dulce",
+   "Ambarado"
+  ],
+  "description": null,
+  "image": "/catalogo/armaf-odyssey-mandarin-sky-vintage-edition-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Odyssey Marshmallow",
+  "brand": "Armaf",
+  "category": "Árabe",
+  "gender": "Unisex",
+  "sizeMl": 100,
+  "price": 3799,
+  "format": null,
+  "accords": [
+   "Gourmand",
+   "Malvavisco",
+   "Vainilla"
+  ],
+  "description": null,
+  "image": "/catalogo/armaf-odyssey-marshmallow-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Odyssey Toffee Coffee",
+  "brand": "Armaf",
+  "category": "Árabe",
+  "gender": "Unisex",
+  "sizeMl": 100,
+  "price": 3799,
+  "format": null,
+  "accords": [
+   "Gourmand",
+   "Café",
+   "Caramelo"
+  ],
+  "description": null,
+  "image": "/catalogo/armaf-odyssey-toffee-coffee-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Game of Spades All-In",
+  "brand": "Jo Milano Paris",
+  "category": "Árabe",
+  "gender": "Unisex",
+  "sizeMl": 100,
+  "price": 3799,
+  "format": null,
+  "accords": [
+   "Cítrico",
+   "Atalcado",
+   "Floral blanco"
+  ],
+  "description": "Naranja sanguina, mandarina, lima, limón, bergamota, flor de tiaré, almizcle y sándalo.",
+  "image": "/catalogo/jo-milano-paris-game-of-spades-all-in-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Game of Spades Bid",
+  "brand": "Jo Milano Paris",
+  "category": "Árabe",
+  "gender": "Unisex",
+  "sizeMl": 100,
+  "price": 3799,
+  "format": null,
+  "accords": [],
+  "description": "Fragancia de la línea Game of Spades de Jo Milano Paris.",
+  "image": "/catalogo/jo-milano-paris-game-of-spades-bid-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Game of Spades Bonus",
+  "brand": "Jo Milano Paris",
+  "category": "Árabe",
+  "gender": "Unisex",
+  "sizeMl": 100,
+  "price": 3799,
+  "format": null,
+  "accords": [
+   "Cítrico",
+   "Aromático",
+   "Verde"
+  ],
+  "description": "Naranja, limón, menta, grosella negra, albaricoque, albahaca, rosa, higo y dátiles.",
+  "image": "/catalogo/jo-milano-paris-game-of-spades-bonus-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Game of Spades Boston",
+  "brand": "Jo Milano Paris",
+  "category": "Árabe",
+  "gender": "Unisex",
+  "sizeMl": 100,
+  "price": 3799,
+  "format": null,
+  "accords": [],
+  "description": "Fragancia de la línea Game of Spades de Jo Milano Paris.",
+  "image": "/catalogo/jo-milano-paris-game-of-spades-boston-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Game of Spades Diamond",
+  "brand": "Jo Milano Paris",
+  "category": "Árabe",
+  "gender": "Unisex",
+  "sizeMl": 100,
+  "price": 3799,
+  "format": null,
+  "accords": [
+   "Amaderado",
+   "Especiado",
+   "Dulce"
+  ],
+  "description": "Coñac, pimienta negra, canela, haba tonka, roble, lavanda, ámbar, vainilla y praliné.",
+  "image": "/catalogo/jo-milano-paris-game-of-spades-diamond-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Game of Spades Double Bonus",
+  "brand": "Jo Milano Paris",
+  "category": "Árabe",
+  "gender": "Unisex",
+  "sizeMl": 100,
+  "price": 3799,
+  "format": null,
+  "accords": [
+   "Cítrico",
+   "Especiado",
+   "Aromático"
+  ],
+  "description": "Bergamota, mandarina, naranja, neroli, pimienta rosa, cardamomo, nuez moscada y vetiver.",
+  "image": "/catalogo/jo-milano-paris-game-of-spades-double-bonus-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Game of Spades Emerald",
+  "brand": "Jo Milano Paris",
+  "category": "Árabe",
+  "gender": "Unisex",
+  "sizeMl": 100,
+  "price": 3799,
+  "format": null,
+  "accords": [
+   "Cítrico",
+   "Especiado",
+   "Floral blanco"
+  ],
+  "description": "Toronja, jengibre, bergamota, azahar, neroli, almizcle y ambreta.",
+  "image": "/catalogo/jo-milano-paris-game-of-spades-emerald-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Game of Spades Full House",
+  "brand": "Jo Milano Paris",
+  "category": "Árabe",
+  "gender": "Unisex",
+  "sizeMl": 100,
+  "price": 3799,
+  "format": null,
+  "accords": [],
+  "description": "Fragancia de la línea Game of Spades de Jo Milano Paris.",
+  "image": "/catalogo/jo-milano-paris-game-of-spades-full-house-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Game of Spades Gold",
+  "brand": "Jo Milano Paris",
+  "category": "Árabe",
+  "gender": "Unisex",
+  "sizeMl": 100,
+  "price": 3799,
+  "format": null,
+  "accords": [
+   "Amaderado",
+   "Ambarado",
+   "Cítrico"
+  ],
+  "description": "Brandy, naranja, cedro, guayaco, jengibre, ámbar, sándalo, almizcle y pachulí.",
+  "image": "/catalogo/jo-milano-paris-game-of-spades-gold-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Game of Spades High Roller",
+  "brand": "Jo Milano Paris",
+  "category": "Árabe",
+  "gender": "Unisex",
+  "sizeMl": 100,
+  "price": 3799,
+  "format": null,
+  "accords": [
+   "Cítrico",
+   "Especiado",
+   "Aromático"
+  ],
+  "description": "Grosella negra, toronja, bergamota, cardamomo, jengibre, canela, pimienta rosa y pachulí.",
+  "image": "/catalogo/jo-milano-paris-game-of-spades-high-roller-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Game of Spades Jackpot",
+  "brand": "Jo Milano Paris",
+  "category": "Árabe",
+  "gender": "Unisex",
+  "sizeMl": 100,
+  "price": 3799,
+  "format": null,
+  "accords": [
+   "Dulce",
+   "Frutal",
+   "Vainilla"
+  ],
+  "description": "Cítricos, bergamota, notas frutales y dulces, vainilla, ámbar y almizcle.",
+  "image": "/catalogo/jo-milano-paris-game-of-spades-jackpot-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Game of Spades King",
+  "brand": "Jo Milano Paris",
+  "category": "Árabe",
+  "gender": "Unisex",
+  "sizeMl": 100,
+  "price": 3799,
+  "format": null,
+  "accords": [
+   "Cítrico",
+   "Frutal",
+   "Vainilla"
+  ],
+  "description": "Naranja, bergamota, limón, frutas, vainilla de Madagascar, ámbar y almizcle blanco.",
+  "image": "/catalogo/jo-milano-paris-game-of-spades-king-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Game of Spades Moon",
+  "brand": "Jo Milano Paris",
+  "category": "Árabe",
+  "gender": "Unisex",
+  "sizeMl": 100,
+  "price": 3799,
+  "format": null,
+  "accords": [
+   "Caramelo",
+   "Floral",
+   "Especiado"
+  ],
+  "description": "Caramelo, café, gardenia, jazmín, clavel, sándalo, pachulí y notas marinas.",
+  "image": "/catalogo/jo-milano-paris-game-of-spades-moon-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Game of Spades No Limit",
+  "brand": "Jo Milano Paris",
+  "category": "Árabe",
+  "gender": "Unisex",
+  "sizeMl": 100,
+  "price": 3799,
+  "format": null,
+  "accords": [
+   "Amaderado",
+   "Iris",
+   "Ambarado"
+  ],
+  "description": "Cítricos, amyris, iris, haba tonka y ámbar.",
+  "image": "/catalogo/jo-milano-paris-game-of-spades-no-limit-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Game of Spades Opal",
+  "brand": "Jo Milano Paris",
+  "category": "Árabe",
+  "gender": "Unisex",
+  "sizeMl": 100,
+  "price": 3799,
+  "format": null,
+  "accords": [
+   "Amaderado",
+   "Cítrico",
+   "Atalcado"
+  ],
+  "description": "Bergamota, pera, frambuesa, especias, peonía, jazmín, rosa, sándalo y almizcle.",
+  "image": "/catalogo/jo-milano-paris-game-of-spades-opal-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Game of Spades Rouge",
+  "brand": "Jo Milano Paris",
+  "category": "Árabe",
+  "gender": "Unisex",
+  "sizeMl": 100,
+  "price": 3799,
+  "format": null,
+  "accords": [
+   "Floral",
+   "Aromático",
+   "Ambarado"
+  ],
+  "description": "Jazmín, bergamota, lavanda, madera ambarada, ámbar gris y almizcle.",
+  "image": "/catalogo/jo-milano-paris-game-of-spades-rouge-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Game of Spades Royale",
+  "brand": "Jo Milano Paris",
+  "category": "Árabe",
+  "gender": "Unisex",
+  "sizeMl": 100,
+  "price": 3799,
+  "format": null,
+  "accords": [],
+  "description": "Fragancia de la línea Game of Spades de Jo Milano Paris.",
+  "image": "/catalogo/jo-milano-paris-game-of-spades-royale-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Game of Spades Ruby",
+  "brand": "Jo Milano Paris",
+  "category": "Árabe",
+  "gender": "Unisex",
+  "sizeMl": 100,
+  "price": 3799,
+  "format": null,
+  "accords": [],
+  "description": "Fragancia de la línea Game of Spades de Jo Milano Paris.",
+  "image": "/catalogo/jo-milano-paris-game-of-spades-ruby-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Game of Spades Wildcard",
+  "brand": "Jo Milano Paris",
+  "category": "Árabe",
+  "gender": "Unisex",
+  "sizeMl": 100,
+  "price": 3799,
+  "format": null,
+  "accords": [],
+  "description": "Fragancia de la línea Game of Spades de Jo Milano Paris.",
+  "image": "/catalogo/jo-milano-paris-game-of-spades-wildcard-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Game of Spades Yellow Sapphire",
+  "brand": "Jo Milano Paris",
+  "category": "Árabe",
+  "gender": "Unisex",
+  "sizeMl": 100,
+  "price": 3799,
+  "format": null,
+  "accords": [],
+  "description": "Fragancia de la línea Game of Spades de Jo Milano Paris.",
+  "image": "/catalogo/jo-milano-paris-game-of-spades-yellow-sapphire-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Game of Spades · Set 10 piezas",
+  "brand": "Jo Milano Paris",
+  "category": "Árabe",
+  "gender": "Unisex",
+  "sizeMl": null,
+  "price": 3799,
+  "format": "Set de regalo",
+  "accords": [],
+  "description": "Azahar, piel de limón, especias, almizcle, ámbar y sándalo.",
+  "image": "/catalogo/jo-milano-paris-game-of-spades-set-10-piezas-set.webp",
+  "isNew": false
+ },
+ {
+  "name": "Amber Oud White Edition",
+  "brand": "Al Haramain",
+  "category": "Árabe",
+  "gender": "Unisex",
+  "sizeMl": 100,
+  "price": 3999,
+  "format": null,
+  "accords": [
+   "Ambarado",
+   "Floral",
+   "Almizclado"
+  ],
+  "description": "Bergamota, naranja, jazmín, rosa, fresia, ciclamen, pachulí, almizcle y vetiver.",
+  "image": "/catalogo/al-haramain-amber-oud-white-edition-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Luxury Collection · Set de minis",
+  "brand": "Orientica",
+  "category": "Árabe",
+  "gender": "Unisex",
+  "sizeMl": null,
+  "price": 3999,
+  "format": "Set de regalo",
+  "accords": [
+   "Oriental",
+   "Ambarado"
+  ],
+  "description": "5 miniaturas de 7.5 ml de la Luxury Collection de Orientica.",
+  "image": "/catalogo/orientica-luxury-collection-set-de-minis-set.webp",
+  "isNew": false
+ },
+ {
+  "name": "Amber Oud Bleu Edition",
+  "brand": "Al Haramain",
+  "category": "Árabe",
+  "gender": "Unisex",
+  "sizeMl": 60,
+  "price": 4099,
+  "format": null,
+  "accords": [
+   "Fresco",
+   "Especiado",
+   "Ambarado"
+  ],
+  "description": "Toronja, limón, menta, pimienta rosa, jengibre, vetiver, jazmín, olíbano y sándalo.",
+  "image": "/catalogo/al-haramain-amber-oud-bleu-edition-60.webp",
+  "isNew": false
+ },
+ {
+  "name": "Amber Oud Gold Edition Extreme",
+  "brand": "Al Haramain",
+  "category": "Árabe",
+  "gender": "Unisex",
+  "sizeMl": 100,
+  "price": 4099,
+  "format": null,
+  "accords": [
+   "Ambarado",
+   "Dulce",
+   "Frutal"
+  ],
+  "description": "Notas verdes, bergamota, notas dulces, melón, piña, cedro, ámbar, maderas y almizcle.",
+  "image": "/catalogo/al-haramain-amber-oud-gold-edition-extreme-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Game of Spades Trick",
+  "brand": "Jo Milano Paris",
+  "category": "Árabe",
+  "gender": "Unisex",
+  "sizeMl": 100,
+  "price": 4199,
+  "format": null,
+  "accords": [
+   "Verde",
+   "Cítrico",
+   "Fresco"
+  ],
+  "description": "Mate, limoncillo y bergamota.",
+  "image": "/catalogo/jo-milano-paris-game-of-spades-trick-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Royal Crown",
+  "brand": "King of Kings",
+  "category": "Árabe",
+  "gender": "Unisex",
+  "sizeMl": 100,
+  "price": 4199,
+  "format": null,
+  "accords": [
+   "Cítrico",
+   "Frutal",
+   "Almizclado"
+  ],
+  "description": "Naranja de Sicilia, bergamota, limón, frutas, azafrán y almizcle blanco.",
+  "image": "/catalogo/king-of-kings-royal-crown-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Royal Gold",
+  "brand": "King of Kings",
+  "category": "Árabe",
+  "gender": "Unisex",
+  "sizeMl": 100,
+  "price": 4199,
+  "format": null,
+  "accords": [
+   "Gourmand",
+   "Floral",
+   "Amaderado"
+  ],
+  "description": "Avellana, cacao, jazmín sambac y cedro.",
+  "image": "/catalogo/king-of-kings-royal-gold-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Game of Spades Full House · Set",
+  "brand": "Jo Milano Paris",
+  "category": "Árabe",
+  "gender": "Unisex",
+  "sizeMl": null,
+  "price": 4499,
+  "format": "Set de regalo",
+  "accords": [],
+  "description": "Set de la línea Game of Spades de Jo Milano Paris.",
+  "image": "/catalogo/jo-milano-paris-game-of-spades-full-house-set-set.webp",
+  "isNew": false
+ },
+ {
+  "name": "Game of Spades Opal · Set",
+  "brand": "Jo Milano Paris",
+  "category": "Árabe",
+  "gender": "Unisex",
+  "sizeMl": null,
+  "price": 4499,
+  "format": "Set de regalo",
+  "accords": [
+   "Amaderado",
+   "Cítrico",
+   "Atalcado"
+  ],
+  "description": "Bergamota, pera, frambuesa, especias, peonía, jazmín, rosa, sándalo y almizcle.",
+  "image": "/catalogo/jo-milano-paris-game-of-spades-opal-set-set.webp",
+  "isNew": false
+ },
+ {
+  "name": "Game of Spades Rouge · Set",
+  "brand": "Jo Milano Paris",
+  "category": "Árabe",
+  "gender": "Unisex",
+  "sizeMl": null,
+  "price": 4499,
+  "format": "Set de regalo",
+  "accords": [
+   "Floral",
+   "Aromático",
+   "Ambarado"
+  ],
+  "description": "Jazmín, bergamota, lavanda, madera ambarada, ámbar gris y almizcle.",
+  "image": "/catalogo/jo-milano-paris-game-of-spades-rouge-set-set.webp",
+  "isNew": false
+ },
+ {
+  "name": "Game of Spades Royale · Set",
+  "brand": "Jo Milano Paris",
+  "category": "Árabe",
+  "gender": "Unisex",
+  "sizeMl": null,
+  "price": 4499,
+  "format": "Set de regalo",
+  "accords": [],
+  "description": "Fragancia de la línea Game of Spades de Jo Milano Paris.",
+  "image": "/catalogo/jo-milano-paris-game-of-spades-royale-set-set.webp",
+  "isNew": false
+ },
+ {
+  "name": "Raees Blanche",
+  "brand": "Jo Milano Paris",
+  "category": "Árabe",
+  "gender": "Unisex",
+  "sizeMl": 100,
+  "price": 4499,
+  "format": null,
+  "accords": [
+   "Almendra",
+   "Vainilla",
+   "Atalcado"
+  ],
+  "description": "Heliotropo, bergamota, lavanda, almendra amarga, jazmín, vainilla, ámbar y sándalo.",
+  "image": "/catalogo/jo-milano-paris-raees-blanche-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Zodiac Aries",
+  "brand": "Jo Milano Paris",
+  "category": "Árabe",
+  "gender": "Unisex",
+  "sizeMl": 100,
+  "price": 4499,
+  "format": null,
+  "accords": [],
+  "description": "Colección Zodiac de Jo Milano Paris.",
+  "image": "/catalogo/jo-milano-paris-zodiac-aries-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Zodiac Leo",
+  "brand": "Jo Milano Paris",
+  "category": "Árabe",
+  "gender": "Unisex",
+  "sizeMl": 100,
+  "price": 4499,
+  "format": null,
+  "accords": [],
+  "description": "Colección Zodiac de Jo Milano Paris.",
+  "image": "/catalogo/jo-milano-paris-zodiac-leo-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Amber Oud Carbon Edition",
+  "brand": "Al Haramain",
+  "category": "Árabe",
+  "gender": "Unisex",
+  "sizeMl": 100,
+  "price": 4699,
+  "format": null,
+  "accords": [
+   "Ambarado",
+   "Ahumado",
+   "Amaderado"
+  ],
+  "description": "Bergamota, lavanda, romero, notas marinas, geranio, salvia, musgo, vetiver y ámbar.",
+  "image": "/catalogo/al-haramain-amber-oud-carbon-edition-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Island Breeze",
+  "brand": "Armaf",
+  "category": "Árabe",
+  "gender": "Unisex",
+  "sizeMl": 100,
+  "price": 4699,
+  "format": null,
+  "accords": [
+   "Frutal",
+   "Tropical",
+   "Fresco"
+  ],
+  "description": null,
+  "image": "/catalogo/armaf-island-breeze-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Roll It 1",
+  "brand": "Jo Milano Paris",
+  "category": "Árabe",
+  "gender": "Unisex",
+  "sizeMl": 100,
+  "price": 5199,
+  "format": null,
+  "accords": [],
+  "description": "Colección Roll It de Jo Milano Paris.",
+  "image": "/catalogo/jo-milano-paris-roll-it-1-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Roll It 5",
+  "brand": "Jo Milano Paris",
+  "category": "Árabe",
+  "gender": "Unisex",
+  "sizeMl": 100,
+  "price": 5199,
+  "format": null,
+  "accords": [],
+  "description": "Colección Roll It de Jo Milano Paris.",
+  "image": "/catalogo/jo-milano-paris-roll-it-5-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Roll It 7",
+  "brand": "Jo Milano Paris",
+  "category": "Árabe",
+  "gender": "Unisex",
+  "sizeMl": 100,
+  "price": 5199,
+  "format": null,
+  "accords": [],
+  "description": "Colección Roll It de Jo Milano Paris.",
+  "image": "/catalogo/jo-milano-paris-roll-it-7-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Zodiac Pisces",
+  "brand": "Jo Milano Paris",
+  "category": "Árabe",
+  "gender": "Unisex",
+  "sizeMl": 100,
+  "price": 5399,
+  "format": null,
+  "accords": [],
+  "description": "Colección Zodiac de Jo Milano Paris.",
+  "image": "/catalogo/jo-milano-paris-zodiac-pisces-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Game of Spades Bluff",
+  "brand": "Jo Milano Paris",
+  "category": "Árabe",
+  "gender": "Unisex",
+  "sizeMl": 100,
+  "price": 5699,
+  "format": null,
+  "accords": [],
+  "description": "Fragancia de la línea Game of Spades de Jo Milano Paris.",
+  "image": "/catalogo/jo-milano-paris-game-of-spades-bluff-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Game of Spades Collection II · Set 3 piezas",
+  "brand": "Jo Milano Paris",
+  "category": "Árabe",
+  "gender": "Unisex",
+  "sizeMl": null,
+  "price": 5699,
+  "format": "Set de regalo",
+  "accords": [],
+  "description": "Azahar, piel de limón, especias, almizcle, ámbar y sándalo.",
+  "image": "/catalogo/jo-milano-paris-game-of-spades-collection-ii-set-3-piezas-set.webp",
+  "isNew": false
+ },
+ {
+  "name": "Toy 2 Pearl",
+  "brand": "Moschino",
+  "category": "Diseñador",
+  "gender": "Unisex",
+  "sizeMl": 100,
+  "price": 5699,
+  "format": null,
+  "accords": [
+   "Floral",
+   "Frutal",
+   "Almizclado"
+  ],
+  "description": "Bergamota, pera, ciruela, peonía, jazmín y almizcle.",
+  "image": "/catalogo/moschino-toy-2-pearl-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Game of Spades · Set mixto 3 piezas",
+  "brand": "Jo Milano Paris",
+  "category": "Árabe",
+  "gender": "Unisex",
+  "sizeMl": null,
+  "price": 6099,
+  "format": "Set de regalo",
+  "accords": [],
+  "description": "Azahar, piel de limón, especias, almizcle, ámbar y sándalo.",
+  "image": "/catalogo/jo-milano-paris-game-of-spades-set-mixto-3-piezas-set.webp",
+  "isNew": false
+ },
+ {
+  "name": "Cedrat Boisé",
+  "brand": "Mancera",
+  "category": "Nicho",
+  "gender": "Unisex",
+  "sizeMl": 100,
+  "price": 6899,
+  "format": null,
+  "accords": [
+   "Cítrico",
+   "Amaderado",
+   "Frutal"
+  ],
+  "description": "Limón siciliano, grosella negra, especias, cuero, pachulí y vainilla.",
+  "image": "/catalogo/mancera-cedrat-boise-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Instant Crush",
+  "brand": "Mancera",
+  "category": "Nicho",
+  "gender": "Unisex",
+  "sizeMl": 100,
+  "price": 7399,
+  "format": null,
+  "accords": [
+   "Ambarado",
+   "Especiado",
+   "Dulce"
+  ],
+  "description": "Azafrán, jengibre, mandarina, rosa, ámbar, vainilla y almizcle.",
+  "image": "/catalogo/mancera-instant-crush-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Red Tobacco",
+  "brand": "Mancera",
+  "category": "Nicho",
+  "gender": "Unisex",
+  "sizeMl": 100,
+  "price": 7899,
+  "format": null,
+  "accords": [
+   "Tabaco",
+   "Especiado",
+   "Ambarado"
+  ],
+  "description": "Canela, azafrán, nuez moscada, manzana verde, oud, tabaco, pachulí, vainilla y ámbar.",
+  "image": "/catalogo/mancera-red-tobacco-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Game of Spades · Set Edición Coleccionista",
+  "brand": "Jo Milano Paris",
+  "category": "Árabe",
+  "gender": "Unisex",
+  "sizeMl": null,
+  "price": 8099,
+  "format": "Set de regalo",
+  "accords": [],
+  "description": "Azahar, piel de limón, especias, almizcle, ámbar y sándalo.",
+  "image": "/catalogo/jo-milano-paris-game-of-spades-set-edicion-coleccionista-set.webp",
+  "isNew": false
+ },
+ {
+  "name": "Central Park West",
+  "brand": "Bond No. 9",
+  "category": "Nicho",
+  "gender": "Unisex",
+  "sizeMl": 100,
+  "price": 14399,
+  "format": null,
+  "accords": [
+   "Floral blanco",
+   "Especiado"
+  ],
+  "description": "Narciso, ylang-ylang, pimienta negra, gardenia, jazmín, tilo, iris, almizcle y roble blanco.",
+  "image": "/catalogo/bond-no-9-central-park-west-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Chelsea Nights",
+  "brand": "Bond No. 9",
+  "category": "Nicho",
+  "gender": "Unisex",
+  "sizeMl": 100,
+  "price": 14399,
+  "format": null,
+  "accords": [
+   "Oriental",
+   "Oud",
+   "Gourmand"
+  ],
+  "description": "Azafrán, cacao, nardo, mirra, oud, ámbar, vainilla, gamuza y pachulí.",
+  "image": "/catalogo/bond-no-9-chelsea-nights-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "FiDi",
+  "brand": "Bond No. 9",
+  "category": "Nicho",
+  "gender": "Unisex",
+  "sizeMl": 100,
+  "price": 14399,
+  "format": null,
+  "accords": [
+   "Especiado",
+   "Cítrico",
+   "Amaderado"
+  ],
+  "description": "Pimienta negra, bergamota, mandarina, nuez moscada, flor de loto, cedro, vainilla y almizcle.",
+  "image": "/catalogo/bond-no-9-fidi-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Gold Coast",
+  "brand": "Bond No. 9",
+  "category": "Nicho",
+  "gender": "Unisex",
+  "sizeMl": 100,
+  "price": 14399,
+  "format": null,
+  "accords": [
+   "Frutal",
+   "Floral",
+   "Dulce"
+  ],
+  "description": "Lichi, albaricoque, manzana roja, sandía, rosa, cedro, vainilla y almizcle.",
+  "image": "/catalogo/bond-no-9-gold-coast-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Gold Street",
+  "brand": "Bond No. 9",
+  "category": "Nicho",
+  "gender": "Unisex",
+  "sizeMl": 100,
+  "price": 14399,
+  "format": null,
+  "accords": [
+   "Cuero",
+   "Dulce",
+   "Ambarado"
+  ],
+  "description": "Cuero francés, jazmín, arándano confitado, pimienta rosa, iris, caramelo salado y vainilla.",
+  "image": "/catalogo/bond-no-9-gold-street-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Liberty Island",
+  "brand": "Bond No. 9",
+  "category": "Nicho",
+  "gender": "Unisex",
+  "sizeMl": 100,
+  "price": 14399,
+  "format": null,
+  "accords": [
+   "Cítrico",
+   "Floral",
+   "Dulce"
+  ],
+  "description": "Bergamota, mandarina, grosella negra, azahar, jazmín, malvavisco y almizcle.",
+  "image": "/catalogo/bond-no-9-liberty-island-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "My New York",
+  "brand": "Bond No. 9",
+  "category": "Nicho",
+  "gender": "Unisex",
+  "sizeMl": 100,
+  "price": 14399,
+  "format": null,
+  "accords": [
+   "Especiado",
+   "Rosa",
+   "Amaderado"
+  ],
+  "description": "Jengibre, pimienta rosa, elemí, rosa, papiro, cashmeran, sándalo y pachulí.",
+  "image": "/catalogo/bond-no-9-my-new-york-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "New Bond St.",
+  "brand": "Bond No. 9",
+  "category": "Nicho",
+  "gender": "Unisex",
+  "sizeMl": 100,
+  "price": 14399,
+  "format": null,
+  "accords": [
+   "Gourmand",
+   "Especiado",
+   "Amaderado"
+  ],
+  "description": "Bergamota, pimienta, cacao, granos de café, castaña cremosa, pachulí, vainilla y sándalo.",
+  "image": "/catalogo/bond-no-9-new-bond-st-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "New Haarlem",
+  "brand": "Bond No. 9",
+  "category": "Nicho",
+  "gender": "Unisex",
+  "sizeMl": 100,
+  "price": 14399,
+  "format": null,
+  "accords": [
+   "Aromático",
+   "Café",
+   "Ámbar"
+  ],
+  "description": "Lavanda, bergamota, café, cedro, ámbar, vainilla, haba tonka y pachulí.",
+  "image": "/catalogo/bond-no-9-new-haarlem-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Off-Broadway",
+  "brand": "Bond No. 9",
+  "category": "Nicho",
+  "gender": "Unisex",
+  "sizeMl": 100,
+  "price": 14399,
+  "format": null,
+  "accords": [
+   "Cítrico",
+   "Floral",
+   "Amaderado"
+  ],
+  "description": "Flor de toronja, grosella negra, lirio, osmanto, nuez moscada, pachulí, sándalo y vetiver.",
+  "image": "/catalogo/bond-no-9-off-broadway-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Sag Harbor",
+  "brand": "Bond No. 9",
+  "category": "Nicho",
+  "gender": "Unisex",
+  "sizeMl": 100,
+  "price": 14399,
+  "format": null,
+  "accords": [
+   "Fresco",
+   "Acuático",
+   "Amaderado"
+  ],
+  "description": "Bergamota, hojas de hiedra, acorde marino, peonía, magnolia, oud, ámbar y sándalo.",
+  "image": "/catalogo/bond-no-9-sag-harbor-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Signature Scent",
+  "brand": "Bond No. 9",
+  "category": "Nicho",
+  "gender": "Unisex",
+  "sizeMl": 100,
+  "price": 14399,
+  "format": null,
+  "accords": [
+   "Oud",
+   "Rosa",
+   "Ambarado"
+  ],
+  "description": "Extracto de oud, rosa, haba tonka y almizcle.",
+  "image": "/catalogo/bond-no-9-signature-scent-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "So New York",
+  "brand": "Bond No. 9",
+  "category": "Nicho",
+  "gender": "Unisex",
+  "sizeMl": 100,
+  "price": 14399,
+  "format": null,
+  "accords": [
+   "Gourmand",
+   "Frutal",
+   "Atalcado"
+  ],
+  "description": "Ciruela mirabel, acorde de espresso, cacao y un toque atalcado.",
+  "image": "/catalogo/bond-no-9-so-new-york-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Dubai Citrine",
+  "brand": "Bond No. 9",
+  "category": "Nicho",
+  "gender": "Unisex",
+  "sizeMl": 100,
+  "price": 17899,
+  "format": null,
+  "accords": [
+   "Fresco",
+   "Frutal",
+   "Floral"
+  ],
+  "description": "Bergamota, frutos rojos, bálsamo de abeto, algas marinas, magnolia, geranio, ámbar y vetiver.",
+  "image": "/catalogo/bond-no-9-dubai-citrine-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Greenwich Village",
+  "brand": "Bond No. 9",
+  "category": "Nicho",
+  "gender": "Unisex",
+  "sizeMl": 100,
+  "price": 19299,
+  "format": null,
+  "accords": [
+   "Frutal",
+   "Floral",
+   "Gourmand"
+  ],
+  "description": "Grosella negra, lichi, mandarina, peonía, jazmín, almizcle de durazno, vainilla y praliné.",
+  "image": "/catalogo/bond-no-9-greenwich-village-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Tribeca",
+  "brand": "Bond No. 9",
+  "category": "Nicho",
+  "gender": "Unisex",
+  "sizeMl": 100,
+  "price": 19299,
+  "format": null,
+  "accords": [
+   "Gourmand",
+   "Avellana",
+   "Cacao"
+  ],
+  "description": "Cacao, avellana verde, jazmín sambac, cedro, ambroxan, musgo y caramelo.",
+  "image": "/catalogo/bond-no-9-tribeca-100.webp",
+  "isNew": false
+ },
+ {
+  "name": "Layton",
+  "brand": "Parfums de Marly",
+  "category": "Nicho",
+  "gender": "Unisex",
+  "sizeMl": 125,
+  "price": 21499,
+  "format": null,
+  "accords": [
+   "Aromático",
+   "Especiado",
+   "Ambarado"
+  ],
+  "description": "Manzana, bergamota, lavanda, geranio, cardamomo, vainilla y sándalo.",
+  "image": "/catalogo/parfums-de-marly-layton-125.webp",
+  "isNew": false
+ },
+ {
+  "name": "Eternity Flame for Men",
+  "brand": "Calvin Klein",
+  "category": "Diseñador",
+  "gender": "Masculine",
+  "sizeMl": 100,
+  "price": 3099,
+  "format": null,
+  "accords": [
+   "Ambarado",
+   "Cuero",
+   "Frutal"
+  ],
+  "description": "Piña, romero, ámbar, cuero y ládano.",
+  "image": "/catalogo/calvin-klein-eternity-flame-for-men-100.webp",
+  "isNew": true
+ },
+ {
+  "name": "Stallion 53 Morning Dive · Set 4 en 1",
+  "brand": "Emper",
+  "category": "Árabe",
+  "gender": "Masculine",
+  "sizeMl": null,
+  "price": 3299,
+  "format": "Set de regalo",
+  "accords": [],
+  "description": "Perfume + spray de viaje + productos de cuidado personal.",
+  "image": "/catalogo/emper-stallion-53-morning-dive-set-4-en-1-set.webp",
+  "isNew": true
+ },
+ {
+  "name": "Stallion 53 · Set 4 en 1",
+  "brand": "Emper",
+  "category": "Árabe",
+  "gender": "Masculine",
+  "sizeMl": null,
+  "price": 3299,
+  "format": "Set de regalo",
+  "accords": [],
+  "description": "Perfume + spray de viaje + productos de cuidado personal.",
+  "image": "/catalogo/emper-stallion-53-set-4-en-1-set.webp",
+  "isNew": true
+ },
+ {
+  "name": "Seductive Homme Noir · Set con neceser",
+  "brand": "Guess",
+  "category": "Diseñador",
+  "gender": "Masculine",
+  "sizeMl": null,
+  "price": 3299,
+  "format": "Set de regalo",
+  "accords": [],
+  "description": "Perfume + desodorante en spray + gel de baño + neceser.",
+  "image": "/catalogo/guess-seductive-homme-noir-set-con-neceser-set.webp",
+  "isNew": true
+ },
+ {
+  "name": "Seductive Homme Blue · Set con neceser",
+  "brand": "Guess",
+  "category": "Diseñador",
+  "gender": "Masculine",
+  "sizeMl": null,
+  "price": 3399,
+  "format": "Set de regalo",
+  "accords": [],
+  "description": "Perfume + desodorante en spray + gel de baño + neceser.",
+  "image": "/catalogo/guess-seductive-homme-blue-set-con-neceser-set.webp",
+  "isNew": true
+ },
+ {
+  "name": "Toy Boy · Set 3 piezas",
+  "brand": "Moschino",
+  "category": "Diseñador",
+  "gender": "Masculine",
+  "sizeMl": null,
+  "price": 5199,
+  "format": "Set de regalo",
+  "accords": [],
+  "description": "Eau de Parfum + productos de cuidado personal.",
+  "image": "/catalogo/moschino-toy-boy-set-3-piezas-set.webp",
+  "isNew": true
+ },
+ {
+  "name": "Toy Boy · Set 4 piezas",
+  "brand": "Moschino",
+  "category": "Diseñador",
+  "gender": "Masculine",
+  "sizeMl": null,
+  "price": 5699,
+  "format": "Set de regalo",
+  "accords": [],
+  "description": "Eau de Parfum + miniatura + productos de cuidado personal.",
+  "image": "/catalogo/moschino-toy-boy-set-4-piezas-set.webp",
+  "isNew": true
+ },
+ {
+  "name": "Le Male Elixir",
+  "brand": "Jean Paul Gaultier",
+  "category": "Diseñador",
+  "gender": "Masculine",
+  "sizeMl": 75,
+  "price": 7250,
+  "format": null,
+  "accords": [
+   "Dulce",
+   "Aromático",
+   "Miel"
+  ],
+  "description": "Lavanda, menta, vainilla, benjuí, miel, haba tonka y tabaco.",
+  "image": "/catalogo/jean-paul-gaultier-le-male-elixir-75.webp",
+  "isNew": true
+ },
+ {
+  "name": "Scandal Pour Homme Intense",
+  "brand": "Jean Paul Gaultier",
+  "category": "Diseñador",
+  "gender": "Masculine",
+  "sizeMl": 100,
+  "price": 8199,
+  "format": null,
+  "accords": [
+   "Aromático",
+   "Cuero",
+   "Amaderado"
+  ],
+  "description": "Salvia esclarea, vetiver y cuero.",
+  "image": "/catalogo/jean-paul-gaultier-scandal-pour-homme-intense-100.webp",
+  "isNew": true
+ },
+ {
+  "name": "1 Million Lucky",
+  "brand": "Rabanne",
+  "category": "Diseñador",
+  "gender": "Masculine",
+  "sizeMl": 100,
+  "price": 8200,
+  "format": null,
+  "accords": [
+   "Amaderado",
+   "Avellana",
+   "Dulce"
+  ],
+  "description": "Ciruela, toronja, bergamota, avellana, miel, cedro, madera de cachemira, pachulí y vetiver.",
+  "image": "/catalogo/rabanne-1-million-lucky-100.webp",
+  "isNew": true
+ },
+ {
+  "name": "Scandal Pour Homme Le Parfum",
+  "brand": "Jean Paul Gaultier",
+  "category": "Diseñador",
+  "gender": "Masculine",
+  "sizeMl": 100,
+  "price": 8699,
+  "format": null,
+  "accords": [
+   "Ambarado",
+   "Dulce",
+   "Amaderado"
+  ],
+  "description": "Geranio, haba tonka y sándalo.",
+  "image": "/catalogo/jean-paul-gaultier-scandal-pour-homme-le-parfum-100.webp",
+  "isNew": true
+ },
+ {
+  "name": "Le Beau Paradise Garden",
+  "brand": "Jean Paul Gaultier",
+  "category": "Diseñador",
+  "gender": "Masculine",
+  "sizeMl": 125,
+  "price": 8999,
+  "format": null,
+  "accords": [
+   "Verde",
+   "Coco",
+   "Acuático"
+  ],
+  "description": "Notas verdes y acuáticas, menta, jengibre, coco, higo, sal, haba tonka y sándalo.",
+  "image": "/catalogo/jean-paul-gaultier-le-beau-paradise-garden-125.webp",
+  "isNew": true
+ },
+ {
+  "name": "Le Beau Flower Edition",
+  "brand": "Jean Paul Gaultier",
+  "category": "Diseñador",
+  "gender": "Masculine",
+  "sizeMl": 125,
+  "price": 9699,
+  "format": null,
+  "accords": [
+   "Cítrico",
+   "Ozónico",
+   "Acuático"
+  ],
+  "description": "Kumquat, piña, limón, hoja de violeta y cashmeran.",
+  "image": "/catalogo/jean-paul-gaultier-le-beau-flower-edition-125.webp",
+  "isNew": true
+ },
+ {
+  "name": "Uomo Born in Roma Extradose",
+  "brand": "Valentino",
+  "category": "Diseñador",
+  "gender": "Masculine",
+  "sizeMl": 100,
+  "price": 11199,
+  "format": null,
+  "accords": [
+   "Lavanda",
+   "Amaderado",
+   "Especiado"
+  ],
+  "description": "Especias, lavanda silvestre y maderas.",
+  "image": "/catalogo/valentino-uomo-born-in-roma-extradose-100.webp",
+  "isNew": true
+ },
+ {
+  "name": "1 Million Lucky",
+  "brand": "Rabanne",
+  "category": "Diseñador",
+  "gender": "Masculine",
+  "sizeMl": 200,
+  "price": 11299,
+  "format": null,
+  "accords": [
+   "Amaderado",
+   "Avellana",
+   "Dulce"
+  ],
+  "description": "Ciruela, toronja, bergamota, avellana, miel, cedro, madera de cachemira, pachulí y vetiver.",
+  "image": "/catalogo/rabanne-1-million-lucky-200.webp",
+  "isNew": true
+ },
+ {
+  "name": "Vendetta Uomo",
+  "brand": "Valentino",
+  "category": "Diseñador",
+  "gender": "Masculine",
+  "sizeMl": 90,
+  "price": 11399,
+  "format": null,
+  "accords": [
+   "Especiado",
+   "Canela",
+   "Amaderado"
+  ],
+  "description": "Jengibre, canela, acorde de licor y pachulí.",
+  "image": "/catalogo/valentino-vendetta-uomo-90.webp",
+  "isNew": true
+ },
+ {
+  "name": "Erolfa",
+  "brand": "Creed",
+  "category": "Nicho",
+  "gender": "Masculine",
+  "sizeMl": 100,
+  "price": 16900,
+  "format": null,
+  "accords": [
+   "Aromático",
+   "Fresco",
+   "Amaderado"
+  ],
+  "description": "Notas verdes, bergamota, alcaravea, melón, ciclamen, jengibre, maderas y almizcle.",
+  "image": "/catalogo/creed-erolfa-100.webp",
+  "isNew": true
+ },
+ {
+  "name": "Green Irish Tweed",
+  "brand": "Creed",
+  "category": "Nicho",
+  "gender": "Masculine",
+  "sizeMl": 100,
+  "price": 19299,
+  "format": null,
+  "accords": [
+   "Verde",
+   "Aromático",
+   "Amaderado"
+  ],
+  "description": "Iris, verbena, hoja de violeta, ámbar gris y sándalo.",
+  "image": "/catalogo/creed-green-irish-tweed-100.webp",
+  "isNew": true
+ },
+ {
+  "name": "Seductive Dream · Set con neceser",
+  "brand": "Guess",
+  "category": "Diseñador",
+  "gender": "Feminine",
+  "sizeMl": null,
+  "price": 3299,
+  "format": "Set de regalo",
+  "accords": [],
+  "description": "Perfume + miniatura + loción corporal + neceser.",
+  "image": "/catalogo/guess-seductive-dream-set-con-neceser-set.webp",
+  "isNew": true
+ },
+ {
+  "name": "Seductive Noir · Set con neceser",
+  "brand": "Guess",
+  "category": "Diseñador",
+  "gender": "Feminine",
+  "sizeMl": null,
+  "price": 3299,
+  "format": "Set de regalo",
+  "accords": [],
+  "description": "Perfume + miniatura + loción corporal + neceser.",
+  "image": "/catalogo/guess-seductive-noir-set-con-neceser-set.webp",
+  "isNew": true
+ },
+ {
+  "name": "Seductive Red · Set con neceser",
+  "brand": "Guess",
+  "category": "Diseñador",
+  "gender": "Feminine",
+  "sizeMl": null,
+  "price": 3299,
+  "format": "Set de regalo",
+  "accords": [],
+  "description": "Perfume + miniatura + loción corporal + neceser.",
+  "image": "/catalogo/guess-seductive-red-set-con-neceser-set.webp",
+  "isNew": true
+ },
+ {
+  "name": "Seductive · Set dorado con neceser",
+  "brand": "Guess",
+  "category": "Diseñador",
+  "gender": "Feminine",
+  "sizeMl": null,
+  "price": 3299,
+  "format": "Set de regalo",
+  "accords": [],
+  "description": "Perfume + miniatura + loción corporal + neceser.",
+  "image": "/catalogo/guess-seductive-set-dorado-con-neceser-set.webp",
+  "isNew": true
+ },
+ {
+  "name": "Pink · Set con neceser",
+  "brand": "Guess",
+  "category": "Diseñador",
+  "gender": "Feminine",
+  "sizeMl": null,
+  "price": 3499,
+  "format": "Set de regalo",
+  "accords": [],
+  "description": "Perfume + miniatura + loción corporal + neceser fucsia.",
+  "image": "/catalogo/guess-pink-set-con-neceser-set.webp",
+  "isNew": true
+ },
+ {
+  "name": "Bella Vita Rosa · Set con neceser",
+  "brand": "Guess",
+  "category": "Diseñador",
+  "gender": "Feminine",
+  "sizeMl": null,
+  "price": 3799,
+  "format": "Set de regalo",
+  "accords": [],
+  "description": "Eau de Parfum + miniatura + loción corporal + neceser.",
+  "image": "/catalogo/guess-bella-vita-rosa-set-con-neceser-set.webp",
+  "isNew": true
+ },
+ {
+  "name": "Bella Vita · Set dorado",
+  "brand": "Guess",
+  "category": "Diseñador",
+  "gender": "Feminine",
+  "sizeMl": null,
+  "price": 3799,
+  "format": "Set de regalo",
+  "accords": [],
+  "description": "Eau de Parfum + miniatura + loción corporal + neceser.",
+  "image": "/catalogo/guess-bella-vita-set-dorado-set.webp",
+  "isNew": true
+ },
+ {
+  "name": "Touch The Luminous Gold · Set",
+  "brand": "Tous",
+  "category": "Diseñador",
+  "gender": "Feminine",
+  "sizeMl": null,
+  "price": 4899,
+  "format": "Set de regalo",
+  "accords": [],
+  "description": "Eau de Toilette + miniatura + loción corporal.",
+  "image": "/catalogo/tous-touch-the-luminous-gold-set-set.webp",
+  "isNew": true
+ },
+ {
+  "name": "Signorina EDP · Set caja roja",
+  "brand": "Ferragamo",
+  "category": "Diseñador",
+  "gender": "Feminine",
+  "sizeMl": null,
+  "price": 4999,
+  "format": "Set de regalo",
+  "accords": [],
+  "description": "Eau de Parfum + loción corporal en caja de regalo.",
+  "image": "/catalogo/ferragamo-signorina-edp-set-caja-roja-set.webp",
+  "isNew": true
+ },
+ {
+  "name": "Signorina · Set 3 piezas",
+  "brand": "Ferragamo",
+  "category": "Diseñador",
+  "gender": "Feminine",
+  "sizeMl": null,
+  "price": 4999,
+  "format": "Set de regalo",
+  "accords": [],
+  "description": "Eau de Parfum + miniatura en spray + loción corporal.",
+  "image": "/catalogo/ferragamo-signorina-set-3-piezas-set.webp",
+  "isNew": true
+ },
+ {
+  "name": "Signorina Unica · Set 3 piezas",
+  "brand": "Ferragamo",
+  "category": "Diseñador",
+  "gender": "Feminine",
+  "sizeMl": null,
+  "price": 5099,
+  "format": "Set de regalo",
+  "accords": [],
+  "description": "Eau de Parfum + miniatura + loción corporal.",
+  "image": "/catalogo/ferragamo-signorina-unica-set-3-piezas-set.webp",
+  "isNew": true
+ },
+ {
+  "name": "Touch The Gold · Set con neceser",
+  "brand": "Tous",
+  "category": "Diseñador",
+  "gender": "Feminine",
+  "sizeMl": null,
+  "price": 5099,
+  "format": "Set de regalo",
+  "accords": [],
+  "description": "Eau de Toilette + miniatura + neceser TOUS.",
+  "image": "/catalogo/tous-touch-the-gold-set-con-neceser-set.webp",
+  "isNew": true
+ },
+ {
+  "name": "LoveMe The Silver Parfum · Set con neceser",
+  "brand": "Tous",
+  "category": "Diseñador",
+  "gender": "Feminine",
+  "sizeMl": null,
+  "price": 5399,
+  "format": "Set de regalo",
+  "accords": [],
+  "description": "Parfum + miniatura + neceser TOUS.",
+  "image": "/catalogo/tous-loveme-the-silver-parfum-set-con-neceser-set.webp",
+  "isNew": true
+ },
+ {
+  "name": "LoveMe The Onyx Parfum · Set 3 piezas",
+  "brand": "Tous",
+  "category": "Diseñador",
+  "gender": "Feminine",
+  "sizeMl": null,
+  "price": 5699,
+  "format": "Set de regalo",
+  "accords": [],
+  "description": "Parfum + 2 miniaturas en caja redonda de regalo.",
+  "image": "/catalogo/tous-loveme-the-onyx-parfum-set-3-piezas-set.webp",
+  "isNew": true
+ },
+ {
+  "name": "LoveMe · Set 3 piezas",
+  "brand": "Tous",
+  "category": "Diseñador",
+  "gender": "Feminine",
+  "sizeMl": null,
+  "price": 5699,
+  "format": "Set de regalo",
+  "accords": [],
+  "description": "Eau de Parfum + 2 miniaturas en caja redonda de regalo.",
+  "image": "/catalogo/tous-loveme-set-3-piezas-set.webp",
+  "isNew": true
+ },
+ {
+  "name": "Very Good Girl",
+  "brand": "Carolina Herrera",
+  "category": "Diseñador",
+  "gender": "Feminine",
+  "sizeMl": 50,
+  "price": 6200,
+  "format": null,
+  "accords": [
+   "Frutal",
+   "Floral",
+   "Dulce"
+  ],
+  "description": "Grosella roja, litchi, rosa, vainilla y vetiver.",
+  "image": "/catalogo/carolina-herrera-very-good-girl-50.webp",
+  "isNew": true
+ },
+ {
+  "name": "Lady Million",
+  "brand": "Rabanne",
+  "category": "Diseñador",
+  "gender": "Feminine",
+  "sizeMl": 80,
+  "price": 6499,
+  "format": null,
+  "accords": [
+   "Floral",
+   "Frutal",
+   "Miel"
+  ],
+  "description": "Frambuesa, neroli, limón, jazmín, azahar, gardenia, miel blanca, pachulí y ámbar.",
+  "image": "/catalogo/rabanne-lady-million-80.webp",
+  "isNew": true
+ },
+ {
+  "name": "Lady Million Royal",
+  "brand": "Rabanne",
+  "category": "Diseñador",
+  "gender": "Feminine",
+  "sizeMl": 100,
+  "price": 7099,
+  "format": null,
+  "accords": [
+   "Amaderado",
+   "Floral blanco",
+   "Frutal"
+  ],
+  "description": "Granada, mandarina, flores blancas y maderas.",
+  "image": "/catalogo/rabanne-lady-million-royal-100.webp",
+  "isNew": true
+ },
+ {
+  "name": "Bloom",
+  "brand": "Gucci",
+  "category": "Diseñador",
+  "gender": "Feminine",
+  "sizeMl": 100,
+  "price": 7599,
+  "format": null,
+  "accords": [
+   "Floral blanco",
+   "Nardo",
+   "Verde"
+  ],
+  "description": "Jazmín, nardo y madreselva de Rangún.",
+  "image": "/catalogo/gucci-bloom-100.webp",
+  "isNew": true
+ },
+ {
+  "name": "Scandal Intense",
+  "brand": "Jean Paul Gaultier",
+  "category": "Diseñador",
+  "gender": "Feminine",
+  "sizeMl": 80,
+  "price": 8599,
+  "format": null,
+  "accords": [
+   "Vainilla",
+   "Floral",
+   "Dulce"
+  ],
+  "description": "Ylang-ylang, vainilla y cardamomo.",
+  "image": "/catalogo/jean-paul-gaultier-scandal-intense-80.webp",
+  "isNew": true
+ },
+ {
+  "name": "Flora Gorgeous Gardenia",
+  "brand": "Gucci",
+  "category": "Diseñador",
+  "gender": "Feminine",
+  "sizeMl": 100,
+  "price": 8799,
+  "format": null,
+  "accords": [
+   "Floral",
+   "Frutal",
+   "Dulce"
+  ],
+  "description": "Flor de pera, frutos rojos, mandarina, gardenia, jazmín, frangipani, azúcar morena y pachulí.",
+  "image": "/catalogo/gucci-flora-gorgeous-gardenia-100.webp",
+  "isNew": true
+ },
+ {
+  "name": "Scandal Absolu",
+  "brand": "Jean Paul Gaultier",
+  "category": "Diseñador",
+  "gender": "Feminine",
+  "sizeMl": 80,
+  "price": 8799,
+  "format": null,
+  "accords": [
+   "Amaderado",
+   "Nardo",
+   "Floral blanco"
+  ],
+  "description": "Nardo, higo negro y sándalo.",
+  "image": "/catalogo/jean-paul-gaultier-scandal-absolu-80.webp",
+  "isNew": true
+ },
+ {
+  "name": "Divine · Set 2 piezas",
+  "brand": "Jean Paul Gaultier",
+  "category": "Diseñador",
+  "gender": "Feminine",
+  "sizeMl": null,
+  "price": 8999,
+  "format": "Set de regalo",
+  "accords": [],
+  "description": "Eau de Parfum + spray de viaje.",
+  "image": "/catalogo/jean-paul-gaultier-divine-set-2-piezas-set.webp",
+  "isNew": true
+ },
+ {
+  "name": "Divine Le Parfum",
+  "brand": "Jean Paul Gaultier",
+  "category": "Diseñador",
+  "gender": "Feminine",
+  "sizeMl": 100,
+  "price": 9299,
+  "format": null,
+  "accords": [
+   "Ambarado",
+   "Floral",
+   "Tropical"
+  ],
+  "description": "Notas solares, lirio, frangipani, sal marina, ámbar y benjuí.",
+  "image": "/catalogo/jean-paul-gaultier-divine-le-parfum-100.webp",
+  "isNew": true
+ },
+ {
+  "name": "Flora Gorgeous Gardenia Intense",
+  "brand": "Gucci",
+  "category": "Diseñador",
+  "gender": "Feminine",
+  "sizeMl": 100,
+  "price": 9499,
+  "format": null,
+  "accords": [
+   "Floral blanco",
+   "Amaderado",
+   "Cítrico"
+  ],
+  "description": "Mandarina, gardenia, hedione y sándalo.",
+  "image": "/catalogo/gucci-flora-gorgeous-gardenia-intense-100.webp",
+  "isNew": true
+ },
+ {
+  "name": "Miss Dior Blooming Bouquet",
+  "brand": "Dior",
+  "category": "Diseñador",
+  "gender": "Feminine",
+  "sizeMl": 100,
+  "price": 9500,
+  "format": null,
+  "accords": [
+   "Floral",
+   "Rosa",
+   "Fresco"
+  ],
+  "description": "Bergamota, guisante de olor, peonía, rosa de Damasco y almizcle blanco.",
+  "image": "/catalogo/dior-miss-dior-blooming-bouquet-100.webp",
+  "isNew": true
+ },
+ {
+  "name": "Divine Elixir",
+  "brand": "Jean Paul Gaultier",
+  "category": "Diseñador",
+  "gender": "Feminine",
+  "sizeMl": 100,
+  "price": 10199,
+  "format": null,
+  "accords": [
+   "Vainilla",
+   "Dulce",
+   "Floral blanco"
+  ],
+  "description": "Acorde salino, nardo cremoso, ylang- ylang y haba tonka.",
+  "image": "/catalogo/jean-paul-gaultier-divine-elixir-100.webp",
+  "isNew": true
+ },
+ {
+  "name": "MOR",
+  "brand": "Elivi",
+  "category": "Nicho",
+  "gender": "Feminine",
+  "sizeMl": 50,
+  "price": 10699,
+  "format": "Extrait de Parfum",
+  "accords": [
+   "Floral",
+   "Floral blanco",
+   "Ambarado"
+  ],
+  "description": "Acordes florales luminosos, flores blancas, ámbar y almizcle suave.",
+  "image": "/catalogo/elivi-mor-50.webp",
+  "isNew": true
+ },
+ {
+  "name": "Divine Couture",
+  "brand": "Jean Paul Gaultier",
+  "category": "Diseñador",
+  "gender": "Feminine",
+  "sizeMl": 100,
+  "price": 10899,
+  "format": null,
+  "accords": [
+   "Dulce",
+   "Frutal",
+   "Cítrico"
+  ],
+  "description": "Frambuesa, bergamota, notas solares, ylang-ylang, jazmín, merengue, benjuí, vainilla y ámbar.",
+  "image": "/catalogo/jean-paul-gaultier-divine-couture-100.webp",
+  "isNew": true
+ },
+ {
+  "name": "Donna Born in Roma Intense",
+  "brand": "Valentino",
+  "category": "Diseñador",
+  "gender": "Feminine",
+  "sizeMl": 100,
+  "price": 10999,
+  "format": null,
+  "accords": [
+   "Ambarado",
+   "Vainilla",
+   "Floral blanco"
+  ],
+  "description": "Vainilla bourbon, ámbar, jazmín y benjuí.",
+  "image": "/catalogo/valentino-donna-born-in-roma-intense-100.webp",
+  "isNew": true
+ },
+ {
+  "name": "Miss Dior Eau de Parfum",
+  "brand": "Dior",
+  "category": "Diseñador",
+  "gender": "Feminine",
+  "sizeMl": 100,
+  "price": 13799,
+  "format": null,
+  "accords": [
+   "Atalcado",
+   "Vainilla",
+   "Rosa"
+  ],
+  "description": "Iris, peonía, lirio de los valles, rosa, albaricoque, durazno, vainilla, almizcle y sándalo.",
+  "image": "/catalogo/dior-miss-dior-eau-de-parfum-100.webp",
+  "isNew": true
+ },
+ {
+  "name": "The Scent of Peace",
+  "brand": "Bond No. 9",
+  "category": "Nicho",
+  "gender": "Feminine",
+  "sizeMl": 100,
+  "price": 14399,
+  "format": null,
+  "accords": [
+   "Fresco",
+   "Floral",
+   "Almizclado"
+  ],
+  "description": "Toronja, grosella negra, lirio de los valles, hedione, cedro y almizcle.",
+  "image": "/catalogo/bond-no-9-the-scent-of-peace-100.webp",
+  "isNew": true
+ },
+ {
+  "name": "Pride · Colección 5 miniaturas",
+  "brand": "Lattafa",
+  "category": "Árabe",
+  "gender": "Unisex",
+  "sizeMl": 20,
+  "price": 2399,
+  "format": "Set de regalo",
+  "accords": [],
+  "description": "Cinco Eau de Parfum de 20 ml de la línea Lattafa Pride. Ideal para probar y regalar.",
+  "image": "/catalogo/lattafa-pride-coleccion-5-miniaturas-20.webp",
+  "isNew": true
+ },
+ {
+  "name": "Game of Spades Topaz",
+  "brand": "Jo Milano Paris",
+  "category": "Árabe",
+  "gender": "Unisex",
+  "sizeMl": 100,
+  "price": 3999,
+  "format": null,
+  "accords": [
+   "Cítrico",
+   "Almizclado",
+   "Atalcado"
+  ],
+  "description": "Bergamota, mandarina, grosella negra, magnolia y almizcle blanco.",
+  "image": "/catalogo/jo-milano-paris-game-of-spades-topaz-100.webp",
+  "isNew": true
+ },
+ {
+  "name": "Mar Bella",
+  "brand": "Elivi",
+  "category": "Nicho",
+  "gender": "Unisex",
+  "sizeMl": 50,
+  "price": 8599,
+  "format": "Extrait de Parfum",
+  "accords": [
+   "Cítrico",
+   "Verde",
+   "Ambarado"
+  ],
+  "description": "Limón, toronja, acordes verdes y ámbar.",
+  "image": "/catalogo/elivi-mar-bella-50.webp",
+  "isNew": true
+ },
+ {
+  "name": "Roses Parisien",
+  "brand": "Elivi",
+  "category": "Nicho",
+  "gender": "Unisex",
+  "sizeMl": 50,
+  "price": 8599,
+  "format": "Extrait de Parfum",
+  "accords": [
+   "Rosa",
+   "Especiado",
+   "Ambarado"
+  ],
+  "description": "Bergamota, manzana, pimienta negra, rosa, jazmín, nuez moscada, azafrán, cedro, almizcle, pachulí, haba tonka y vainilla",
+  "image": "/catalogo/elivi-roses-parisien-50.webp",
+  "isNew": true
+ },
+ {
+  "name": "Sibora",
+  "brand": "Elivi",
+  "category": "Nicho",
+  "gender": "Unisex",
+  "sizeMl": 50,
+  "price": 8599,
+  "format": "Extrait de Parfum",
+  "accords": [
+   "Acuático",
+   "Amaderado",
+   "Ambarado"
+  ],
+  "description": "Grosella negra, notas marinas, limón, azafrán, laurel, incienso, ámbar, vetiver, sándalo, vainilla y avellana.",
+  "image": "/catalogo/elivi-sibora-50.webp",
+  "isNew": true
+ },
+ {
+  "name": "Beiroud",
+  "brand": "Elivi",
+  "category": "Nicho",
+  "gender": "Unisex",
+  "sizeMl": 50,
+  "price": 8899,
+  "format": "Extrait de Parfum",
+  "accords": [],
+  "description": "Extrait de parfum de la colección ELIVI, inspirado en Beirut.",
+  "image": "/catalogo/elivi-beiroud-50.webp",
+  "isNew": true
+ },
+ {
+  "name": "Giardino Romani",
+  "brand": "Elivi",
+  "category": "Nicho",
+  "gender": "Unisex",
+  "sizeMl": 50,
+  "price": 8899,
+  "format": "Extrait de Parfum",
+  "accords": [
+   "Cítrico",
+   "Floral",
+   "Amaderado"
+  ],
+  "description": "Cítricos frescos, flores delicadas, maderas suaves y un toque dulce.",
+  "image": "/catalogo/elivi-giardino-romani-50.webp",
+  "isNew": true
+ },
+ {
+  "name": "More Than Words",
+  "brand": "Xerjoff",
+  "category": "Nicho",
+  "gender": "Unisex",
+  "sizeMl": 50,
+  "price": 9550,
+  "format": null,
+  "accords": [
+   "Oud",
+   "Ambarado",
+   "Rosa"
+  ],
+  "description": "Frutas secas, cítricos, oud, rosa, incienso, ámbar, ládano y pachulí.",
+  "image": "/catalogo/xerjoff-more-than-words-50.webp",
+  "isNew": true
+ },
+ {
+  "name": "Soho",
+  "brand": "Bond No. 9",
+  "category": "Nicho",
+  "gender": "Unisex",
+  "sizeMl": 50,
+  "price": 10199,
+  "format": null,
+  "accords": [
+   "Floral blanco",
+   "Amaderado",
+   "Cítrico"
+  ],
+  "description": "Naranja dulce, petitgrain, grosella negra, azahar, jazmín, iris, musgo, cedro, vetiver y ámbar.",
+  "image": "/catalogo/bond-no-9-soho-50.webp",
+  "isNew": true
+ },
+ {
+  "name": "Summer Hammer",
+  "brand": "Lorenzo Pazzaglia",
+  "category": "Nicho",
+  "gender": "Unisex",
+  "sizeMl": 100,
+  "price": 10500,
+  "format": null,
+  "accords": [
+   "Tropical",
+   "Frutal",
+   "Coco"
+  ],
+  "description": "Mango, piña, coco, ron blanco, leche de coco, flores blancas, sándalo, ámbar y vetiver.",
+  "image": "/catalogo/lorenzo-pazzaglia-summer-hammer-100.webp",
+  "isNew": true
+ },
+ {
+  "name": "Shelter Island",
+  "brand": "Bond No. 9",
+  "category": "Nicho",
+  "gender": "Unisex",
+  "sizeMl": 100,
+  "price": 14399,
+  "format": null,
+  "accords": [
+   "Marino",
+   "Cítrico",
+   "Aromático"
+  ],
+  "description": "Limón, pimienta negra, algas, lirio blanco, oud, almizcle, sándalo, mirra y ámbar.",
+  "image": "/catalogo/bond-no-9-shelter-island-100.webp",
+  "isNew": true
+ },
+ {
+  "name": "Sutton Place",
+  "brand": "Bond No. 9",
+  "category": "Nicho",
+  "gender": "Unisex",
+  "sizeMl": 100,
+  "price": 14399,
+  "format": null,
+  "accords": [
+   "Cítrico",
+   "Frutal",
+   "Cuero"
+  ],
+  "description": "Grosella negra, bergamota, piña, mandarina, pimienta rosa, pachulí, jazmín, cuero, vainilla y ámbar.",
+  "image": "/catalogo/bond-no-9-sutton-place-100.webp",
+  "isNew": true
+ },
+ {
+  "name": "Tropikalys Karma",
+  "brand": "Lorenzo Pazzaglia",
+  "category": "Nicho",
+  "gender": "Unisex",
+  "sizeMl": 50,
+  "price": 15099,
+  "format": "Extrait de Parfum",
+  "accords": [
+   "Frutal",
+   "Tropical",
+   "Dulce"
+  ],
+  "description": "Piña, papaya, carambola, coco, toronja, mango, banana, durazno, lichi, vainilla, almizcle y ámbar.",
+  "image": "/catalogo/lorenzo-pazzaglia-tropikalys-karma-50.webp",
+  "isNew": true
+ },
+ {
+  "name": "Coro",
+  "brand": "Xerjoff",
+  "category": "Nicho",
+  "gender": "Unisex",
+  "sizeMl": 100,
+  "price": 18599,
+  "format": null,
+  "accords": [
+   "Tropical",
+   "Frutal",
+   "Dulce"
+  ],
+  "description": "Frutas tropicales, mango, piña, iris, jazmín, vainilla, almizcle, ámbar y sándalo.",
+  "image": "/catalogo/xerjoff-coro-100.webp",
+  "isNew": true
+ },
+ {
+  "name": "Baccarat Rouge 540",
+  "brand": "Maison Francis Kurkdjian",
+  "category": "Nicho",
+  "gender": "Unisex",
+  "sizeMl": 200,
+  "price": 49500,
+  "format": null,
+  "accords": [
+   "Amaderado",
+   "Ambarado",
+   "Especiado"
+  ],
+  "description": "Azafrán, jazmín, madera ambarada, ámbar gris, resina de abeto, cedro y ambroxan.",
+  "image": "/catalogo/maison-francis-kurkdjian-baccarat-rouge-540-200.webp",
+  "isNew": true
+ }
+]

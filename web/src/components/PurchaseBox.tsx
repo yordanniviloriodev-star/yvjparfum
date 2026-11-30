@@ -29,7 +29,7 @@ export function PurchaseBox({ perfume }: { perfume: PerfumeListItem }) {
       <div className="flex flex-wrap gap-3">
         <AddToCartButton perfume={perfume} quantity={quantity} />
         <a
-          href={whatsappLink(`¡Hola YVJPARFUM! Me interesa ${perfume.name} de ${perfume.brandName} (${perfume.sizeMl} ml). ¿Me das más información?`)}
+          href={whatsappLink(`¡Hola YVJPARFUM! Me interesa ${perfume.name} de ${perfume.brandName} (${perfume.sizeMl ? `${perfume.sizeMl} ml` : perfume.format ?? "set"}). ¿Me das más información?`)}
           target="_blank"
           rel="noopener noreferrer"
           className={buttonOutline}

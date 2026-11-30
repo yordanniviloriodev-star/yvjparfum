@@ -1,17 +1,19 @@
 import Form from "next/form";
 import Link from "next/link";
-import type { NamedItem } from "@/lib/types";
+import { FORMATS } from "@/lib/format";
+import type { AccordCount, NamedItem } from "@/lib/types";
 import { buttonPrimary, input, label } from "@/lib/ui";
 
 interface Props {
   brands: NamedItem[];
   categories: NamedItem[];
+  accords: AccordCount[];
   values: Record<string, string>;
 }
 
 // Formulario de filtros que funciona con la URL (/catalogo?categoryId=1&gender=Unisex...).
 // Así cada búsqueda se puede compartir por WhatsApp como un enlace.
-export function CatalogFilters({ brands, categories, values }: Props) {
+export function CatalogFilters({ brands, categories, accords, values }: Props) {
   return (
     <Form
       key={JSON.stringify(values)}
@@ -54,6 +56,26 @@ export function CatalogFilters({ brands, categories, values }: Props) {
       </label>
 
       <label>
+        <span className={label}>Acorde (estilo del aroma)</span>
+        <select name="accord" defaultValue={values.accord ?? ""} className={input}>
+          <option value="">Todos</option>
+          {accords.map((a) => (
+            <option key={a.name} value={a.name}>{a.name} ({a.count})</option>
+          ))}
+        </select>
+      </label>
+
+      <label>
+        <span className={label}>Presentación</span>
+        <select name="format" defaultValue={values.format ?? ""} className={input}>
+          <option value="">Todas</option>
+          {FORMATS.map((f) => (
+            <option key={f} value={f}>{f}</option>
+          ))}
+        </select>
+      </label>
+
+      <label>
         <span className={label}>Disponibilidad</span>
         <select name="availability" defaultValue={values.availability ?? ""} className={input}>
           <option value="">Todos</option>
@@ -82,7 +104,7 @@ export function CatalogFilters({ brands, categories, values }: Props) {
         </select>
       </label>
 
-      <div className="flex items-end gap-2 sm:col-span-2 lg:col-span-3 lg:justify-end">
+      <div className="flex items-end gap-2 sm:col-span-2 lg:col-span-1 lg:justify-end">
         <Link href="/catalogo" className="rounded-full px-5 py-3 text-sm font-semibold text-muted hover:text-foreground">
           Limpiar
         </Link>

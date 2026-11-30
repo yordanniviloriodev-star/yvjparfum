@@ -11,12 +11,14 @@ public record PerfumeListItemDto(
     int CategoryId,
     string CategoryName,
     Gender Gender,
-    int SizeMl,
+    int? SizeMl,
     decimal Price,
     string? ImageUrl,
     bool IsActive,
     Availability Availability,
-    bool IsFeatured);
+    bool IsFeatured,
+    string? Format,
+    IReadOnlyList<string> Accords);
 
 public record PerfumeNoteDto(int FragranceNoteId, string Name, NoteLevel Level);
 
@@ -30,10 +32,15 @@ public record PerfumeDetailDto(
     int CategoryId,
     string CategoryName,
     Gender Gender,
-    int SizeMl,
+    int? SizeMl,
     decimal Price,
     string? ImageUrl,
     bool IsActive,
     Availability Availability,
     bool IsFeatured,
+    string? Format,
+    IReadOnlyList<string> Accords,
     IReadOnlyList<PerfumeNoteDto> Notes);
+
+// Un acorde y cuántos perfumes activos lo tienen (para los filtros del catálogo).
+public record AccordCountDto(string Name, int Count);

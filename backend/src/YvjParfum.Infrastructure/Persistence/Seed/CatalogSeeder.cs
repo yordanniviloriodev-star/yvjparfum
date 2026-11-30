@@ -1,88 +1,89 @@
+using System.Text.Json;
 using Microsoft.EntityFrameworkCore;
 using YvjParfum.Domain.Entities;
 using YvjParfum.Domain.Enums;
 
 namespace YvjParfum.Infrastructure.Persistence.Seed;
 
-// Datos de ejemplo para desarrollo. Solo se cargan si todavía no hay perfumes.
-// Los precios son de ejemplo: cámbialos por los reales de YVJPARFUM.
+// Carga el catálogo real de YVJPARFUM (sacado de los catálogos PDF General y Novedades).
+// Los datos están en catalogo-yvjparfum.json, que va "incrustado" dentro del .dll (EmbeddedResource).
+// Las fotos están en YvjParfum.Api/wwwroot/catalogo/.
+// Solo se ejecuta si la base de datos todavía no tiene perfumes.
 public static class CatalogSeeder
 {
+    private const string ResourceName = "catalogo-yvjparfum.json";
+
+    // Así se ve cada perfume dentro del JSON.
+    private sealed record SeedPerfume(
+        string Name,
+        string Brand,
+        string Category,
+        Gender Gender,
+        int? SizeMl,
+        decimal Price,
+        string? Format,
+        List<string> Accords,
+        string? Description,
+        string? Image,
+        bool IsNew);
+
     public static async Task SeedAsync(AppDbContext context)
     {
         if (await context.Perfumes.AnyAsync())
             return;
 
+        var items = await ReadCatalogAsync();
+
         var categories = await EnsureAsync(context.Categories, c => c.Name, name => new Category { Name = name },
-            ["Árabe", "Diseñador", "Nicho"]);
+            items.Select(i => i.Category));
 
         var brands = await EnsureAsync(context.Brands, b => b.Name, name => new Brand { Name = name },
-            ["Lattafa", "Armaf", "Afnan", "Giorgio Armani", "Prada", "Jean Paul Gaultier", "Xerjoff"]);
+            items.Select(i => i.Brand));
 
-        var notes = await EnsureAsync(context.FragranceNotes, n => n.Name, name => new FragranceNote { Name = name },
-            ["Bergamota", "Canela", "Dátil", "Vainilla", "Haba tonka", "Piña", "Abedul", "Ámbar", "Manzana",
-             "Lavanda", "Notas marinas", "Pachulí", "Pera", "Neroli", "Almizcle", "Coco", "Miel", "Tabaco"]);
+        // Fechas de alta: el catálogo general primero y las novedades después,
+        // así "Recién llegados" (orden por fecha) muestra las novedades.
+        var start = DateTime.UtcNow.AddDays(-1);
 
-        Perfume Create(
-            string name, string brand, string category, Gender gender, int sizeMl, decimal price,
-            string description, (string Note, NoteLevel Level)[] perfumeNotes,
-            Availability availability = Availability.Available) => new()
+        var perfumes = items.Select((item, index) => new Perfume
         {
-            Name = name,
-            Brand = brands[brand],
-            Category = categories[category],
-            Gender = gender,
-            SizeMl = sizeMl,
-            Price = price,
-            Description = description,
-            Availability = availability,
-            Notes = perfumeNotes
-                .Select(n => new PerfumeNote { FragranceNote = notes[n.Note], Level = n.Level })
-                .ToList()
-        };
+            Name = item.Name,
+            Brand = brands[item.Brand],
+            Category = categories[item.Category],
+            Gender = item.Gender,
+            SizeMl = item.SizeMl,
+            Price = item.Price,
+            Format = item.Format,
+            Accords = item.Accords,
+            Description = item.Description,
+            ImageUrl = item.Image,
+            Availability = Availability.Available,
+            CreatedAt = item.IsNew ? start.AddHours(12).AddSeconds(index) : start.AddSeconds(index)
+        });
 
-        context.Perfumes.AddRange(
-            Create("Khamrah", "Lattafa", "Árabe", Gender.Unisex, 100, 3800m,
-                "Cálido y especiado, con dátiles y vainilla. Ideal para la noche.",
-                [("Canela", NoteLevel.Top), ("Bergamota", NoteLevel.Top), ("Dátil", NoteLevel.Heart),
-                 ("Vainilla", NoteLevel.Base), ("Haba tonka", NoteLevel.Base)]),
-            Create("Club de Nuit Intense Man", "Armaf", "Árabe", Gender.Masculine, 105, 4200m,
-                "Frutal y ahumado, con piña y abedul. Muy duradero.",
-                [("Piña", NoteLevel.Top), ("Bergamota", NoteLevel.Top), ("Abedul", NoteLevel.Heart),
-                 ("Ámbar", NoteLevel.Base), ("Almizcle", NoteLevel.Base)]),
-            Create("9PM", "Afnan", "Árabe", Gender.Masculine, 100, 3500m,
-                "Dulce y seductor, con manzana, canela y vainilla.",
-                [("Manzana", NoteLevel.Top), ("Canela", NoteLevel.Top), ("Lavanda", NoteLevel.Heart),
-                 ("Vainilla", NoteLevel.Base), ("Ámbar", NoteLevel.Base)]),
-            Create("Acqua di Giò", "Giorgio Armani", "Diseñador", Gender.Masculine, 100, 7500m,
-                "Fresco y marino, perfecto para el día y el calor.",
-                [("Notas marinas", NoteLevel.Top), ("Bergamota", NoteLevel.Top), ("Neroli", NoteLevel.Heart),
-                 ("Pachulí", NoteLevel.Base)]),
-            Create("Paradoxe", "Prada", "Diseñador", Gender.Feminine, 90, 8900m,
-                "Floral y ambarado, moderno y elegante.",
-                [("Pera", NoteLevel.Top), ("Bergamota", NoteLevel.Top), ("Neroli", NoteLevel.Heart),
-                 ("Ámbar", NoteLevel.Base), ("Almizcle", NoteLevel.Base)],
-                Availability.OutOfStock),
-            Create("Le Beau", "Jean Paul Gaultier", "Diseñador", Gender.Masculine, 125, 7900m,
-                "Tropical y cremoso, con coco y haba tonka.",
-                [("Bergamota", NoteLevel.Top), ("Coco", NoteLevel.Heart), ("Haba tonka", NoteLevel.Base)]),
-            Create("Naxos", "Xerjoff", "Nicho", Gender.Unisex, 100, 18500m,
-                "Miel, tabaco y lavanda: un clásico de lujo.",
-                [("Lavanda", NoteLevel.Top), ("Bergamota", NoteLevel.Top), ("Miel", NoteLevel.Heart),
-                 ("Canela", NoteLevel.Heart), ("Tabaco", NoteLevel.Base), ("Vainilla", NoteLevel.Base)],
-                Availability.ComingSoon));
-
+        context.Perfumes.AddRange(perfumes);
         await context.SaveChangesAsync();
+    }
+
+    private static async Task<List<SeedPerfume>> ReadCatalogAsync()
+    {
+        await using var stream = typeof(CatalogSeeder).Assembly.GetManifestResourceStream(ResourceName)
+            ?? throw new InvalidOperationException($"No se encontró el recurso '{ResourceName}'.");
+
+        // JsonSerializerDefaults.Web: acepta "name" o "Name" y convierte "Masculine" en Gender.Masculine.
+        var options = new JsonSerializerOptions(JsonSerializerDefaults.Web);
+        options.Converters.Add(new System.Text.Json.Serialization.JsonStringEnumConverter());
+
+        return await JsonSerializer.DeserializeAsync<List<SeedPerfume>>(stream, options) ?? [];
     }
 
     // Devuelve un diccionario nombre -> entidad. Reutiliza los que ya existen y crea los que faltan.
     private static async Task<Dictionary<string, T>> EnsureAsync<T>(
-        DbSet<T> set, Func<T, string> getName, Func<string, T> create, string[] names) where T : class
+        DbSet<T> set, Func<T, string> getName, Func<string, T> create, IEnumerable<string> names) where T : class
     {
         var existing = (await set.ToListAsync())
             .ToDictionary(getName, StringComparer.OrdinalIgnoreCase);
 
-        foreach (var name in names.Where(n => !existing.ContainsKey(n)))
+        foreach (var name in names.Distinct(StringComparer.OrdinalIgnoreCase).Where(n => !existing.ContainsKey(n)))
         {
             var entity = create(name);
             set.Add(entity);

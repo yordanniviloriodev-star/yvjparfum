@@ -7,7 +7,7 @@ import { useEffect, useState, type FormEvent } from "react";
 import { PerfumeImage } from "@/components/PerfumeImage";
 import { adminApi, toPerfumeInput, type PerfumeInput } from "@/lib/admin-api";
 import { ApiError } from "@/lib/api";
-import { availabilityLabel, genderLabel, noteLevelLabel } from "@/lib/format";
+import { availabilityLabel, FORMATS, genderLabel, noteLevelLabel } from "@/lib/format";
 import type { Availability, Gender, NamedItem, NoteLevel } from "@/lib/types";
 import { buttonOutline, buttonPrimary, input, label } from "@/lib/ui";
 
@@ -23,6 +23,8 @@ const emptyPerfume: PerfumeInput = {
   availability: "Available",
   isActive: true,
   isFeatured: false,
+  format: null,
+  accords: [],
   notes: [],
 };
 
@@ -173,8 +175,21 @@ export default function PerfumeEditorPage() {
           </label>
 
           <label>
-            <span className={label}>Tamaño (ml)</span>
-            <input type="number" required min={1} max={1000} value={form.sizeMl} onChange={(e) => update("sizeMl", Number(e.target.value))} className={input} />
+            <span className={label}>Tamaño (ml) — vacío en los sets</span>
+            <input type="number" min={1} max={1000} value={form.sizeMl ?? ""} onChange={(e) => update("sizeMl", e.target.value ? Number(e.target.value) : null)} className={input} />
+          </label>
+
+          <label>
+            <span className={label}>Presentación</span>
+            <select value={form.format ?? ""} onChange={(e) => update("format", e.target.value || null)} className={input}>
+              <option value="">Frasco normal</option>
+              {FORMATS.map((f) => <option key={f} value={f}>{f}</option>)}
+            </select>
+          </label>
+
+          <label>
+            <span className={label}>Acordes (separados por coma)</span>
+            <AccordsInput value={form.accords} onChange={(accords) => update("accords", accords)} />
           </label>
 
           <label>
@@ -190,7 +205,7 @@ export default function PerfumeEditorPage() {
           </label>
 
           <label className="sm:col-span-2">
-            <span className={label}>Descripción</span>
+            <span className={label}>Notas principales / descripción</span>
             <textarea rows={3} value={form.description ?? ""} onChange={(e) => update("description", e.target.value || null)} className={input} />
           </label>
 
@@ -240,5 +255,23 @@ export default function PerfumeEditorPage() {
         </button>
       </div>
     </form>
+  );
+}
+
+// Campo de texto para los acordes: se escribe "Amaderado, Ambarado" y se guarda como lista.
+// Guarda el texto mientras escribes y solo lo convierte en lista al salir del campo.
+function AccordsInput({ value, onChange }: { value: string[]; onChange: (accords: string[]) => void }) {
+  const [text, setText] = useState(value.join(", "));
+
+  useEffect(() => setText(value.join(", ")), [value]);
+
+  return (
+    <input
+      value={text}
+      onChange={(e) => setText(e.target.value)}
+      onBlur={() => onChange(text.split(",").map((a) => a.trim()).filter(Boolean))}
+      placeholder="Ej.: Amaderado, Ambarado, Especiado"
+      className={input}
+    />
   );
 }

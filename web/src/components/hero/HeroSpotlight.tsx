@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { formatPrice, genderLabel } from "@/lib/format";
+import { formatPrice, genderLabel, sizeLabel } from "@/lib/format";
 import type { PerfumeListItem } from "@/lib/types";
 import { OrderNowButton } from "../OrderNowButton";
 import { PerfumeImage } from "../PerfumeImage";
@@ -43,7 +43,7 @@ export function HeroSpotlight({ perfumes }: { perfumes: PerfumeListItem[] }) {
             <Link href={`/perfume/${perfume.id}`} className="block font-display text-xl font-semibold leading-tight hover:text-turquoise">
               {perfume.name}
             </Link>
-            <p className="text-sm text-white/70">{perfume.sizeMl} ml · {genderLabel[perfume.gender]}</p>
+            <p className="text-sm text-white/70">{sizeLabel(perfume)} · {genderLabel[perfume.gender]}</p>
 
             <div className="flex items-center justify-between gap-3 pt-4">
               <span className="text-2xl font-bold">{formatPrice(perfume.price)}</span>

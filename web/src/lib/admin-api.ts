@@ -67,7 +67,7 @@ export interface PerfumeInput {
   name: string;
   description: string | null;
   gender: Gender;
-  sizeMl: number;
+  sizeMl: number | null;
   price: number;
   imageUrl: string | null;
   brandId: number;
@@ -75,6 +75,8 @@ export interface PerfumeInput {
   availability: Availability;
   isActive: boolean;
   isFeatured: boolean;
+  format: string | null;
+  accords: string[];
   notes: { fragranceNoteId: number; level: NoteLevel }[];
 }
 
@@ -91,6 +93,8 @@ export function toPerfumeInput(p: PerfumeDetail): PerfumeInput {
     availability: p.availability,
     isActive: p.isActive,
     isFeatured: p.isFeatured,
+    format: p.format,
+    accords: p.accords,
     notes: p.notes.map((n) => ({ fragranceNoteId: n.fragranceNoteId, level: n.level })),
   };
 }
@@ -99,8 +103,11 @@ export const adminApi = {
   login: (email: string, password: string) =>
     request<LoginResponse>("/api/auth/login", { method: "POST", ...json({ email, password }) }),
 
-  perfumes: () =>
-    adminRequest<PagedResult<PerfumeListItem>>("/api/perfumes?includeInactive=true&pageSize=100&sortBy=Name"),
+  // Lista para el panel (incluye los ocultos). Acepta búsqueda y página: { search: "khamrah", page: "2" }.
+  perfumes: (params: Record<string, string> = {}) =>
+    adminRequest<PagedResult<PerfumeListItem>>(
+      `/api/perfumes?${new URLSearchParams({ includeInactive: "true", pageSize: "100", sortBy: "Name", ...params })}`,
+    ),
 
   perfume: (id: number) => adminRequest<PerfumeDetail>(`/api/perfumes/${id}`),
 

@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   description: "Perfumes originales árabes, de diseñador y nicho. Filtra por marca, colección, género y precio.",
 };
 
-const FILTER_KEYS = ["search", "categoryId", "brandId", "gender", "availability", "sortBy", "minPrice", "maxPrice", "page"];
+const FILTER_KEYS = ["search", "categoryId", "brandId", "gender", "accord", "format", "availability", "sortBy", "minPrice", "maxPrice", "page"];
 
 type SearchParams = Promise<Record<string, string | string[] | undefined>>;
 
@@ -27,9 +27,10 @@ export default async function CatalogPage({ searchParams }: { searchParams: Sear
   }
 
   const result = await Promise.all([
-    api.perfumes({ ...values, pageSize: "12", hideComingSoon: "true" }),
+    api.perfumes({ ...values, pageSize: "24", hideComingSoon: "true" }),
     api.brands(),
     api.categories(),
+    api.accords(),
   ]).catch(() => null);
 
   const { page: _page, ...filtersWithoutPage } = values;
@@ -44,7 +45,7 @@ export default async function CatalogPage({ searchParams }: { searchParams: Sear
       ) : (
         <>
           <div className="mt-8">
-            <CatalogFilters brands={result[1]} categories={result[2]} values={values} />
+            <CatalogFilters brands={result[1]} categories={result[2]} accords={result[3]} values={values} />
           </div>
 
           <p className="mt-8 text-sm text-muted">
