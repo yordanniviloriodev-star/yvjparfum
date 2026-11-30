@@ -6,9 +6,9 @@ import type { ReactNode } from "react";
 import { CartProvider } from "@/components/CartProvider";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
-import { ThemeProvider } from "@/components/ThemeProvider";
 import { WhatsAppFloat } from "@/components/WhatsAppFloat";
 import { site } from "@/lib/site";
+import { themeInitScript } from "@/lib/theme";
 
 export const metadata: Metadata = {
   title: {
@@ -26,17 +26,19 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    // suppressHydrationWarning: next-themes cambia la clase de <html> antes de que React cargue.
+    // suppressHydrationWarning: el script del tema cambia la clase de <html> antes de que React cargue.
     <html lang="es" suppressHydrationWarning>
+      <head>
+        {/* Decide modo claro u oscuro según la hora (o la elección manual) antes de pintar. */}
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </head>
       <body className="min-h-screen antialiased">
-        <ThemeProvider>
-          <CartProvider>
-            <Header />
-            <main>{children}</main>
-            <Footer />
-            <WhatsAppFloat />
-          </CartProvider>
-        </ThemeProvider>
+        <CartProvider>
+          <Header />
+          <main>{children}</main>
+          <Footer />
+          <WhatsAppFloat />
+        </CartProvider>
       </body>
     </html>
   );

@@ -1,22 +1,26 @@
 "use client";
 
 import { Moon, Sun } from "lucide-react";
-import { useTheme } from "next-themes";
 import { useEffect, useState } from "react";
+import { applyTheme } from "@/lib/theme";
 
+// Botón luna/sol. El tema inicial lo pone el script de lib/theme.ts según la hora;
+// aquí solo leemos cuál quedó y permitimos cambiarlo a mano.
 export function ThemeToggle() {
-  const { resolvedTheme, setTheme } = useTheme();
+  const [isDark, setIsDark] = useState<boolean | null>(null);
 
-  // El tema se conoce solo en el navegador; antes de montarse se muestra el ícono por defecto.
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => setMounted(true), []);
+  useEffect(() => setIsDark(document.documentElement.classList.contains("dark")), []);
 
-  const isDark = mounted && resolvedTheme === "dark";
+  function toggle() {
+    const next = !isDark;
+    applyTheme(next ? "dark" : "light");
+    setIsDark(next);
+  }
 
   return (
     <button
       type="button"
-      onClick={() => setTheme(isDark ? "light" : "dark")}
+      onClick={toggle}
       aria-label={isDark ? "Activar modo claro" : "Activar modo oscuro"}
       className="grid size-10 place-items-center rounded-full border border-border text-foreground transition hover:border-accent hover:text-accent"
     >
