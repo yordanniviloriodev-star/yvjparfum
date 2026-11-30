@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using YvjParfum.Application.Perfumes;
 using YvjParfum.Domain.Entities;
+using YvjParfum.Domain.Enums;
 
 namespace YvjParfum.Infrastructure.Persistence.Repositories;
 
@@ -34,6 +35,9 @@ public class PerfumeRepository(AppDbContext context) : IPerfumeRepository
 
         if (query.Availability is not null)
             perfumes = perfumes.Where(p => p.Availability == query.Availability);
+
+        if (query.HideComingSoon)
+            perfumes = perfumes.Where(p => p.Availability != Availability.ComingSoon);
 
         if (query.MinPrice is not null)
             perfumes = perfumes.Where(p => p.Price >= query.MinPrice);
