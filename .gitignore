@@ -34,3 +34,4 @@ next-env.d.ts
 backend/cargar-catalogo.log
 backend/iniciar-api.log
 backend/actualizar-base.log
+ver-en-celular.log
