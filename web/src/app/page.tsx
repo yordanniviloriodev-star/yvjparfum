@@ -13,6 +13,7 @@ import { SpecialOrderForm } from "@/components/SpecialOrderForm";
 import { SectionHeading } from "@/components/SectionHeading";
 import { inicio } from "@/content/inicio";
 import { api } from "@/lib/api";
+import { getHeroClips } from "@/lib/hero-videos";
 import { sortCategories } from "@/lib/occasions";
 import { testimonios } from "@/content/testimonios";
 import { site, whatsappLink } from "@/lib/site";
@@ -62,7 +63,7 @@ export default async function HomePage() {
 
         {/* Capa 2: video */}
         <div className="absolute inset-0 -z-10">
-          <HeroVideo />
+          <HeroVideo clips={getHeroClips()} />
           {/* Capa 3: degradado para que el texto siempre se lea sobre el video */}
           <div className="absolute inset-0 bg-linear-to-r from-deep/80 via-deep/45 to-deep/5 lg:from-deep/75 lg:via-deep/25 lg:to-transparent" />
           <div className="absolute inset-0 bg-linear-to-t from-deep/80 via-transparent to-transparent" />

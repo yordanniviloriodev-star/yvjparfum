@@ -1,77 +1,145 @@
 "use client";
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
+import type { HeroClip } from "@/lib/hero-videos";
 
-// Clips de la portada, en orden. "desplazar" mueve el video hacia la derecha en pantallas grandes
-// (en % del ancho) para que la persona no quede detrás del título. 0 = centrado.
-const CLIPS = [
-  { src: "/videos/hero-1.mp4", desplazar: 15 },
-  { src: "/videos/hero-2.mp4", desplazar: 0 },
-  { src: "/videos/hero-3.mp4", desplazar: 0 },
-];
-const VIDEOS = CLIPS.map((clip) => clip.src);
+// Recuerda (mientras la pestaña esté abierta) cuál video fue el último que se vio.
+const LAST_CLIP_KEY = "yvj_hero_last_clip";
 
-// Video de fondo: siempre empieza con hero-1 (el primero de CLIPS)
-// y luego sigue con los demás en orden.
-// Si un archivo no existe o el visitante prefiere menos movimiento, queda el fondo de color.
-export function HeroVideo() {
+function readLast(): number | null {
+  try {
+    const value = sessionStorage.getItem(LAST_CLIP_KEY);
+    return value === null ? null : Number(value);
+  } catch {
+    return null;
+  }
+}
+
+function saveLast(index: number) {
+  try {
+    sessionStorage.setItem(LAST_CLIP_KEY, String(index));
+  } catch {}
+}
+
+// Video de fondo de la portada, con tres reglas:
+// 1) La primera vez que alguien entra, empieza con el primero (hero-1).
+// 2) Cada vez que vuelve a la portada desde otra página, sale el siguiente video.
+// 3) Si baja (el video deja de verse) y luego sube otra vez, también cambia al siguiente.
+// Funciona con cualquier cantidad de videos: la lista llega desde el servidor (public/videos).
+export function HeroVideo({ clips }: { clips: HeroClip[] }) {
+  const wrapperRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
-  const [index, setIndex] = useState(0);
+  const wasHidden = useRef(false);
+  const [index, setIndex] = useState<number | null>(null); // null = todavía no elegimos
   const [failed, setFailed] = useState<number[]>([]);
   const [reducedMotion, setReducedMotion] = useState(false);
 
-  useEffect(() => {
-    setReducedMotion(window.matchMedia("(prefers-reduced-motion: reduce)").matches);
-  }, []);
+  const total = clips.length;
 
-  // Pasa al siguiente clip que no haya fallado.
-  function next(from: number, broken: number[]) {
-    for (let step = 1; step <= VIDEOS.length; step++) {
-      const candidate = (from + step) % VIDEOS.length;
-      if (!broken.includes(candidate)) {
-        if (candidate === from) {
-          // Solo queda este clip: se vuelve a reproducir desde el inicio.
-          const video = videoRef.current;
-          if (video) {
-            video.currentTime = 0;
-            void video.play();
-          }
-        } else {
-          setIndex(candidate);
-        }
-        return;
+  // Busca el siguiente video que no haya fallado, dando la vuelta al llegar al final.
+  function nextIndex(from: number, broken: number[] = failed): number | null {
+    for (let step = 1; step <= total; step++) {
+      const candidate = (from + step) % total;
+      if (!broken.includes(candidate)) return candidate;
+    }
+    return null;
+  }
+
+  function show(newIndex: number) {
+    saveLast(newIndex);
+    if (newIndex === index) {
+      // Solo queda un video disponible: se reinicia desde el principio.
+      const video = videoRef.current;
+      if (video) {
+        video.currentTime = 0;
+        void video.play();
       }
+    } else {
+      setIndex(newIndex);
     }
   }
 
-  function handleError() {
-    const broken = [...failed, index];
-    setFailed(broken);
-    if (broken.length < VIDEOS.length) next(index, broken);
+  // Al llegar a la portada: el primero si es la primera visita, si no el siguiente al último visto.
+  useEffect(() => {
+    setReducedMotion(window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    if (total === 0) return;
+    const last = readLast();
+    const start = last === null ? 0 : (last + 1) % total;
+    saveLast(start);
+    setIndex(start);
+  }, [total]);
+
+  // Vigila si el video está en pantalla (IntersectionObserver):
+  // al salir se pausa (ahorra datos y batería) y al volver cambia al siguiente.
+  useEffect(() => {
+    const wrapper = wrapperRef.current;
+    if (!wrapper) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) {
+          wasHidden.current = true;
+          videoRef.current?.pause();
+        } else if (wasHidden.current) {
+          wasHidden.current = false;
+          setIndex((current) => {
+            if (current === null) return current;
+            const next = nextIndex(current);
+            if (next === null) return current;
+            saveLast(next);
+            return next;
+          });
+          void videoRef.current?.play().catch(() => {});
+        }
+      },
+      { threshold: 0 },
+    );
+
+    observer.observe(wrapper);
+    return () => observer.disconnect();
+    // Se crea una sola vez; usa la versión más reciente de "failed" a través de nextIndex.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [total, failed]);
+
+  function handleEnded() {
+    if (index === null) return;
+    const next = nextIndex(index);
+    if (next !== null) show(next);
   }
 
-  if (reducedMotion || failed.length === VIDEOS.length) return null;
+  function handleError() {
+    if (index === null) return;
+    const broken = [...failed, index];
+    setFailed(broken);
+    const next = nextIndex(index, broken);
+    if (next !== null) show(next);
+  }
 
-  const shift = CLIPS[index].desplazar;
+  const hidden = reducedMotion || total === 0 || failed.length >= total;
+  const clip = index !== null && !hidden ? clips[index] : null;
 
   return (
-    <video
-      key={VIDEOS[index]}
-      ref={videoRef}
-      // --shift lo usa la clase de abajo: en pantallas grandes (lg) el video se corre a la derecha
-      // y su borde izquierdo se desvanece (mask) para que no se vea un corte recto.
-      style={{ "--shift": `${shift}%` } as CSSProperties}
-      className={`absolute inset-0 size-full animate-fade-in object-cover ${
-        shift > 0 ? "lg:translate-x-(--shift) lg:[mask-image:linear-gradient(to_right,transparent,black_35%)]" : ""
-      }`}
-      src={VIDEOS[index]}
-      autoPlay
-      muted
-      playsInline
-      preload="auto"
-      onEnded={() => next(index, failed)}
-      onError={handleError}
-      aria-hidden="true"
-    />
+    <div ref={wrapperRef} className="absolute inset-0">
+      {clip && (
+        <video
+          key={clip.src}
+          ref={videoRef}
+          // --shift: en pantallas grandes (lg) el video se corre a la derecha
+          // y su borde izquierdo se desvanece (mask) para que no se vea un corte recto.
+          style={{ "--shift": `${clip.shift}%` } as CSSProperties}
+          className={`absolute inset-0 size-full animate-fade-in object-cover ${
+            clip.shift > 0 ? "lg:translate-x-(--shift) lg:[mask-image:linear-gradient(to_right,transparent,black_35%)]" : ""
+          }`}
+          src={clip.src}
+          autoPlay
+          muted
+          playsInline
+          preload="auto"
+          onEnded={handleEnded}
+          onError={handleError}
+          aria-hidden="true"
+        />
+      )}
+    </div>
   );
 }

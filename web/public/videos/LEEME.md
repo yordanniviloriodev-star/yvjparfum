@@ -1,6 +1,11 @@
 # Videos de la portada
 
-La portada reproduce en orden `hero-1.mp4`, `hero-2.mp4` y `hero-3.mp4` (si alguno falta, se salta).
+La portada detecta sola todos los `.mp4` o `.webm` de esta carpeta y los ordena por nombre
+(`hero-1`, `hero-2`, …, `hero-10`). Para agregar uno nuevo, solo cópialo aquí con el siguiente número.
+
+- Un visitante nuevo siempre ve primero `hero-1`.
+- Cada vez que vuelve a la portada desde otra página, o baja y vuelve a subir, sale el siguiente video.
+- Si un video debe correrse a la derecha (para no quedar detrás del título), ajústalo en `src/content/videos.ts`.
 
 Los clips actuales vienen de **Pexels** (Licencia Pexels: uso comercial gratis, sin atribución
 obligatoria). Anota aquí el enlace de cada uno para tener el respaldo de la licencia:
