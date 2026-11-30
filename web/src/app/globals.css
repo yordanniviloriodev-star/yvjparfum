@@ -1,0 +1,63 @@
+@import "tailwindcss";
+
+/* Modo oscuro activado por la clase "dark" en <html> (la pone next-themes). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Paleta del kit de marca de YVJPARFUM.
+   Modo claro: fondo blanco con azul primario.
+   Modo oscuro: azul profundo con turquesa. */
+:root {
+  --background: #ffffff;
+  --surface: #f4f7fb;
+  --foreground: #0c0a3a;
+  --muted: #5a6478;
+  --border: #e2e8f0;
+  --brand: #133c67;
+  --brand-foreground: #ffffff;
+  --accent: #0c8a9b;
+  --lilac: #7b539b;
+}
+
+.dark {
+  --background: #0c0a3a;
+  --surface: #151352;
+  --foreground: #f2f5fb;
+  --muted: #a7afc7;
+  --border: #29266b;
+  --brand: #21e2ee;
+  --brand-foreground: #0c0a3a;
+  --accent: #21e2ee;
+  --lilac: #b08ad1;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-brand: var(--brand);
+  --color-brand-foreground: var(--brand-foreground);
+  --color-accent: var(--accent);
+  --color-lilac: var(--lilac);
+  --color-navy: #133c67;
+  --color-deep: #0c0a3a;
+  --color-turquoise: #21e2ee;
+
+  /* Alternativas a las fuentes del kit: Unbounded (por Lastica) y Space Grotesk (por Cy Grotesk Key). */
+  --font-display: "Unbounded Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Space Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+}
+
+/* Títulos en mayúsculas, como en el kit de marca. */
+.title-brand {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}

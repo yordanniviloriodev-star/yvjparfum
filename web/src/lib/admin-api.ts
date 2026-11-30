@@ -1,0 +1,130 @@
+import { ApiError, json, request } from "./api";
+import type {
+  Availability,
+  Gender,
+  LoginResponse,
+  NamedItem,
+  NoteLevel,
+  PagedResult,
+  PerfumeDetail,
+  PerfumeListItem,
+  StockAlert,
+} from "./types";
+
+// La sesión del administrador se guarda en el navegador.
+// Más adelante se puede pasar a una cookie httpOnly, que es aún más segura.
+const SESSION_KEY = "yvj_admin_session";
+
+export function getSession(): LoginResponse | null {
+  if (typeof window === "undefined") return null;
+
+  const raw = localStorage.getItem(SESSION_KEY);
+  if (!raw) return null;
+
+  try {
+    const session = JSON.parse(raw) as LoginResponse;
+
+    if (new Date(session.expiresAt) <= new Date()) {
+      localStorage.removeItem(SESSION_KEY);
+      return null;
+    }
+
+    return session;
+  } catch {
+    return null;
+  }
+}
+
+export function saveSession(session: LoginResponse) {
+  localStorage.setItem(SESSION_KEY, JSON.stringify(session));
+}
+
+export function clearSession() {
+  localStorage.removeItem(SESSION_KEY);
+}
+
+// Igual que request, pero agrega el token en la cabecera Authorization.
+async function adminRequest<T>(path: string, init: RequestInit = {}): Promise<T> {
+  const session = getSession();
+  const headers = new Headers(init.headers);
+
+  if (session) headers.set("Authorization", `Bearer ${session.token}`);
+
+  try {
+    return await request<T>(path, { ...init, headers });
+  } catch (error) {
+    if (error instanceof ApiError && error.status === 401) {
+      clearSession();
+      throw new ApiError(401, "Tu sesión terminó. Vuelve a iniciar sesión.");
+    }
+    throw error;
+  }
+}
+
+export type CatalogResource = "brands" | "categories" | "fragrance-notes";
+
+export interface PerfumeInput {
+  name: string;
+  description: string | null;
+  gender: Gender;
+  sizeMl: number;
+  price: number;
+  imageUrl: string | null;
+  brandId: number;
+  categoryId: number;
+  availability: Availability;
+  isActive: boolean;
+  notes: { fragranceNoteId: number; level: NoteLevel }[];
+}
+
+export function toPerfumeInput(p: PerfumeDetail): PerfumeInput {
+  return {
+    name: p.name,
+    description: p.description,
+    gender: p.gender,
+    sizeMl: p.sizeMl,
+    price: p.price,
+    imageUrl: p.imageUrl,
+    brandId: p.brandId,
+    categoryId: p.categoryId,
+    availability: p.availability,
+    isActive: p.isActive,
+    notes: p.notes.map((n) => ({ fragranceNoteId: n.fragranceNoteId, level: n.level })),
+  };
+}
+
+export const adminApi = {
+  login: (email: string, password: string) =>
+    request<LoginResponse>("/api/auth/login", { method: "POST", ...json({ email, password }) }),
+
+  perfumes: () =>
+    adminRequest<PagedResult<PerfumeListItem>>("/api/perfumes?includeInactive=true&pageSize=100&sortBy=Name"),
+
+  perfume: (id: number) => adminRequest<PerfumeDetail>(`/api/perfumes/${id}`),
+
+  savePerfume: (id: number | null, input: PerfumeInput) =>
+    adminRequest<PerfumeDetail>(id ? `/api/perfumes/${id}` : "/api/perfumes", {
+      method: id ? "PUT" : "POST",
+      ...json(input),
+    }),
+
+  uploadImage: (id: number, file: File) => {
+    const form = new FormData();
+    form.append("file", file);
+    return adminRequest<PerfumeDetail>(`/api/perfumes/${id}/image`, { method: "POST", body: form });
+  },
+
+  deactivatePerfume: (id: number) => adminRequest<void>(`/api/perfumes/${id}`, { method: "DELETE" }),
+
+  list: (resource: CatalogResource) => adminRequest<NamedItem[]>(`/api/${resource}`),
+
+  create: (resource: CatalogResource, name: string) =>
+    adminRequest<NamedItem>(`/api/${resource}`, { method: "POST", ...json({ name }) }),
+
+  remove: (resource: CatalogResource, id: number) =>
+    adminRequest<void>(`/api/${resource}/${id}`, { method: "DELETE" }),
+
+  stockAlerts: () => adminRequest<StockAlert[]>("/api/stock-alerts?pendingOnly=true"),
+
+  markNotified: (id: number) => adminRequest<void>(`/api/stock-alerts/${id}/notified`, { method: "POST" }),
+};

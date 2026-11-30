@@ -1,0 +1,93 @@
+import Form from "next/form";
+import Link from "next/link";
+import type { NamedItem } from "@/lib/types";
+import { buttonPrimary, input, label } from "@/lib/ui";
+
+interface Props {
+  brands: NamedItem[];
+  categories: NamedItem[];
+  values: Record<string, string>;
+}
+
+// Formulario de filtros que funciona con la URL (/catalogo?categoryId=1&gender=Unisex...).
+// Así cada búsqueda se puede compartir por WhatsApp como un enlace.
+export function CatalogFilters({ brands, categories, values }: Props) {
+  return (
+    <Form
+      key={JSON.stringify(values)}
+      action="/catalogo"
+      className="grid gap-4 rounded-3xl border border-border bg-surface p-5 sm:grid-cols-2 lg:grid-cols-4"
+    >
+      <label className="sm:col-span-2">
+        <span className={label}>Buscar</span>
+        <input name="search" defaultValue={values.search} placeholder="Nombre o marca" className={input} />
+      </label>
+
+      <label>
+        <span className={label}>Categoría</span>
+        <select name="categoryId" defaultValue={values.categoryId ?? ""} className={input}>
+          <option value="">Todas</option>
+          {categories.map((c) => (
+            <option key={c.id} value={c.id}>{c.name}</option>
+          ))}
+        </select>
+      </label>
+
+      <label>
+        <span className={label}>Marca</span>
+        <select name="brandId" defaultValue={values.brandId ?? ""} className={input}>
+          <option value="">Todas</option>
+          {brands.map((b) => (
+            <option key={b.id} value={b.id}>{b.name}</option>
+          ))}
+        </select>
+      </label>
+
+      <label>
+        <span className={label}>Para</span>
+        <select name="gender" defaultValue={values.gender ?? ""} className={input}>
+          <option value="">Todos</option>
+          <option value="Masculine">Masculino</option>
+          <option value="Feminine">Femenino</option>
+          <option value="Unisex">Unisex</option>
+        </select>
+      </label>
+
+      <label>
+        <span className={label}>Disponibilidad</span>
+        <select name="availability" defaultValue={values.availability ?? ""} className={input}>
+          <option value="">Todos</option>
+          <option value="Available">Disponibles</option>
+          <option value="OutOfStock">Agotados</option>
+        </select>
+      </label>
+
+      <label>
+        <span className={label}>Precio mínimo (RD$)</span>
+        <input name="minPrice" type="number" min="0" step="100" defaultValue={values.minPrice} className={input} />
+      </label>
+
+      <label>
+        <span className={label}>Precio máximo (RD$)</span>
+        <input name="maxPrice" type="number" min="0" step="100" defaultValue={values.maxPrice} className={input} />
+      </label>
+
+      <label>
+        <span className={label}>Ordenar por</span>
+        <select name="sortBy" defaultValue={values.sortBy ?? "Name"} className={input}>
+          <option value="Name">Nombre (A-Z)</option>
+          <option value="PriceAsc">Precio: menor a mayor</option>
+          <option value="PriceDesc">Precio: mayor a menor</option>
+          <option value="Newest">Más recientes</option>
+        </select>
+      </label>
+
+      <div className="flex items-end gap-2 sm:col-span-2 lg:col-span-3 lg:justify-end">
+        <Link href="/catalogo" className="rounded-full px-5 py-3 text-sm font-semibold text-muted hover:text-foreground">
+          Limpiar
+        </Link>
+        <button type="submit" className={buttonPrimary}>Aplicar filtros</button>
+      </div>
+    </Form>
+  );
+}
