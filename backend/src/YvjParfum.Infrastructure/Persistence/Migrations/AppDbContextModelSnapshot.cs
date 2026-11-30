@@ -22,6 +22,35 @@ namespace YvjParfum.Infrastructure.Persistence.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
+            modelBuilder.Entity("YvjParfum.Domain.Entities.AdminUser", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Email")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<string>("PasswordHash")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Email")
+                        .IsUnique();
+
+                    b.ToTable("AdminUsers");
+                });
+
             modelBuilder.Entity("YvjParfum.Domain.Entities.Brand", b =>
                 {
                     b.Property<int>("Id")
@@ -102,6 +131,13 @@ namespace YvjParfum.Infrastructure.Persistence.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
+                    b.PrimitiveCollection<string>("Accords")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("Availability")
+                        .HasColumnType("int");
+
                     b.Property<int>("BrandId")
                         .HasColumnType("int");
 
@@ -115,6 +151,10 @@ namespace YvjParfum.Infrastructure.Persistence.Migrations
                         .HasMaxLength(2000)
                         .HasColumnType("nvarchar(2000)");
 
+                    b.Property<string>("Format")
+                        .HasMaxLength(40)
+                        .HasColumnType("nvarchar(40)");
+
                     b.Property<int>("Gender")
                         .HasColumnType("int");
 
@@ -123,6 +163,9 @@ namespace YvjParfum.Infrastructure.Persistence.Migrations
                         .HasColumnType("nvarchar(500)");
 
                     b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("IsFeatured")
                         .HasColumnType("bit");
 
                     b.Property<string>("Name")
@@ -134,7 +177,7 @@ namespace YvjParfum.Infrastructure.Persistence.Migrations
                         .HasPrecision(10, 2)
                         .HasColumnType("decimal(10,2)");
 
-                    b.Property<int>("SizeMl")
+                    b.Property<int?>("SizeMl")
                         .HasColumnType("int");
 
                     b.HasKey("Id");
@@ -144,7 +187,8 @@ namespace YvjParfum.Infrastructure.Persistence.Migrations
                     b.HasIndex("CategoryId");
 
                     b.HasIndex("Name", "BrandId", "SizeMl")
-                        .IsUnique();
+                        .IsUnique()
+                        .HasFilter("[SizeMl] IS NOT NULL");
 
                     b.ToTable("Perfumes");
                 });
@@ -165,6 +209,37 @@ namespace YvjParfum.Infrastructure.Persistence.Migrations
                     b.HasIndex("FragranceNoteId");
 
                     b.ToTable("PerfumeNotes");
+                });
+
+            modelBuilder.Entity("YvjParfum.Domain.Entities.StockAlert", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime?>("NotifiedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("PerfumeId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("PhoneNumber")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("PerfumeId", "PhoneNumber")
+                        .IsUnique()
+                        .HasFilter("[NotifiedAt] IS NULL");
+
+                    b.ToTable("StockAlerts");
                 });
 
             modelBuilder.Entity("YvjParfum.Domain.Entities.Perfume", b =>
@@ -201,6 +276,17 @@ namespace YvjParfum.Infrastructure.Persistence.Migrations
                         .IsRequired();
 
                     b.Navigation("FragranceNote");
+
+                    b.Navigation("Perfume");
+                });
+
+            modelBuilder.Entity("YvjParfum.Domain.Entities.StockAlert", b =>
+                {
+                    b.HasOne("YvjParfum.Domain.Entities.Perfume", "Perfume")
+                        .WithMany()
+                        .HasForeignKey("PerfumeId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
 
                     b.Navigation("Perfume");
                 });

@@ -29,3 +29,6 @@ node_modules/
 .next/
 web/.env.local
 next-env.d.ts
+
+# Registro del script de carga del catalogo
+backend/cargar-catalogo.log
