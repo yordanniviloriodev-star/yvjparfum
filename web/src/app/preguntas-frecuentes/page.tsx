@@ -21,11 +21,11 @@ const faqs = [
   {
     question: "¿Qué formas de pago aceptan?",
     answer:
-      "Transferencia bancaria, efectivo contra entrega y tarjeta de débito o crédito. También puedes pagar con tarjeta de crédito a través de PayPal.",
+      "Transferencia bancaria, efectivo contra entrega y tarjeta de crédito o débito. Los pagos con tarjeta se procesan de forma segura a través de PayPal.",
   },
   {
-    question: "¿Por qué pagar con PayPal tiene un cargo adicional?",
-    answer: `Los pagos con tarjeta de crédito a través de PayPal llevan un cargo adicional de ${formatPrice(site.paypalFee)}. Este monto cubre las comisiones que cobran PayPal y el banco al transferir el dinero, de modo que el precio de cada perfume se mantenga igual para todos nuestros clientes. Con transferencia, efectivo o tarjeta no se aplica este cargo.`,
+    question: "¿Por qué pagar con tarjeta tiene un cargo adicional?",
+    answer: `Los pagos con tarjeta de crédito o débito se procesan a través de PayPal y llevan un cargo adicional de ${formatPrice(site.paypalFee)}. Este monto cubre las comisiones que cobran PayPal y el banco al transferir el dinero, de modo que el precio de cada perfume se mantenga igual para todos nuestros clientes. Con transferencia o efectivo no se aplica este cargo.`,
   },
   {
     question: "¿Cómo es la entrega?",

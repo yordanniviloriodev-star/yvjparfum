@@ -5,10 +5,13 @@ import { HeroVideo } from "@/components/hero/HeroVideo";
 import { PerfumeMarquee } from "@/components/hero/PerfumeMarquee";
 import { RotatingWord } from "@/components/hero/RotatingWord";
 import { LogoMark } from "@/components/LogoMark";
+import { FragranceFinder } from "@/components/FragranceFinder";
 import { PerfumeCard } from "@/components/PerfumeCard";
+import { SpecialOrderForm } from "@/components/SpecialOrderForm";
 import { SectionHeading } from "@/components/SectionHeading";
 import { inicio } from "@/content/inicio";
 import { api } from "@/lib/api";
+import { sortCategories } from "@/lib/occasions";
 import { site, whatsappLink } from "@/lib/site";
 import { buttonOutline, buttonPrimary, container } from "@/lib/ui";
 
@@ -105,6 +108,11 @@ export default async function HomePage() {
         })}
       </section>
 
+      {/* ---------- Buscador creativo: por nombre, para quién, ocasión y perfil olfativo ---------- */}
+      <section id="buscador" className={`${container} mt-16 scroll-mt-24`}>
+        <FragranceFinder />
+      </section>
+
       {/* ---------- Lema de la marca: azul primario con palabras en blanco y turquesa, como en el kit ---------- */}
       <section className="relative isolate mt-24 overflow-hidden bg-navy py-14 text-white">
         <LogoMark className="absolute -right-10 top-1/2 -z-10 h-72 w-auto -translate-y-1/2 text-white/5" />
@@ -123,7 +131,7 @@ export default async function HomePage() {
         <section className={`${container} mt-24`}>
           <SectionHeading eyebrow={inicio.colecciones.antetitulo} title={inicio.colecciones.titulo} />
           <div className="grid gap-4 sm:grid-cols-3">
-            {categories.map((category) => (
+            {sortCategories(categories).map((category) => (
               <Link
                 key={category.id}
                 href={`/catalogo?categoryId=${category.id}`}
@@ -173,6 +181,11 @@ export default async function HomePage() {
           </div>
         </section>
       )}
+
+      {/* ---------- Encargos: el perfume que no está en el catálogo ---------- */}
+      <section className={`${container} mt-24`}>
+        <SpecialOrderForm />
+      </section>
 
       {/* ---------- Llamado a la asesoría ---------- */}
       <section className={`${container} mt-24`}>

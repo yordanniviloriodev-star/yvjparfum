@@ -3,7 +3,7 @@ export const site = {
   name: "YVJPARFUM",
   slogan: "Perfumes & Experiencias",
   description:
-    "Perfumes nicho, de diseñador y arabes, con la asesoría que necesitas para elegir bien.",
+    "El perfume que necesitas, con la asesoría perfecta para elegir bien.",
   whatsappNumber: "18292642947",
   whatsappDisplay: "829-264-2947",
   instagram: "yvjparfum",

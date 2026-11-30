@@ -44,9 +44,14 @@ public class PerfumeRepository(AppDbContext context) : IPerfumeRepository
 
         if (!string.IsNullOrWhiteSpace(query.Accord))
         {
-            var accord = query.Accord.Trim();
+            var accords = query.Accord
+                .Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
+                .ToList();
+
             // SQL Server busca dentro de la columna JSON (OPENJSON) gracias a EF Core.
-            perfumes = perfumes.Where(p => p.Accords.Contains(accord));
+            perfumes = accords.Count == 1
+                ? perfumes.Where(p => p.Accords.Contains(accords[0]))
+                : perfumes.Where(p => p.Accords.Any(a => accords.Contains(a)));
         }
 
         if (!string.IsNullOrWhiteSpace(query.Format))

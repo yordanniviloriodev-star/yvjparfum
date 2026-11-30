@@ -11,7 +11,7 @@ export const inicio = {
     titulo: "Encuentra la fragancia que refleja",
     palabrasQueRotan: ["tu historia", "tu estilo", "tu esencia", "tu momento"],
     // Texto debajo del título.
-    subtitulo: "Perfumes nicho, de diseñador y arabes, con la asesoría que necesitas para elegir bien.",
+    subtitulo: "Perfumes nicho, de diseñador y árabes, con la asesoría que necesitas para elegir bien.",
     botonCatalogo: "Ver catálogo",
     botonAsesoria: "Pedir asesoría",
     mensajeWhatsApp: "¡Hola YVJPARFUM! Quisiera asesoría para elegir un perfume.",
@@ -33,7 +33,7 @@ export const inicio = {
     { icono: "original", titulo: "100% originales", texto: "Todos nuestros perfumes son originales." },
     { icono: "asesoria", titulo: "Asesoría personalizada", texto: "Te ayudamos a encontrar la fragancia que va contigo." },
     { icono: "entrega", titulo: "Entrega coordinada", texto: "Acordamos la entrega por WhatsApp según tu ubicación." },
-    { icono: "pagos", titulo: "Pagos flexibles", texto: "Transferencia, efectivo contra entrega o tarjeta." },
+    { icono: "pagos", titulo: "Pagos flexibles", texto: "Transferencia, efectivo contra entrega o tarjeta vía PayPal." },
   ],
 
   // ---------- Franja del lema (valores del kit de marca) ----------

@@ -12,11 +12,11 @@ import { PerfumeImage } from "./PerfumeImage";
 const paymentMethods = [
   { id: "transfer", label: "Transferencia bancaria", hint: "Te enviamos los datos de la cuenta por WhatsApp." },
   { id: "cash", label: "Efectivo contra entrega", hint: "Pagas al recibir tu pedido." },
-  { id: "card", label: "Tarjeta de débito o crédito", hint: "Coordinamos el cobro contigo por WhatsApp." },
+  // Las tarjetas (crédito o débito) se cobran únicamente a través de PayPal.
   {
     id: "paypal",
-    label: "Tarjeta de crédito con PayPal",
-    hint: `Incluye un cargo de ${formatPrice(site.paypalFee)} que cubre las comisiones de PayPal y del banco al transferir el dinero.`,
+    label: "Tarjeta de crédito o débito (vía PayPal)",
+    hint: `Pago seguro con PayPal. Incluye un cargo de ${formatPrice(site.paypalFee)} que cubre las comisiones de PayPal y del banco al transferir el dinero.`,
   },
 ] as const;
 
@@ -54,7 +54,7 @@ export function CartView() {
       ),
       "",
       `Subtotal: ${formatPrice(subtotal)}`,
-      ...(paypalFee > 0 ? [`Cargo por pago con PayPal: ${formatPrice(paypalFee)}`] : []),
+      ...(paypalFee > 0 ? [`Cargo por pago con tarjeta (PayPal): ${formatPrice(paypalFee)}`] : []),
       `Total: ${formatPrice(total)}`,
       "",
       `Nombre: ${name.trim()}`,

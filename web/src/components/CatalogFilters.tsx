@@ -1,6 +1,7 @@
 import Form from "next/form";
 import Link from "next/link";
 import { FORMATS } from "@/lib/format";
+import { OCCASIONS } from "@/lib/occasions";
 import type { AccordCount, NamedItem } from "@/lib/types";
 import { buttonPrimary, input, label } from "@/lib/ui";
 
@@ -21,12 +22,32 @@ export function CatalogFilters({ brands, categories, accords, values }: Props) {
       className="grid gap-4 rounded-3xl border border-border bg-surface p-5 sm:grid-cols-2 lg:grid-cols-4"
     >
       <label className="sm:col-span-2">
-        <span className={label}>Buscar</span>
-        <input name="search" defaultValue={values.search} placeholder="Nombre o marca" className={input} />
+        <span className={label}>¿Cuál perfume buscas?</span>
+        <input name="search" defaultValue={values.search} placeholder="Nombre o marca: Sauvage, Lattafa…" className={input} />
       </label>
 
       <label>
-        <span className={label}>Categoría</span>
+        <span className={label}>¿Para ella o para él?</span>
+        <select name="gender" defaultValue={values.gender ?? ""} className={input}>
+          <option value="">Para todos</option>
+          <option value="Feminine">Para ella</option>
+          <option value="Masculine">Para él</option>
+          <option value="Unisex">Unisex</option>
+        </select>
+      </label>
+
+      <label>
+        <span className={label}>¿Para qué ocasión?</span>
+        <select name="ocasion" defaultValue={values.ocasion ?? ""} className={input}>
+          <option value="">Cualquier ocasión</option>
+          {OCCASIONS.map((o) => (
+            <option key={o.id} value={o.id}>{o.label}</option>
+          ))}
+        </select>
+      </label>
+
+      <label>
+        <span className={label}>Colección</span>
         <select name="categoryId" defaultValue={values.categoryId ?? ""} className={input}>
           <option value="">Todas</option>
           {categories.map((c) => (
@@ -46,17 +67,7 @@ export function CatalogFilters({ brands, categories, accords, values }: Props) {
       </label>
 
       <label>
-        <span className={label}>Para</span>
-        <select name="gender" defaultValue={values.gender ?? ""} className={input}>
-          <option value="">Todos</option>
-          <option value="Masculine">Masculino</option>
-          <option value="Feminine">Femenino</option>
-          <option value="Unisex">Unisex</option>
-        </select>
-      </label>
-
-      <label>
-        <span className={label}>Acorde (estilo del aroma)</span>
+        <span className={label}>Perfil olfativo (acorde)</span>
         <select name="accord" defaultValue={values.accord ?? ""} className={input}>
           <option value="">Todos</option>
           {accords.map((a) => (
@@ -104,7 +115,7 @@ export function CatalogFilters({ brands, categories, accords, values }: Props) {
         </select>
       </label>
 
-      <div className="flex items-end gap-2 sm:col-span-2 lg:col-span-1 lg:justify-end">
+      <div className="flex items-end gap-2 sm:col-span-2 lg:col-span-4 lg:justify-end">
         <Link href="/catalogo" className="rounded-full px-5 py-3 text-sm font-semibold text-muted hover:text-foreground">
           Limpiar
         </Link>

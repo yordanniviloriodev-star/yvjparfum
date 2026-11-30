@@ -17,7 +17,8 @@ public class PerfumeQuery
     public decimal? MaxPrice { get; init; }
     public bool IncludeInactive { get; init; }
 
-    // Filtra por un acorde, por ejemplo: ?accord=Gourmand
+    // Filtra por acorde: ?accord=Gourmand. Con varios separados por coma (?accord=Fresco,Cítrico)
+    // devuelve los perfumes que tengan AL MENOS uno de ellos.
     public string? Accord { get; init; }
 
     // Filtra por presentación, por ejemplo: ?format=Set de regalo

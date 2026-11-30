@@ -28,7 +28,7 @@ export default function AboutPage() {
           <h1 className="title-brand mt-2 text-3xl font-semibold sm:text-4xl">Perfumes &amp; Experiencias</h1>
           <p className="mt-6 leading-relaxed text-muted">
             YVJPARFUM es un emprendimiento dominicano creado por Yordanni Vilorio para acercar perfumes originales
-            árabes, de diseñador y nicho a más personas, con una atención cercana y honesta.
+            nicho, de diseñador y árabes a más personas, con una atención cercana y honesta.
           </p>
           <p className="mt-4 leading-relaxed text-muted">
             Creemos que elegir un perfume no debería ser una apuesta. Por eso te asesoramos según tus gustos,

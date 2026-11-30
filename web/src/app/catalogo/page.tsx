@@ -1,17 +1,19 @@
 import type { Metadata } from "next";
 import { ApiUnavailable } from "@/components/ApiUnavailable";
+import { SpecialOrderForm } from "@/components/SpecialOrderForm";
 import { CatalogFilters } from "@/components/CatalogFilters";
 import { Pagination } from "@/components/Pagination";
 import { PerfumeCard } from "@/components/PerfumeCard";
 import { api } from "@/lib/api";
+import { findOccasion, sortCategories } from "@/lib/occasions";
 import { container } from "@/lib/ui";
 
 export const metadata: Metadata = {
   title: "Catálogo",
-  description: "Perfumes originales árabes, de diseñador y nicho. Filtra por marca, colección, género y precio.",
+  description: "Perfumes originales nicho, de diseñador y árabes. Busca por nombre, para ella o para él, ocasión, marca y precio.",
 };
 
-const FILTER_KEYS = ["search", "categoryId", "brandId", "gender", "accord", "format", "availability", "sortBy", "minPrice", "maxPrice", "page"];
+const FILTER_KEYS = ["search", "categoryId", "brandId", "gender", "ocasion", "accord", "format", "availability", "sortBy", "minPrice", "maxPrice", "page"];
 
 type SearchParams = Promise<Record<string, string | string[] | undefined>>;
 
@@ -26,8 +28,16 @@ export default async function CatalogPage({ searchParams }: { searchParams: Sear
     if (text && text.trim()) values[key] = text.trim();
   }
 
+  // "ocasion" no lo entiende la API: se traduce a acordes (y a "Set de regalo" si es para regalar).
+  // Si el cliente eligió además un acorde concreto, ese manda.
+  const { ocasion, ...apiParams } = values;
+  const occasion = findOccasion(ocasion);
+  if (occasion && !apiParams.accord && occasion.accords.length > 0) apiParams.accord = occasion.accords.join(",");
+  if (occasion?.format && !apiParams.format) apiParams.format = occasion.format;
+
   const result = await Promise.all([
-    api.perfumes({ ...values, pageSize: "24", hideComingSoon: "true" }),
+    // Orden por defecto: de la A a la Z (sortBy=Name), salvo que el cliente elija otro.
+    api.perfumes({ sortBy: "Name", ...apiParams, pageSize: "24", hideComingSoon: "true" }),
     api.brands(),
     api.categories(),
     api.accords(),
@@ -38,14 +48,14 @@ export default async function CatalogPage({ searchParams }: { searchParams: Sear
   return (
     <div className={`${container} py-14`}>
       <h1 className="title-brand text-3xl font-semibold sm:text-4xl">Catálogo</h1>
-      <p className="mt-3 text-muted">Perfumes originales árabes, de diseñador y nicho.</p>
+      <p className="mt-3 text-muted">Perfumes originales nicho, de diseñador y árabes, de la A a la Z.</p>
 
       {!result ? (
         <div className="mt-10"><ApiUnavailable /></div>
       ) : (
         <>
           <div className="mt-8">
-            <CatalogFilters brands={result[1]} categories={result[2]} accords={result[3]} values={values} />
+            <CatalogFilters brands={result[1]} categories={sortCategories(result[2])} accords={result[3]} values={values} />
           </div>
 
           <p className="mt-8 text-sm text-muted">
@@ -54,7 +64,7 @@ export default async function CatalogPage({ searchParams }: { searchParams: Sear
 
           {result[0].items.length === 0 ? (
             <p className="mt-6 rounded-3xl border border-dashed border-border p-10 text-center text-muted">
-              No encontramos perfumes con esos filtros. Prueba con otra búsqueda.
+              No encontramos perfumes con esos filtros. Prueba con otra búsqueda o encárganos el que buscas aquí abajo.
             </p>
           ) : (
             <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
@@ -72,6 +82,11 @@ export default async function CatalogPage({ searchParams }: { searchParams: Sear
           />
         </>
       )}
+
+      {/* Encargo: si buscó algo y no salió nada, el formulario llega con ese nombre ya escrito. */}
+      <section className="mt-16">
+        <SpecialOrderForm key={values.search} initialPerfume={result && result[0].totalCount === 0 ? (values.search ?? "") : ""} />
+      </section>
     </div>
   );
 }
