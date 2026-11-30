@@ -1,17 +1,38 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
+using YvjParfum.Application.Brands;
+using YvjParfum.Application.Categories;
+using YvjParfum.Application.FragranceNotes;
+using YvjParfum.Application.Perfumes;
 using YvjParfum.Infrastructure.Persistence;
+using YvjParfum.Infrastructure.Persistence.Repositories;
+using YvjParfum.Infrastructure.Persistence.Seed;
 
 namespace YvjParfum.Infrastructure;
 
 public static class DependencyInjection
 {
     public static IServiceCollection AddInfrastructure(this IServiceCollection services, string connectionString)
-    //     ^^^^^^                                     ^^^^
     {
         services.AddDbContext<AppDbContext>(options =>
             options.UseSqlServer(connectionString));
 
+        // Cada contrato de Application se conecta con quien lo cumple aquí, en Infrastructure.
+        services.AddScoped<IBrandRepository, BrandRepository>();
+        services.AddScoped<ICategoryRepository, CategoryRepository>();
+        services.AddScoped<IFragranceNoteRepository, FragranceNoteRepository>();
+        services.AddScoped<IPerfumeRepository, PerfumeRepository>();
+
         return services;
+    }
+
+    // Solo para desarrollo: aplica las migraciones pendientes y carga los datos de ejemplo.
+    public static async Task InitializeDatabaseAsync(this IServiceProvider services)
+    {
+        using var scope = services.CreateScope();
+        var context = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+
+        await context.Database.MigrateAsync();
+        await CatalogSeeder.SeedAsync(context);
     }
 }

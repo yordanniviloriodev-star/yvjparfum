@@ -1,0 +1,23 @@
+using System.ComponentModel.DataAnnotations;
+using YvjParfum.Domain.Enums;
+
+namespace YvjParfum.Application.Perfumes;
+
+// Los filtros que llegan por la URL, por ejemplo: /api/perfumes?search=khamrah&gender=Unisex&page=2
+public class PerfumeQuery
+{
+    public string? Search { get; init; }
+    public int? BrandId { get; init; }
+    public int? CategoryId { get; init; }
+    public Gender? Gender { get; init; }
+    public decimal? MinPrice { get; init; }
+    public decimal? MaxPrice { get; init; }
+    public bool IncludeInactive { get; init; }
+    public PerfumeSort SortBy { get; init; } = PerfumeSort.Name;
+
+    [Range(1, int.MaxValue, ErrorMessage = "La página debe ser 1 o mayor.")]
+    public int Page { get; init; } = 1;
+
+    [Range(1, 100, ErrorMessage = "El tamaño de página debe estar entre 1 y 100.")]
+    public int PageSize { get; init; } = 12;
+}

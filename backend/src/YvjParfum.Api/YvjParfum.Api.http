@@ -1,6 +1,39 @@
-@YvjParfum.Api_HostAddress = http://localhost:5107
+@api = http://localhost:5107
 
-GET {{YvjParfum.Api_HostAddress}}/weatherforecast/
-Accept: application/json
+### Marcas
+GET {{api}}/api/brands
 
-###
+### Crear una marca
+POST {{api}}/api/brands
+Content-Type: application/json
+
+{ "name": "Rasasi" }
+
+### Categorías
+GET {{api}}/api/categories
+
+### Notas olfativas
+GET {{api}}/api/fragrance-notes
+
+### Catálogo con filtros
+GET {{api}}/api/perfumes?search=khamrah&sortBy=PriceAsc&page=1&pageSize=12
+
+### Ficha de un perfume
+GET {{api}}/api/perfumes/1
+
+### Crear un perfume
+POST {{api}}/api/perfumes
+Content-Type: application/json
+
+{
+  "name": "Asad",
+  "description": "Especiado y ambarado.",
+  "gender": "Masculine",
+  "sizeMl": 100,
+  "price": 3200,
+  "brandId": 1,
+  "categoryId": 1,
+  "notes": [
+    { "fragranceNoteId": 1, "level": "Top" }
+  ]
+}
