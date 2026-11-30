@@ -11,38 +11,17 @@ const CLIPS = [
 ];
 const VIDEOS = CLIPS.map((clip) => clip.src);
 
-// Aquí se guarda (en el navegador) cuál clip salió la última vez, para no repetirlo al recargar.
-const LAST_CLIP_KEY = "yvj_last_hero_clip";
-
-// Elige un clip al azar distinto del último que vio este visitante.
-function pickRandomClip(): number {
-  let last = -1;
-  try {
-    last = Number(localStorage.getItem(LAST_CLIP_KEY) ?? -1);
-  } catch {
-    // Si el navegador bloquea el almacenamiento, simplemente no evitamos la repetición.
-  }
-  const options = VIDEOS.map((_, i) => i).filter((i) => i !== last);
-  const choice = options[Math.floor(Math.random() * options.length)] ?? 0;
-  try {
-    localStorage.setItem(LAST_CLIP_KEY, String(choice));
-  } catch {}
-  return choice;
-}
-
-// Video de fondo: cada vez que se carga la página empieza con un clip diferente
+// Video de fondo: siempre empieza con hero-1 (el primero de CLIPS)
 // y luego sigue con los demás en orden.
 // Si un archivo no existe o el visitante prefiere menos movimiento, queda el fondo de color.
 export function HeroVideo() {
   const videoRef = useRef<HTMLVideoElement>(null);
-  // null = todavía no elegimos (el azar solo se puede hacer en el navegador, no en el servidor).
-  const [index, setIndex] = useState<number | null>(null);
+  const [index, setIndex] = useState(0);
   const [failed, setFailed] = useState<number[]>([]);
   const [reducedMotion, setReducedMotion] = useState(false);
 
   useEffect(() => {
     setReducedMotion(window.matchMedia("(prefers-reduced-motion: reduce)").matches);
-    setIndex(pickRandomClip());
   }, []);
 
   // Pasa al siguiente clip que no haya fallado.
@@ -66,13 +45,12 @@ export function HeroVideo() {
   }
 
   function handleError() {
-    if (index === null) return;
     const broken = [...failed, index];
     setFailed(broken);
     if (broken.length < VIDEOS.length) next(index, broken);
   }
 
-  if (index === null || reducedMotion || failed.length === VIDEOS.length) return null;
+  if (reducedMotion || failed.length === VIDEOS.length) return null;
 
   const shift = CLIPS[index].desplazar;
 
