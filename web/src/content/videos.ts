@@ -27,17 +27,17 @@ export interface AjusteVideo {
 }
 
 export const ajustesVideos: Record<string, AjusteVideo> = {
-  "hero-1.mp4": { mover: 15, verX: 50, verY: 50 },
+  "hero-1.mp4": { mover: 15, verX: 50, verY: 49 },
   "hero-2.mp4": { mover: 0, verX: 50, verY: 50 },
   "hero-3.mp4": { mover: 0, verX: 50, verY: 50 },
-  "hero-4.mp4": { mover: 0, verX: 50, verY: 50 },
+  "hero-4.mp4": { mover: 0, verX: 50, verY: 60},
   "hero-5.mp4": { mover: 0, verX: 50, verY: 50 },
   "hero-6.mp4": { mover: 0, verX: 50, verY: 50 },
   "hero-7.mp4": { mover: 0, verX: 50, verY: 50 },
   "hero-8.mp4": { mover: 10, verX: 50, verY: 50 },
   "hero-9.mp4": { mover: 0, verX: 50, verY: 50 },
   "hero-10.mp4": { mover: 0, verX: 50, verY: 50 },
-  "hero-11.mp4": { mover: 0, verX: 50, verY: 50 },
+  "hero-11.mp4": { mover: 0, verX: 50, verY: 70},
   "hero-12.mp4": { mover: 0, verX: 50, verY: 50 },
   "hero-13.mp4": { mover: 0, verX: 50, verY: 50 },
   "hero-14.mp4": { mover: 0, verX: 50, verY: 50 },
