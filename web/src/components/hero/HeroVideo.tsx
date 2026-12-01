@@ -124,11 +124,16 @@ export function HeroVideo({ clips }: { clips: HeroClip[] }) {
         <video
           key={clip.src}
           ref={videoRef}
-          // --shift: en pantallas grandes (lg) el video se corre a la derecha
-          // y su borde izquierdo se desvanece (mask) para que no se vea un corte recto.
-          style={{ "--shift": `${clip.shift}%` } as CSSProperties}
+          // objectPosition: qué parte del video se ve cuando "object-cover" lo recorta (verX / verY).
+          // --shift: en pantallas grandes (lg) el video se corre a la derecha (o a la izquierda si es
+          // negativo) y el borde que queda vacío se desvanece (mask) para que no se vea un corte recto.
+          style={{ "--shift": `${clip.shift}%`, objectPosition: `${clip.focusX}% ${clip.focusY}%` } as CSSProperties}
           className={`absolute inset-0 size-full animate-fade-in object-cover ${
-            clip.shift > 0 ? "lg:translate-x-(--shift) lg:[mask-image:linear-gradient(to_right,transparent,black_35%)]" : ""
+            clip.shift > 0
+              ? "lg:translate-x-(--shift) lg:[mask-image:linear-gradient(to_right,transparent,black_35%)]"
+              : clip.shift < 0
+                ? "lg:translate-x-(--shift) lg:[mask-image:linear-gradient(to_left,transparent,black_35%)]"
+                : ""
           }`}
           src={clip.src}
           autoPlay

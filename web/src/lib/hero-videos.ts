@@ -2,14 +2,19 @@
 import fs from "node:fs";
 import path from "node:path";
 import manifest from "@/content/videos.generated.json";
-import { desplazamientoVideos } from "@/content/videos";
+import { ajustesVideos } from "@/content/videos";
 
 export interface HeroClip {
   src: string; // "/videos/hero-1.mp4"
-  shift: number; // % hacia la derecha en pantallas grandes
+  shift: number; // % que se corre el video en pantallas grandes (negativo = a la izquierda)
+  focusX: number; // qué parte se ve: 0 izquierda · 50 centro · 100 derecha
+  focusY: number; // qué parte se ve: 0 arriba · 50 centro · 100 abajo
 }
 
 const VIDEO_EXTENSIONS = /\.(mp4|webm)$/i;
+
+// Mantiene un porcentaje entre 0 y 100 aunque escribas otro número por error.
+const clamp = (value: number) => Math.min(100, Math.max(0, value));
 
 // Orden "natural": hero-2 va antes que hero-10 (un orden alfabético simple los mezclaría).
 const naturalSort = (a: string, b: string) => a.localeCompare(b, "es", { numeric: true, sensitivity: "base" });
@@ -27,6 +32,8 @@ export function getHeroClips(): HeroClip[] {
 
   return files.sort(naturalSort).map((file) => ({
     src: `/videos/${encodeURIComponent(file)}`,
-    shift: desplazamientoVideos[file] ?? 0,
+    shift: ajustesVideos[file]?.mover ?? 0,
+    focusX: clamp(ajustesVideos[file]?.verX ?? 50),
+    focusY: clamp(ajustesVideos[file]?.verY ?? 50),
   }));
 }
