@@ -12,47 +12,47 @@ export function PerfumeCard({ perfume, children }: { perfume: PerfumeListItem; c
   const href = `/perfume/${perfume.id}`;
 
   return (
-    <article className="group flex flex-col overflow-hidden rounded-3xl border border-border bg-background transition hover:-translate-y-1 hover:shadow-xl hover:shadow-brand/10">
+    <article className="group flex min-w-0 flex-col overflow-hidden rounded-2xl border sm:rounded-3xl border-border bg-background transition hover:-translate-y-1 hover:shadow-xl hover:shadow-brand/10">
       <div className="relative">
         <Link href={href} className="block aspect-square overflow-hidden bg-surface">
           <PerfumeImage name={perfume.name} brandName={perfume.brandName} imageUrl={perfume.imageUrl} />
         </Link>
 
         {/* Insignias en la esquina: disponibilidad, oferta, favorito de los clientes y presentación */}
-        <div className="pointer-events-none absolute left-3 top-3 flex flex-col items-start gap-1.5">
+        <div className="pointer-events-none absolute left-2 top-2 flex max-w-[70%] flex-col items-start gap-1 sm:left-3 sm:top-3 sm:gap-1.5">
           {perfume.availability !== "Available" && <AvailabilityBadge availability={perfume.availability} />}
           <SaleBadge perfume={perfume} />
           {perfume.isBestSeller && (
-            <span className="rounded-full bg-turquoise px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-deep">
+            <span className="rounded-full bg-turquoise px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-deep sm:px-2.5 sm:py-1 sm:text-[10px]">
               ★ Favorito
             </span>
           )}
           {perfume.format && (
-            <span className="rounded-full bg-navy px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-white">
+            <span className="truncate rounded-full bg-navy px-2 py-0.5 text-[9px] font-semibold uppercase tracking-wider text-white sm:px-2.5 sm:py-1 sm:text-[10px]">
               {perfume.format}
             </span>
           )}
         </div>
 
-        <FavoriteButton perfume={perfume} className="absolute right-3 top-3" />
+        <FavoriteButton perfume={perfume} className="absolute right-2 top-2 sm:right-3 sm:top-3" />
       </div>
 
-      <div className="flex flex-1 flex-col gap-1 p-5">
-        <p className="text-xs font-semibold uppercase tracking-widest text-accent">{perfume.brandName}</p>
+      <div className="flex flex-1 flex-col gap-1 p-3 sm:p-5">
+        <p className="truncate text-[10px] font-semibold uppercase tracking-widest text-accent sm:text-xs">{perfume.brandName}</p>
         <Link href={href}>
-          <h3 className="font-display text-base font-semibold leading-snug transition group-hover:text-accent">
+          <h3 className="line-clamp-2 font-display text-sm font-semibold leading-snug transition group-hover:text-accent sm:text-base">
             {perfume.name}
           </h3>
         </Link>
-        <p className="text-sm text-muted">
+        <p className="text-xs text-muted sm:text-sm">
           {perfume.sizeMl ? `${perfume.sizeMl} ml · ` : ""}{genderLabel[perfume.gender]} · {perfume.categoryName}
         </p>
         {perfume.accords.length > 0 && (
-          <p className="text-xs text-accent">{perfume.accords.slice(0, 3).join(" · ")}</p>
+          <p className="hidden text-xs text-accent sm:block">{perfume.accords.slice(0, 3).join(" · ")}</p>
         )}
 
-        <div className="mt-auto flex items-center justify-between gap-3 pt-4">
-          <PriceTag perfume={perfume} />
+        <div className="mt-auto flex items-end justify-between gap-2 pt-3 sm:items-center sm:gap-3 sm:pt-4">
+          <PriceTag perfume={perfume} size="card" />
           {perfume.availability === "Available" ? (
             <AddToCartButton perfume={perfume} compact />
           ) : (

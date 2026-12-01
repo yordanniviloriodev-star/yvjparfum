@@ -46,7 +46,7 @@ const faqs = [
 export default function FaqPage() {
   return (
     <div className={`${container} max-w-3xl py-14`}>
-      <h1 className="title-brand text-3xl font-semibold sm:text-4xl">Preguntas frecuentes</h1>
+      <h1 className="title-brand text-2xl leading-tight font-semibold sm:text-4xl">Preguntas frecuentes</h1>
       <p className="mt-3 text-muted">Si tu duda no está aquí, escríbenos y te respondemos.</p>
 
       <div className="mt-10 space-y-3">

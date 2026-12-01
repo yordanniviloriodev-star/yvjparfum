@@ -9,6 +9,7 @@ import { FragranceFinder } from "@/components/FragranceFinder";
 import { InstagramFeed } from "@/components/InstagramFeed";
 import { Testimonials } from "@/components/Testimonials";
 import { PerfumeCard } from "@/components/PerfumeCard";
+import { Signature } from "@/components/Signature";
 import { SpecialOrderForm } from "@/components/SpecialOrderForm";
 import { SectionHeading } from "@/components/SectionHeading";
 import { inicio } from "@/content/inicio";
@@ -17,7 +18,7 @@ import { getHeroClips } from "@/lib/hero-videos";
 import { sortCategories } from "@/lib/occasions";
 import { testimonios } from "@/content/testimonios";
 import { site, whatsappLink } from "@/lib/site";
-import { buttonOutline, buttonPrimary, container } from "@/lib/ui";
+import { buttonOutline, container } from "@/lib/ui";
 
 // La página se arma en cada visita para mostrar siempre los precios y la disponibilidad actuales.
 export const dynamic = "force-dynamic";
@@ -57,24 +58,26 @@ export default async function HomePage() {
   return (
     <>
       {/* ---------- Portada con video ---------- */}
-      <section className="relative isolate overflow-hidden bg-deep text-white">
-        {/* Capa 1: fondo de color (se ve si el video no carga) */}
-        <div className="absolute inset-0 -z-20 bg-linear-to-br from-navy via-deep to-deep" />
+      <section className="relative isolate overflow-hidden bg-[#0d0d10] text-white">
+        {/* Capa 1: fondo neutro casi negro (se ve si el video no carga o en el borde cuando el video se corre) */}
+        <div className="absolute inset-0 -z-20 bg-[#0d0d10]" />
 
         {/* Capa 2: video */}
         <div className="absolute inset-0 -z-10">
           <HeroVideo clips={getHeroClips()} />
-          {/* Capa 3: degradado para que el texto siempre se lea sobre el video */}
-          <div className="absolute inset-0 bg-linear-to-r from-deep/80 via-deep/45 to-deep/5 lg:from-deep/75 lg:via-deep/25 lg:to-transparent" />
-          <div className="absolute inset-0 bg-linear-to-t from-deep/80 via-transparent to-transparent" />
+          {/* Capa 3: sombra neutra (negro suave, sin tinte de color) para que el texto se lea sobre el video */}
+          <div className="absolute inset-0 bg-linear-to-r from-black/60 via-black/30 to-transparent" />
+          <div className="absolute inset-x-0 bottom-0 h-1/3 bg-linear-to-t from-black/45 to-transparent" />
         </div>
 
-        <div className={`${container} py-24 sm:py-28 lg:py-32`}>
+        <div className={`${container} relative py-20 sm:py-28 lg:py-32`}>
+          {/* Marca de agua: isotipo + eslogan, discreta, en la esquina inferior derecha de la portada */}
+          <div className="pointer-events-none absolute bottom-6 right-4 flex items-center gap-2.5 text-white/50 sm:right-6" aria-hidden="true">
+            <LogoMark className="h-5 w-auto sm:h-6" />
+            <span className="text-[9px] font-medium uppercase tracking-[0.35em] sm:text-[10px]">{site.slogan}</span>
+          </div>
+
           <div className="max-w-3xl">
-            <div className="mb-5 flex animate-fade-up items-center gap-3">
-              <LogoMark className="h-7 w-auto text-white" />
-              <p className="text-xs font-semibold uppercase tracking-[0.3em] text-turquoise">{site.slogan}</p>
-            </div>
             <h1 className="title-brand animate-fade-up text-4xl font-bold leading-tight [animation-delay:120ms] sm:text-5xl lg:text-6xl">
               {inicio.hero.titulo}{" "}
               <RotatingWord words={[...inicio.hero.palabrasQueRotan]} />
@@ -103,14 +106,14 @@ export default async function HomePage() {
       </section>
 
       {/* ---------- Beneficios ---------- */}
-      <section className={`${container} relative mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4`}>
+      <section className={`${container} relative mt-8 grid grid-cols-2 gap-3 sm:mt-12 sm:gap-4 lg:grid-cols-4`}>
         {inicio.beneficios.map(({ icono, titulo: title, texto: text }) => {
           const Icon = benefitIcons[icono];
           return (
-          <div key={title} className="rounded-3xl border border-border bg-background p-6 shadow-lg shadow-brand/5">
-            <Icon className="size-7 text-accent" />
-            <h2 className="mt-4 font-display text-sm font-semibold uppercase tracking-wide">{title}</h2>
-            <p className="mt-2 text-sm text-muted">{text}</p>
+          <div key={title} className="rounded-2xl border border-border bg-background p-4 shadow-lg shadow-brand/5 sm:rounded-3xl sm:p-6">
+            <Icon className="size-6 text-accent sm:size-7" />
+            <h2 className="mt-3 font-display text-[11px] font-semibold uppercase tracking-wide sm:mt-4 sm:text-sm">{title}</h2>
+            <p className="mt-1.5 text-xs text-muted sm:mt-2 sm:text-sm">{text}</p>
           </div>
           );
         })}
@@ -122,7 +125,7 @@ export default async function HomePage() {
       </section>
 
       {/* ---------- Lema de la marca: azul primario con palabras en blanco y turquesa, como en el kit ---------- */}
-      <section className="relative isolate mt-24 overflow-hidden bg-navy py-14 text-white">
+      <section className="relative isolate mt-16 overflow-hidden bg-navy py-12 text-white sm:mt-24 sm:py-14">
         <LogoMark className="absolute -right-10 top-1/2 -z-10 h-72 w-auto -translate-y-1/2 text-white/5" />
         <p className={`${container} title-brand text-center text-xl leading-relaxed font-semibold sm:text-3xl`}>
           {inicio.lema.map((palabra, i) => (
@@ -136,12 +139,12 @@ export default async function HomePage() {
 
       {/* ---------- Ofertas (solo aparece si hay perfumes con "precio antes") ---------- */}
       {onSale && onSale.items.length > 0 && (
-        <section className={`${container} mt-24`}>
+        <section className={`${container} mt-16 sm:mt-24`}>
           <div className="flex flex-wrap items-end justify-between gap-4">
             <SectionHeading eyebrow={inicio.ofertas.antetitulo} title={inicio.ofertas.titulo} description={inicio.ofertas.descripcion} />
             <Link href="/catalogo?onSale=true" className={`${buttonOutline} mb-8`}>{inicio.ofertas.boton}</Link>
           </div>
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-4">
             {onSale.items.map((perfume) => (
               <PerfumeCard key={perfume.id} perfume={perfume} />
             ))}
@@ -151,9 +154,9 @@ export default async function HomePage() {
 
       {/* ---------- Favoritos de los clientes (los marcas con «Favorito» en el panel) ---------- */}
       {bestSellers && bestSellers.items.length > 0 && (
-        <section className={`${container} mt-24`}>
+        <section className={`${container} mt-16 sm:mt-24`}>
           <SectionHeading eyebrow={inicio.favoritos.antetitulo} title={inicio.favoritos.titulo} description={inicio.favoritos.descripcion} />
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-4">
             {bestSellers.items.map((perfume) => (
               <PerfumeCard key={perfume.id} perfume={perfume} />
             ))}
@@ -163,18 +166,18 @@ export default async function HomePage() {
 
       {/* ---------- Categorías ---------- */}
       {categories.length > 0 && (
-        <section className={`${container} mt-24`}>
+        <section className={`${container} mt-16 sm:mt-24`}>
           <SectionHeading eyebrow={inicio.colecciones.antetitulo} title={inicio.colecciones.titulo} />
           <div className="grid gap-4 sm:grid-cols-3">
             {sortCategories(categories).map((category) => (
               <Link
                 key={category.id}
                 href={`/catalogo?categoryId=${category.id}`}
-                className="group rounded-3xl bg-linear-to-br from-navy to-deep p-8 text-white transition hover:-translate-y-1"
+                className="group rounded-2xl bg-linear-to-br from-navy to-deep p-6 text-white transition hover:-translate-y-1 sm:rounded-3xl sm:p-8"
               >
                 <p className="text-xs uppercase tracking-[0.25em] text-turquoise">Colección</p>
                 <p className="title-brand mt-2 text-2xl font-semibold">{category.name}</p>
-                <p className="mt-6 text-sm text-white/70 transition group-hover:text-white">Ver perfumes →</p>
+                <p className="mt-3 text-sm text-white/70 transition group-hover:text-white sm:mt-6">Ver perfumes →</p>
               </Link>
             ))}
           </div>
@@ -183,12 +186,12 @@ export default async function HomePage() {
 
       {/* ---------- Novedades ---------- */}
       {featured && featured.items.length > 0 && (
-        <section className={`${container} mt-24`}>
+        <section className={`${container} mt-16 sm:mt-24`}>
           <div className="flex flex-wrap items-end justify-between gap-4">
             <SectionHeading eyebrow={inicio.novedades.antetitulo} title={inicio.novedades.titulo} />
             <Link href="/catalogo" className={`${buttonOutline} mb-8`}>{inicio.novedades.boton}</Link>
           </div>
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-4">
             {featured.items.map((perfume) => (
               <PerfumeCard key={perfume.id} perfume={perfume} />
             ))}
@@ -198,7 +201,7 @@ export default async function HomePage() {
 
       {/* ---------- Próximamente ---------- */}
       {comingSoon && comingSoon.items.length > 0 && (
-        <section className="mt-24 bg-surface py-20">
+        <section className="mt-16 bg-surface py-14 sm:mt-24 sm:py-20">
           <div className={container}>
             <div className="flex flex-wrap items-end justify-between gap-4">
               <SectionHeading
@@ -208,7 +211,7 @@ export default async function HomePage() {
               />
               <Link href="/proximamente" className={`${buttonOutline} mb-8`}>{inicio.proximamente.boton}</Link>
             </div>
-            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-4">
               {comingSoon.items.map((perfume) => (
                 <PerfumeCard key={perfume.id} perfume={perfume} />
               ))}
@@ -219,36 +222,38 @@ export default async function HomePage() {
 
       {/* ---------- Testimonios (content/testimonios.ts; solo aparece si hay alguno) ---------- */}
       {testimonios.length > 0 && (
-        <section className={`${container} mt-24`}>
+        <section className={`${container} mt-16 sm:mt-24`}>
           <SectionHeading eyebrow={inicio.testimonios.antetitulo} title={inicio.testimonios.titulo} />
           <Testimonials />
         </section>
       )}
 
       {/* ---------- Instagram ---------- */}
-      <section className={`${container} mt-24`}>
+      <section className={`${container} mt-16 sm:mt-24`}>
         <InstagramFeed />
       </section>
 
       {/* ---------- Encargos: el perfume que no está en el catálogo ---------- */}
-      <section className={`${container} mt-24`}>
+      <section className={`${container} mt-16 sm:mt-24`}>
         <SpecialOrderForm />
       </section>
 
-      {/* ---------- Llamado a la asesoría ---------- */}
-      <section className={`${container} mt-24`}>
-        <div className="rounded-[2rem] bg-linear-to-r from-navy to-lilac p-10 text-white sm:p-14">
-          <h2 className="title-brand max-w-2xl text-2xl font-semibold sm:text-3xl">{inicio.llamado.titulo}</h2>
-          <p className="mt-4 max-w-xl text-white/80">
-            {inicio.llamado.texto}
+      {/* ---------- Sello final: frase y firma del fundador, como en los catálogos ---------- */}
+      <section className={`${container} mt-16 text-center sm:mt-24`}>
+        <div className="mx-auto max-w-3xl border-t border-border pt-16">
+          <p className="title-brand text-xl leading-relaxed font-semibold sm:text-3xl">
+            {inicio.sello.frase}
           </p>
+          <Signature className="mx-auto mt-10 w-52 text-navy sm:w-64 dark:text-white" />
+          <p className="mt-2 text-xs font-semibold uppercase tracking-[0.3em] text-muted">{inicio.sello.nombre}</p>
+          <p className="mt-1 text-[11px] uppercase tracking-[0.3em] text-accent">{inicio.sello.cargo}</p>
           <a
             href={whatsappLink(inicio.hero.mensajeWhatsApp)}
             target="_blank"
             rel="noopener noreferrer"
-            className={`${buttonPrimary} mt-8 bg-white! text-deep!`}
+            className={`${buttonOutline} mt-10`}
           >
-            {inicio.llamado.boton}
+            {inicio.sello.boton}
           </a>
         </div>
       </section>

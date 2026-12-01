@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { LogoMark } from "@/components/LogoMark";
+import { Signature } from "@/components/Signature";
 import { whatsappLink } from "@/lib/site";
 import { buttonOutline, buttonPrimary, container } from "@/lib/ui";
 
@@ -25,7 +26,7 @@ export default function AboutPage() {
       <div className="grid gap-12 lg:grid-cols-2 lg:items-center">
         <div>
           <p className="text-xs font-semibold uppercase tracking-[0.25em] text-accent">Sobre nosotros</p>
-          <h1 className="title-brand mt-2 text-3xl font-semibold sm:text-4xl">Perfumes &amp; Experiencias</h1>
+          <h1 className="title-brand mt-2 text-2xl leading-tight font-semibold sm:text-4xl">Perfumes &amp; Experiencias</h1>
           <p className="mt-6 leading-relaxed text-muted">
             YVJPARFUM es un emprendimiento dominicano creado por Yordanni Vilorio para acercar perfumes originales
             nicho, de diseñador y árabes a más personas, con una atención cercana y honesta.
@@ -34,6 +35,10 @@ export default function AboutPage() {
             Creemos que elegir un perfume no debería ser una apuesta. Por eso te asesoramos según tus gustos,
             la ocasión y tu presupuesto, para que encuentres una fragancia que de verdad te represente.
           </p>
+          <div className="mt-6">
+            <Signature className="w-44 text-navy dark:text-white" />
+            <p className="text-[11px] font-semibold uppercase tracking-[0.3em] text-muted">Yordanni Vilorio · Fundador</p>
+          </div>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link href="/catalogo" className={buttonPrimary}>Ver catálogo</Link>
             <a href={whatsappLink("¡Hola YVJPARFUM! Quisiera asesoría para elegir un perfume.")} target="_blank" rel="noopener noreferrer" className={buttonOutline}>

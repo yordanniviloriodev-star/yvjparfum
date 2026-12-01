@@ -40,9 +40,9 @@ export function FragranceFinder() {
 
   return (
     <div className="relative isolate overflow-hidden rounded-[2rem] bg-linear-to-br from-navy via-deep to-deep p-6 text-white sm:p-10">
-      <LogoMark className="absolute -bottom-10 -right-10 -z-10 h-64 w-auto text-white/5" />
+      <LogoMark className="absolute -bottom-8 right-0 -z-10 h-56 w-auto text-white/5" />
 
-      <p className="text-xs font-semibold uppercase tracking-[0.3em] text-turquoise">Asesoría YVJPARFUM</p>
+      <p className="text-xs font-semibold uppercase tracking-[0.3em] text-turquoise">Tu fragancia ideal</p>
       <h2 className="title-brand mt-2 text-2xl font-semibold sm:text-4xl">¿Cuál perfume buscas?</h2>
 
       {/* Búsqueda directa por nombre o marca */}
@@ -93,7 +93,7 @@ export function FragranceFinder() {
         type="button"
         onClick={handleRecommend}
         disabled={!canRecommend}
-        className="mt-10 inline-flex items-center gap-2 rounded-full bg-white px-8 py-3.5 text-sm font-semibold text-deep transition hover:scale-[1.02] disabled:cursor-not-allowed disabled:opacity-40"
+        className="mt-10 inline-flex w-full items-center justify-center gap-2 rounded-full bg-white px-8 py-3.5 sm:w-auto text-sm font-semibold text-deep transition hover:scale-[1.02] disabled:cursor-not-allowed disabled:opacity-40"
       >
         <Sparkles className="size-4" /> Ver mis recomendaciones
       </button>

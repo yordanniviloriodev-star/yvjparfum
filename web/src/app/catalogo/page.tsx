@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { ApiUnavailable } from "@/components/ApiUnavailable";
 import { SpecialOrderForm } from "@/components/SpecialOrderForm";
 import { CatalogFilters } from "@/components/CatalogFilters";
+import { MobileCollapse } from "@/components/MobileCollapse";
 import { Pagination } from "@/components/Pagination";
 import { PerfumeCard } from "@/components/PerfumeCard";
 import { api } from "@/lib/api";
@@ -47,7 +48,7 @@ export default async function CatalogPage({ searchParams }: { searchParams: Sear
 
   return (
     <div className={`${container} py-14`}>
-      <h1 className="title-brand text-3xl font-semibold sm:text-4xl">Catálogo</h1>
+      <h1 className="title-brand text-2xl leading-tight font-semibold sm:text-4xl">Catálogo</h1>
       <p className="mt-3 text-muted">Perfumes originales nicho, de diseñador y árabes, de la A a la Z.</p>
 
       {!result ? (
@@ -55,7 +56,13 @@ export default async function CatalogPage({ searchParams }: { searchParams: Sear
       ) : (
         <>
           <div className="mt-8">
-            <CatalogFilters brands={result[1]} categories={sortCategories(result[2])} accords={result[3]} values={values} />
+            {/* En celulares los filtros se abren con un botón; si ya hay filtros aplicados, empiezan abiertos */}
+            <MobileCollapse
+              label={Object.keys(filtersWithoutPage).length > 0 ? `Filtrar y ordenar (${Object.keys(filtersWithoutPage).length})` : "Filtrar y ordenar"}
+              defaultOpen={Object.keys(filtersWithoutPage).length > 0}
+            >
+              <CatalogFilters brands={result[1]} categories={sortCategories(result[2])} accords={result[3]} values={values} />
+            </MobileCollapse>
           </div>
 
           <p className="mt-8 text-sm text-muted">
@@ -67,7 +74,7 @@ export default async function CatalogPage({ searchParams }: { searchParams: Sear
               No encontramos perfumes con esos filtros. Prueba con otra búsqueda o encárganos el que buscas aquí abajo.
             </p>
           ) : (
-            <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+            <div className="mt-6 grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-3 xl:grid-cols-4">
               {result[0].items.map((perfume) => (
                 <PerfumeCard key={perfume.id} perfume={perfume} />
               ))}

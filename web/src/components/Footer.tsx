@@ -17,7 +17,8 @@ export function Footer() {
           <ul className="space-y-2 text-sm">
             <li><Link href="/catalogo" className="hover:text-accent">Catálogo</Link></li>
             <li><Link href="/proximamente" className="hover:text-accent">Próximamente</Link></li>
-            <li><Link href="/sobre" className="hover:text-accent">Sobre YVJPARFUM</Link></li>
+            <li><Link href="/como-comprar" className="hover:text-accent">Cómo comprar</Link></li>
+            <li><Link href="/sobre" className="hover:text-accent">Nosotros</Link></li>
             <li><Link href="/preguntas-frecuentes" className="hover:text-accent">Preguntas frecuentes</Link></li>
           </ul>
         </div>

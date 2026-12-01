@@ -62,10 +62,11 @@ export const inicio = {
     boton: "Ver todos",
   },
 
-  // ---------- Llamado final a la asesoría ----------
-  llamado: {
-    titulo: "¿No sabes cuál elegir?",
-    texto: "Cuéntanos qué te gusta, para qué ocasión lo quieres y tu presupuesto. Te recomendamos opciones a tu medida.",
-    boton: "Hablar con un asesor",
+  // ---------- Sello final (frase + firma del fundador, como en los catálogos) ----------
+  sello: {
+    frase: "Dime cómo quieres ser recordado y te diré qué perfume necesitas.",
+    nombre: "Yordanni Vilorio",
+    cargo: "Fundador · Asesor de perfumes",
+    boton: "Escríbeme por WhatsApp",
   },
 } as const;

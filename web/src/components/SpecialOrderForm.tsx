@@ -28,12 +28,12 @@ export function SpecialOrderForm({ initialPerfume = "", compact = false }: { ini
 
   return (
     <div className={`rounded-[2rem] border border-border bg-surface ${compact ? "p-6" : "p-6 sm:p-10"}`}>
-      <div className="flex items-start gap-4">
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-start">
         <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-lilac/15 text-lilac">
           <PackageSearch className="size-6" />
         </span>
         <div>
-          <h2 className="title-brand text-xl font-semibold sm:text-2xl">¿No encuentras tu perfume?</h2>
+          <h2 className="title-brand text-lg font-semibold sm:text-2xl">¿No encuentras tu perfume?</h2>
           <p className="mt-1 text-sm text-muted">
             Escríbenos cuál buscas y te lo conseguimos por encargo. Te confirmamos disponibilidad y precio por WhatsApp.
           </p>

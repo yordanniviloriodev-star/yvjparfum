@@ -7,7 +7,6 @@ import { CartProvider } from "@/components/CartProvider";
 import { FavoritesProvider } from "@/components/FavoritesProvider";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
-import { WhatsAppFloat } from "@/components/WhatsAppFloat";
 import { site } from "@/lib/site";
 import { themeInitScript } from "@/lib/theme";
 
@@ -44,7 +43,6 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             <Header />
             <main>{children}</main>
             <Footer />
-            <WhatsAppFloat />
           </FavoritesProvider>
         </CartProvider>
       </body>

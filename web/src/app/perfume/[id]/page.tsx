@@ -108,7 +108,7 @@ export default async function PerfumePage({ params }: { params: Params }) {
         <div>
           <p className="text-sm font-semibold uppercase tracking-[0.25em] text-accent">{perfume.brandName}</p>
           <div className="mt-2 flex items-start justify-between gap-4">
-            <h1 className="title-brand text-3xl font-semibold sm:text-4xl">{perfume.name}</h1>
+            <h1 className="title-brand text-2xl leading-tight font-semibold sm:text-4xl">{perfume.name}</h1>
             <FavoriteButton perfume={perfume} className="shrink-0 border border-border" />
           </div>
 
@@ -192,7 +192,7 @@ export default async function PerfumePage({ params }: { params: Params }) {
         <section className="mt-20">
           <h2 className="title-brand text-2xl font-semibold">Combina con tu estilo</h2>
           <p className="mb-6 mt-2 text-sm text-muted">Perfumes con acordes parecidos a {perfume.name}.</p>
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-4">
             {related.map((p) => (
               <PerfumeCard key={p.id} perfume={p} />
             ))}

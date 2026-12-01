@@ -47,8 +47,9 @@ export function Header() {
           ))}
         </nav>
 
-        <div className="flex items-center gap-2">
-          <ThemeToggle />
+        <div className="flex items-center gap-1.5 sm:gap-2">
+          {/* En celulares el botón de tema va dentro del menú para que quepa todo */}
+          <span className="hidden sm:block"><ThemeToggle /></span>
 
           <Link
             href="/favoritos"
@@ -93,6 +94,10 @@ export function Header() {
       {open && (
         <nav className="border-t border-border bg-background lg:hidden" aria-label="Menú móvil">
           <ul className={`${container} flex flex-col py-3`}>
+            <li className="flex items-center justify-between px-3 py-2 sm:hidden">
+              <span className="text-sm text-muted">Modo claro / oscuro</span>
+              <ThemeToggle />
+            </li>
             {links.map((link) => (
               <li key={link.href}>
                 <Link

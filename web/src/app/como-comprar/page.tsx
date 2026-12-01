@@ -1,6 +1,7 @@
 import { Banknote, CreditCard, Landmark, MapPin } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Signature } from "@/components/Signature";
 import { notaEntrega, pasos, zonasEntrega } from "@/content/como-comprar";
 import { formatPrice } from "@/lib/format";
 import { site, whatsappLink } from "@/lib/site";
@@ -25,7 +26,7 @@ export default function HowToBuyPage() {
   return (
     <div className={`${container} py-14`}>
       <p className="text-xs font-semibold uppercase tracking-[0.3em] text-accent">Guía de compra</p>
-      <h1 className="title-brand mt-2 text-3xl font-semibold sm:text-4xl">Cómo comprar</h1>
+      <h1 className="title-brand mt-2 text-2xl leading-tight font-semibold sm:text-4xl">Cómo comprar</h1>
       <p className="mt-3 max-w-2xl text-muted">Comprar en YVJPARFUM es fácil y siempre con atención personalizada.</p>
 
       {/* ---------- 3 pasos ---------- */}
@@ -83,7 +84,13 @@ export default function HowToBuyPage() {
         <p className="mt-3 text-sm text-muted">{notaEntrega}</p>
       </section>
 
-      <div className="mt-16 flex flex-wrap gap-3">
+      <div className="mt-16 border-t border-border pt-10">
+        <p className="text-sm text-muted">Gracias por confiar en YVJPARFUM. Con cariño,</p>
+        <Signature className="mt-2 w-40 text-navy dark:text-white" />
+        <p className="text-[11px] font-semibold uppercase tracking-[0.3em] text-muted">Yordanni Vilorio · Fundador</p>
+      </div>
+
+      <div className="mt-10 flex flex-wrap gap-3">
         <Link href="/catalogo" className={buttonPrimary}>Ir al catálogo</Link>
         <a href={whatsappLink("¡Hola YVJPARFUM! Tengo una pregunta sobre cómo comprar.")} target="_blank" rel="noopener noreferrer" className={buttonOutline}>
           Preguntar por WhatsApp

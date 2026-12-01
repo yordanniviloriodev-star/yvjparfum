@@ -6,17 +6,22 @@ export function PriceTag({
   size = "md",
 }: {
   perfume: { price: number; previousPrice: number | null };
-  size?: "sm" | "md" | "lg";
+  size?: "sm" | "md" | "lg" | "card";
 }) {
   const discount = discountPercent(perfume);
-  const main = { sm: "text-sm font-semibold", md: "text-lg font-bold", lg: "text-3xl font-bold" }[size];
+  const main = {
+    sm: "text-sm font-semibold",
+    md: "text-lg font-bold",
+    lg: "text-3xl font-bold",
+    card: "text-sm font-bold sm:text-lg", // tarjetas: más pequeño en celulares (2 columnas)
+  }[size];
 
   return (
     <span className="flex flex-wrap items-baseline gap-x-2">
       <span className={`${main} ${discount ? "text-lilac" : ""}`}>{formatPrice(perfume.price)}</span>
       {discount && perfume.previousPrice && (
         <>
-          <s className="text-sm text-muted">{formatPrice(perfume.previousPrice)}</s>
+          <s className={size === "card" ? "text-[11px] text-muted sm:text-sm" : "text-sm text-muted"}>{formatPrice(perfume.previousPrice)}</s>
           {size === "lg" && <span className="text-sm font-semibold text-lilac">Ahorras {discount}%</span>}
         </>
       )}
@@ -29,7 +34,7 @@ export function SaleBadge({ perfume, className = "" }: { perfume: { price: numbe
   const discount = discountPercent(perfume);
   if (!discount) return null;
   return (
-    <span className={`rounded-full bg-lilac px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-white ${className}`}>
+    <span className={`rounded-full bg-lilac px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-white sm:px-2.5 sm:py-1 sm:text-[10px] ${className}`}>
       Oferta -{discount}%
     </span>
   );

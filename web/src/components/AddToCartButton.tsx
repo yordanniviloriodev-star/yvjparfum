@@ -38,9 +38,9 @@ export function AddToCartButton({ perfume, quantity = 1, compact = false }: Prop
         type="button"
         onClick={handleClick}
         aria-label={`Agregar ${perfume.name} al carrito`}
-        className="grid size-10 place-items-center rounded-full bg-brand text-brand-foreground transition hover:opacity-90"
+        className="grid size-9 shrink-0 place-items-center rounded-full bg-brand text-brand-foreground transition hover:opacity-90 sm:size-10"
       >
-        {added ? <Check className="size-5" /> : <ShoppingBag className="size-5" />}
+        {added ? <Check className="size-4.5 sm:size-5" /> : <ShoppingBag className="size-4.5 sm:size-5" />}
       </button>
     );
   }

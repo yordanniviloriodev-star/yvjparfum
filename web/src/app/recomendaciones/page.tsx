@@ -65,7 +65,7 @@ export default async function RecommendationsPage({ searchParams }: { searchPara
   return (
     <div className={`${container} py-14`}>
       <p className="text-xs font-semibold uppercase tracking-[0.3em] text-accent">Asesoría YVJPARFUM</p>
-      <h1 className="title-brand mt-2 text-3xl font-semibold sm:text-4xl">Tus recomendaciones</h1>
+      <h1 className="title-brand mt-2 text-2xl leading-tight font-semibold sm:text-4xl">Tus recomendaciones</h1>
       {summary.length > 0 && (
         <div className="mt-4 flex flex-wrap gap-2">
           {summary.map((item) => (
@@ -81,7 +81,7 @@ export default async function RecommendationsPage({ searchParams }: { searchPara
           No encontramos perfumes con esa combinación. Prueba con otras opciones o encárganos el que buscas.
         </p>
       ) : (
-        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+        <div className="mt-10 grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-3 xl:grid-cols-4">
           {scored.map(({ perfume, matches }) => (
             <PerfumeCard key={perfume.id} perfume={perfume}>
               {matches.length > 0 && (
