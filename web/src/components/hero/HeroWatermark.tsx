@@ -73,10 +73,11 @@ export function HeroWatermark({ slogan, bottom, right, autoColor, threshold }: P
   return (
     <div
       ref={ref}
-      className={`pointer-events-none absolute z-10 flex items-center gap-2.5 transition-colors duration-700 ${
+      // En celulares la columna tiene 8px menos de margen (16 en vez de 24): se compensa para que siga alineada.
+      className={`pointer-events-none absolute z-10 flex items-center gap-2.5 transition-colors duration-700 [--wm-adjust:8px] sm:[--wm-adjust:0px] ${
         onLight ? "text-navy/80" : "text-white/55"
       }`}
-      style={{ bottom, right }}
+      style={{ bottom, right: `calc(${right}px - var(--wm-adjust))` }}
       aria-hidden="true"
     >
       <LogoMark className="h-5 w-auto sm:h-6" />

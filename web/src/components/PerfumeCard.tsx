@@ -40,7 +40,7 @@ export function PerfumeCard({ perfume, children }: { perfume: PerfumeListItem; c
       <div className="flex flex-1 flex-col gap-1 p-3 sm:p-5">
         <p className="truncate text-[10px] font-semibold uppercase tracking-widest text-accent sm:text-xs">{perfume.brandName}</p>
         <Link href={href}>
-          <h3 className="line-clamp-2 font-display text-sm font-semibold leading-snug transition group-hover:text-accent sm:text-base">
+          <h3 className="line-clamp-2 min-h-[2.75em] font-display text-sm font-semibold leading-snug transition group-hover:text-accent sm:text-base">
             {perfume.name}
           </h3>
         </Link>

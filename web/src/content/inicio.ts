@@ -21,7 +21,7 @@ export const inicio = {
   marcaDeAgua: {
     mostrar: true,
     distanciaAbajo: 24, // en píxeles desde el borde de abajo de la portada · MÁS número = MÁS ARRIBA
-    distanciaDerecha: 24, // en píxeles desde el borde derecho de la pantalla · MENOS número = MÁS A LA DERECHA
+    distanciaDerecha: 24, // px desde el borde derecho de la columna del contenido · 24 = alineada con el texto (simétrica al título) · MENOS número = MÁS A LA DERECHA (negativo = hacia el borde de la pantalla)
     colorAutomatico: true, // true = blanco si el video es oscuro, azul institucional si es claro · false = siempre blanco
     umbralClaro: 0.6, // de 0 a 1: qué tan claro debe ser el video para cambiar a azul (más bajo = cambia antes)
   },

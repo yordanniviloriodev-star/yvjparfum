@@ -71,19 +71,25 @@ export default async function HomePage() {
           <div className="absolute inset-x-0 bottom-0 h-1/3 bg-linear-to-t from-black/45 to-transparent" />
         </div>
 
-        {/* Este bloque ocupa todo el ancho de la portada (encima del carrusel): la marca de agua se ubica respecto a él */}
+        {/* Bloque de la portada (encima del carrusel) */}
         <div className="relative">
+          {/* La marca de agua se alinea con el borde derecho de la misma columna que el título,
+              igual que el título se alinea con el borde izquierdo: así la portada queda simétrica. */}
           {inicio.marcaDeAgua.mostrar && (
-            <HeroWatermark
-              slogan={site.slogan}
-              bottom={inicio.marcaDeAgua.distanciaAbajo}
-              right={inicio.marcaDeAgua.distanciaDerecha}
-              autoColor={inicio.marcaDeAgua.colorAutomatico}
-              threshold={inicio.marcaDeAgua.umbralClaro}
-            />
+            <div className="pointer-events-none absolute inset-0">
+              <div className={`${container} relative h-full`}>
+                <HeroWatermark
+                  slogan={site.slogan}
+                  bottom={inicio.marcaDeAgua.distanciaAbajo}
+                  right={inicio.marcaDeAgua.distanciaDerecha}
+                  autoColor={inicio.marcaDeAgua.colorAutomatico}
+                  threshold={inicio.marcaDeAgua.umbralClaro}
+                />
+              </div>
+            </div>
           )}
 
-        <div className={`${container} py-20 sm:py-28 lg:py-32`}>
+        <div className={`${container} pt-14 pb-20 sm:pt-20 sm:pb-28 lg:pt-24 lg:pb-32`}>
 
           <div className="max-w-3xl">
             <h1 className="title-brand animate-fade-up text-4xl font-bold leading-tight [animation-delay:120ms] sm:text-5xl lg:text-6xl">
@@ -122,7 +128,8 @@ export default async function HomePage() {
           return (
           <div key={title} className="rounded-2xl border border-border bg-background p-4 shadow-lg shadow-brand/5 sm:rounded-3xl sm:p-6">
             <Icon className="size-6 text-accent sm:size-7" />
-            <h2 className="mt-3 font-display text-[11px] font-semibold uppercase tracking-wide sm:mt-4 sm:text-sm">{title}</h2>
+            {/* min-h: los títulos de 1 y 2 líneas ocupan lo mismo, así los textos de abajo quedan alineados */}
+            <h2 className="mt-3 min-h-[2.75em] font-display text-[11px] leading-snug font-semibold uppercase tracking-wide sm:mt-4 sm:text-sm">{title}</h2>
             <p className="mt-1.5 text-xs text-muted sm:mt-2 sm:text-sm">{text}</p>
           </div>
           );
@@ -130,12 +137,12 @@ export default async function HomePage() {
       </section>
 
       {/* ---------- Buscador creativo: por nombre, para quién, ocasión y perfil olfativo ---------- */}
-      <section id="buscador" className={`${container} mt-16 scroll-mt-24`}>
+      <section id="buscador" className={`${container} mt-20 scroll-mt-24 sm:mt-28`}>
         <FragranceFinder />
       </section>
 
       {/* ---------- Lema de la marca: azul primario con palabras en blanco y turquesa, como en el kit ---------- */}
-      <section className="relative isolate mt-16 overflow-hidden bg-navy py-12 text-white sm:mt-24 sm:py-14">
+      <section className="relative isolate mt-20 overflow-hidden bg-navy py-12 text-white sm:mt-28 sm:py-16">
         <LogoMark className="absolute -right-10 top-1/2 -z-10 h-72 w-auto -translate-y-1/2 text-white/5" />
         <p className={`${container} title-brand text-center text-xl leading-relaxed font-semibold sm:text-3xl`}>
           {inicio.lema.map((palabra, i) => (
@@ -149,11 +156,13 @@ export default async function HomePage() {
 
       {/* ---------- Ofertas (solo aparece si hay perfumes con "precio antes") ---------- */}
       {onSale && onSale.items.length > 0 && (
-        <section className={`${container} mt-16 sm:mt-24`}>
-          <div className="flex flex-wrap items-end justify-between gap-4">
-            <SectionHeading eyebrow={inicio.ofertas.antetitulo} title={inicio.ofertas.titulo} description={inicio.ofertas.descripcion} />
-            <Link href="/catalogo?onSale=true" className={`${buttonOutline} mb-8`}>{inicio.ofertas.boton}</Link>
-          </div>
+        <section className={`${container} mt-20 sm:mt-28`}>
+          <SectionHeading
+            eyebrow={inicio.ofertas.antetitulo}
+            title={inicio.ofertas.titulo}
+            description={inicio.ofertas.descripcion}
+            action={{ href: "/catalogo?onSale=true", label: inicio.ofertas.boton }}
+          />
           <div className="grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-4">
             {onSale.items.map((perfume) => (
               <PerfumeCard key={perfume.id} perfume={perfume} />
@@ -164,7 +173,7 @@ export default async function HomePage() {
 
       {/* ---------- Favoritos de los clientes (los marcas con «Favorito» en el panel) ---------- */}
       {bestSellers && bestSellers.items.length > 0 && (
-        <section className={`${container} mt-16 sm:mt-24`}>
+        <section className={`${container} mt-20 sm:mt-28`}>
           <SectionHeading eyebrow={inicio.favoritos.antetitulo} title={inicio.favoritos.titulo} description={inicio.favoritos.descripcion} />
           <div className="grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-4">
             {bestSellers.items.map((perfume) => (
@@ -176,7 +185,7 @@ export default async function HomePage() {
 
       {/* ---------- Categorías ---------- */}
       {categories.length > 0 && (
-        <section className={`${container} mt-16 sm:mt-24`}>
+        <section className={`${container} mt-20 sm:mt-28`}>
           <SectionHeading eyebrow={inicio.colecciones.antetitulo} title={inicio.colecciones.titulo} />
           <div className="grid gap-4 sm:grid-cols-3">
             {sortCategories(categories).map((category) => (
@@ -196,11 +205,12 @@ export default async function HomePage() {
 
       {/* ---------- Novedades ---------- */}
       {featured && featured.items.length > 0 && (
-        <section className={`${container} mt-16 sm:mt-24`}>
-          <div className="flex flex-wrap items-end justify-between gap-4">
-            <SectionHeading eyebrow={inicio.novedades.antetitulo} title={inicio.novedades.titulo} />
-            <Link href="/catalogo" className={`${buttonOutline} mb-8`}>{inicio.novedades.boton}</Link>
-          </div>
+        <section className={`${container} mt-20 sm:mt-28`}>
+          <SectionHeading
+            eyebrow={inicio.novedades.antetitulo}
+            title={inicio.novedades.titulo}
+            action={{ href: "/catalogo", label: inicio.novedades.boton }}
+          />
           <div className="grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-4">
             {featured.items.map((perfume) => (
               <PerfumeCard key={perfume.id} perfume={perfume} />
@@ -211,16 +221,14 @@ export default async function HomePage() {
 
       {/* ---------- Próximamente ---------- */}
       {comingSoon && comingSoon.items.length > 0 && (
-        <section className="mt-16 bg-surface py-14 sm:mt-24 sm:py-20">
+        <section className="mt-20 bg-surface py-16 sm:mt-28 sm:py-20">
           <div className={container}>
-            <div className="flex flex-wrap items-end justify-between gap-4">
-              <SectionHeading
-                eyebrow={inicio.proximamente.antetitulo}
-                title={inicio.proximamente.titulo}
-                description={inicio.proximamente.descripcion}
-              />
-              <Link href="/proximamente" className={`${buttonOutline} mb-8`}>{inicio.proximamente.boton}</Link>
-            </div>
+            <SectionHeading
+              eyebrow={inicio.proximamente.antetitulo}
+              title={inicio.proximamente.titulo}
+              description={inicio.proximamente.descripcion}
+              action={{ href: "/proximamente", label: inicio.proximamente.boton }}
+            />
             <div className="grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-4">
               {comingSoon.items.map((perfume) => (
                 <PerfumeCard key={perfume.id} perfume={perfume} />
@@ -232,24 +240,24 @@ export default async function HomePage() {
 
       {/* ---------- Testimonios (content/testimonios.ts; solo aparece si hay alguno) ---------- */}
       {testimonios.length > 0 && (
-        <section className={`${container} mt-16 sm:mt-24`}>
+        <section className={`${container} mt-20 sm:mt-28`}>
           <SectionHeading eyebrow={inicio.testimonios.antetitulo} title={inicio.testimonios.titulo} />
           <Testimonials />
         </section>
       )}
 
       {/* ---------- Instagram ---------- */}
-      <section className={`${container} mt-16 sm:mt-24`}>
+      <section className={`${container} mt-20 sm:mt-28`}>
         <InstagramFeed />
       </section>
 
       {/* ---------- Encargos: el perfume que no está en el catálogo ---------- */}
-      <section className={`${container} mt-16 sm:mt-24`}>
+      <section className={`${container} mt-20 sm:mt-28`}>
         <SpecialOrderForm />
       </section>
 
       {/* ---------- Sello final: frase y firma del fundador, como en los catálogos ---------- */}
-      <section className={`${container} mt-16 text-center sm:mt-24`}>
+      <section className={`${container} mt-20 text-center sm:mt-28`}>
         <div className="mx-auto max-w-3xl border-t border-border pt-16">
           <p className="title-brand text-xl leading-relaxed font-semibold sm:text-3xl">
             {inicio.sello.frase}
