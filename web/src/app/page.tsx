@@ -59,7 +59,9 @@ export default async function HomePage() {
   return (
     <>
       {/* ---------- Portada con video ---------- */}
-      <section className="relative isolate overflow-hidden bg-navy text-white">
+      {/* min-h: la portada + el carrusel ocupan justo la primera pantalla (menos la barra superior de 72 px = 4.5rem),
+          así el carrusel se ve apenas carga la página. svh = alto real visible del celular. */}
+      <section className="relative isolate flex min-h-[calc(100svh-4.5rem)] flex-col overflow-hidden bg-navy text-white">
         {/* Capa 1: fondo azul institucional #133C67 (se ve si el video no carga o en el borde cuando el video se corre) */}
         <div className="absolute inset-0 -z-20 bg-navy" />
 
@@ -72,8 +74,8 @@ export default async function HomePage() {
           <div className="absolute inset-x-0 bottom-0 h-1/3 bg-linear-to-t from-navy/60 to-transparent" />
         </div>
 
-        {/* Bloque de la portada (encima del carrusel) */}
-        <div className="relative">
+        {/* Bloque de la portada (encima del carrusel): crece para llenar el espacio y centra el texto en vertical */}
+        <div className="relative flex flex-1 items-center">
           {/* La marca de agua se alinea con el borde derecho de la misma columna que el título,
               igual que el título se alinea con el borde izquierdo: así la portada queda simétrica. */}
           {inicio.marcaDeAgua.mostrar && (
@@ -90,7 +92,7 @@ export default async function HomePage() {
             </div>
           )}
 
-        <div className={`${container} pt-14 pb-20 sm:pt-20 sm:pb-28 lg:pt-24 lg:pb-32`}>
+        <div className={`${container} py-12 sm:py-16 lg:py-14`}>
 
           <div className="max-w-3xl">
             <h1 className="title-brand animate-fade-up text-4xl font-bold leading-tight [animation-delay:120ms] sm:text-5xl lg:text-6xl">
