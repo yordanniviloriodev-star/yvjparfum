@@ -59,16 +59,17 @@ export default async function HomePage() {
   return (
     <>
       {/* ---------- Portada con video ---------- */}
-      <section className="relative isolate overflow-hidden bg-[#0d0d10] text-white">
-        {/* Capa 1: fondo neutro casi negro (se ve si el video no carga o en el borde cuando el video se corre) */}
-        <div className="absolute inset-0 -z-20 bg-[#0d0d10]" />
+      <section className="relative isolate overflow-hidden bg-navy text-white">
+        {/* Capa 1: fondo azul institucional #133C67 (se ve si el video no carga o en el borde cuando el video se corre) */}
+        <div className="absolute inset-0 -z-20 bg-navy" />
 
         {/* Capa 2: video */}
         <div className="absolute inset-0 -z-10">
           <HeroVideo clips={getHeroClips()} />
-          {/* Capa 3: sombra neutra (negro suave, sin tinte de color) para que el texto se lea sobre el video */}
-          <div className="absolute inset-0 bg-linear-to-r from-black/60 via-black/30 to-transparent" />
-          <div className="absolute inset-x-0 bottom-0 h-1/3 bg-linear-to-t from-black/45 to-transparent" />
+          {/* Capa 3: degradado en azul institucional (#133C67, "navy" en globals.css) para que el texto se lea sobre el video.
+              Para hacerlo más fuerte o más suave cambia los números: /85 = 85% de opacidad, /40 = 40%. */}
+          <div className="absolute inset-0 bg-linear-to-r from-navy/85 via-navy/40 to-transparent" />
+          <div className="absolute inset-x-0 bottom-0 h-1/3 bg-linear-to-t from-navy/60 to-transparent" />
         </div>
 
         {/* Bloque de la portada (encima del carrusel) */}
