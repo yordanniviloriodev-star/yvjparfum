@@ -142,6 +142,7 @@ export function HeroVideo({ clips }: { clips: HeroClip[] }) {
           preload="auto"
           onEnded={handleEnded}
           onError={handleError}
+          data-hero-video
           aria-hidden="true"
         />
       )}

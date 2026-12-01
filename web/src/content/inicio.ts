@@ -17,6 +17,15 @@ export const inicio = {
     mensajeWhatsApp: "¡Hola YVJPARFUM! Quisiera asesoría para elegir un perfume.",
   },
 
+  // ---------- Marca de agua de la portada (logo + "Perfumes & Experiencias") ----------
+  marcaDeAgua: {
+    mostrar: true,
+    distanciaAbajo: 24, // en píxeles desde el borde de abajo de la portada · MÁS número = MÁS ARRIBA
+    distanciaDerecha: 24, // en píxeles desde el borde derecho de la pantalla · MENOS número = MÁS A LA DERECHA
+    colorAutomatico: true, // true = blanco si el video es oscuro, azul institucional si es claro · false = siempre blanco
+    umbralClaro: 0.6, // de 0 a 1: qué tan claro debe ser el video para cambiar a azul (más bajo = cambia antes)
+  },
+
   // ---------- Carrusel de perfumes (franja que se mueve debajo de la portada) ----------
   // Primero salen los que marcaste con "Portada" en el panel (/admin).
   // Después se completa con perfumes disponibles dentro de este rango de precio (del más caro al más económico).

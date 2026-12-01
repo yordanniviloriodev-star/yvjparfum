@@ -2,6 +2,7 @@ import { HeartHandshake, ShieldCheck, Sparkles, Truck } from "lucide-react";
 import { Fragment } from "react";
 import Link from "next/link";
 import { HeroVideo } from "@/components/hero/HeroVideo";
+import { HeroWatermark } from "@/components/hero/HeroWatermark";
 import { PerfumeMarquee } from "@/components/hero/PerfumeMarquee";
 import { RotatingWord } from "@/components/hero/RotatingWord";
 import { LogoMark } from "@/components/LogoMark";
@@ -70,12 +71,19 @@ export default async function HomePage() {
           <div className="absolute inset-x-0 bottom-0 h-1/3 bg-linear-to-t from-black/45 to-transparent" />
         </div>
 
-        <div className={`${container} relative py-20 sm:py-28 lg:py-32`}>
-          {/* Marca de agua: isotipo + eslogan, discreta, en la esquina inferior derecha de la portada */}
-          <div className="pointer-events-none absolute bottom-6 right-4 flex items-center gap-2.5 text-white/50 sm:right-6" aria-hidden="true">
-            <LogoMark className="h-5 w-auto sm:h-6" />
-            <span className="text-[9px] font-medium uppercase tracking-[0.35em] sm:text-[10px]">{site.slogan}</span>
-          </div>
+        {/* Este bloque ocupa todo el ancho de la portada (encima del carrusel): la marca de agua se ubica respecto a él */}
+        <div className="relative">
+          {inicio.marcaDeAgua.mostrar && (
+            <HeroWatermark
+              slogan={site.slogan}
+              bottom={inicio.marcaDeAgua.distanciaAbajo}
+              right={inicio.marcaDeAgua.distanciaDerecha}
+              autoColor={inicio.marcaDeAgua.colorAutomatico}
+              threshold={inicio.marcaDeAgua.umbralClaro}
+            />
+          )}
+
+        <div className={`${container} py-20 sm:py-28 lg:py-32`}>
 
           <div className="max-w-3xl">
             <h1 className="title-brand animate-fade-up text-4xl font-bold leading-tight [animation-delay:120ms] sm:text-5xl lg:text-6xl">
@@ -99,6 +107,8 @@ export default async function HomePage() {
               </a>
             </div>
           </div>
+
+        </div>
 
         </div>
 
