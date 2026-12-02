@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ApiUnavailable } from "@/components/ApiUnavailable";
 import { AvailabilityBadge } from "@/components/AvailabilityBadge";
+import { CompareButton } from "@/components/discover/CompareProvider";
 import { FavoriteButton } from "@/components/FavoriteButton";
 import { PerfumeCard } from "@/components/PerfumeCard";
 import { PriceTag, SaleBadge } from "@/components/PriceTag";
@@ -123,6 +124,17 @@ export default async function PerfumePage({ params }: { params: Params }) {
           </div>
 
           <div className="mt-6"><PriceTag perfume={perfume} size="lg" /></div>
+
+          {perfume.inspiredBy && (
+            <p className="mt-3 text-sm text-muted">
+              Inspirado en <span className="font-semibold text-foreground">{perfume.inspiredBy}</span> ·{" "}
+              <Link href="/huelen-parecido" className="font-semibold text-accent hover:underline">ver más alternativas</Link>
+            </p>
+          )}
+
+          <div className="mt-5">
+            <CompareButton perfume={perfume} />
+          </div>
 
           {perfume.accords.length > 0 && (
             <div className="mt-6">

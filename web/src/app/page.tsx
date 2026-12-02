@@ -1,7 +1,10 @@
-import { HeartHandshake, ShieldCheck, Sparkles, Truck } from "lucide-react";
+import { ArrowRight, HeartHandshake, MapPin, ShieldCheck, Sparkles, Truck } from "lucide-react";
 import { Fragment } from "react";
 import Link from "next/link";
+import { DiscoverGrid } from "@/components/discover/DiscoverGrid";
+import { OfferCountdown } from "@/components/home/OfferCountdown";
 import { HeroVideo } from "@/components/hero/HeroVideo";
+import { PerfumeImage } from "@/components/PerfumeImage";
 import { HeroWatermark } from "@/components/hero/HeroWatermark";
 import { PerfumeMarquee } from "@/components/hero/PerfumeMarquee";
 import { RotatingWord } from "@/components/hero/RotatingWord";
@@ -16,10 +19,12 @@ import { SectionHeading } from "@/components/SectionHeading";
 import { inicio } from "@/content/inicio";
 import { api } from "@/lib/api";
 import { getHeroClips } from "@/lib/hero-videos";
+import { formatPrice } from "@/lib/format";
 import { sortCategories } from "@/lib/occasions";
+import { daySeed } from "@/lib/scent";
 import { testimonios } from "@/content/testimonios";
-import { site, whatsappLink } from "@/lib/site";
-import { buttonOutline, container } from "@/lib/ui";
+import { locationLabel, mapsUrl, site, whatsappLink } from "@/lib/site";
+import { buttonOutline, buttonPrimary, container } from "@/lib/ui";
 
 // La página se arma en cada visita para mostrar siempre los precios y la disponibilidad actuales.
 export const dynamic = "force-dynamic";
@@ -30,7 +35,7 @@ const benefitIcons = { original: ShieldCheck, asesoria: HeartHandshake, entrega:
 export default async function HomePage() {
   const { carrusel } = inicio;
 
-  const [highlighted, inRange, featured, comingSoon, categories, onSale, bestSellers] = await Promise.all([
+  const [highlighted, inRange, featured, comingSoon, categories, onSale, bestSellers, galleryPool] = await Promise.all([
     // 1) Los que marcaste con "Portada" en el panel, del más caro al más económico.
     api.perfumes({ availability: "Available", isFeatured: "true", sortBy: "PriceDesc", pageSize: String(carrusel.cantidad) }).catch(() => null),
     // 2) Para completar: disponibles dentro del rango de precio de content/inicio.ts.
@@ -50,7 +55,23 @@ export default async function HomePage() {
     api.perfumes({ availability: "Available", onSale: "true", sortBy: "PriceDesc", pageSize: "8" }).catch(() => null),
     // Favoritos de los clientes: los que marcaste con «Favorito» en el panel.
     api.perfumes({ availability: "Available", isBestSeller: "true", sortBy: "PriceDesc", pageSize: "8" }).catch(() => null),
+    // Galería: un grupo grande de perfumes con foto; cada día se eligen otros.
+    api.perfumes({ availability: "Available", sortBy: "PriceDesc", pageSize: "100" }).catch(() => null),
   ]);
+
+  // La oferta que termina primero (para la cuenta regresiva).
+  const now = Date.now();
+  const nextOfferEnd = (onSale?.items ?? [])
+    .map((p) => p.offerEndsAt)
+    .filter((d): d is string => d !== null && new Date(d).getTime() > now)
+    .sort()[0];
+
+  // Galería: perfumes con foto, en un orden que cambia cada día.
+  const seed = daySeed();
+  const gallery = (galleryPool?.items ?? [])
+    .filter((p) => p.imageUrl)
+    .sort((a, b) => ((a.id * 7919 + seed) % 101) - ((b.id * 7919 + seed) % 101))
+    .slice(0, inicio.galeria.cantidad);
 
   // Carrusel: primero los de "Portada" y luego los del rango, sin repetir, hasta "cantidad".
   const pinned = highlighted?.items ?? [];
@@ -157,19 +178,28 @@ export default async function HomePage() {
         </p>
       </section>
 
-      {/* ---------- Ofertas (solo aparece si hay perfumes con "precio antes") ---------- */}
+      {/* ---------- Ofertas de la semana: se llenan solas con las ofertas del panel ---------- */}
       {onSale && onSale.items.length > 0 && (
-        <section className={`${container} mt-20 sm:mt-28`}>
-          <SectionHeading
-            eyebrow={inicio.ofertas.antetitulo}
-            title={inicio.ofertas.titulo}
-            description={inicio.ofertas.descripcion}
-            action={{ href: "/catalogo?onSale=true", label: inicio.ofertas.boton }}
-          />
-          <div className="grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-4">
-            {onSale.items.map((perfume) => (
-              <PerfumeCard key={perfume.id} perfume={perfume} />
-            ))}
+        <section className="mt-20 bg-surface py-16 sm:mt-28 sm:py-20">
+          <div className={container}>
+            <div className="mb-8 flex flex-wrap items-end justify-between gap-6 rounded-3xl bg-linear-to-br from-navy to-deep p-6 text-white sm:mb-10 sm:p-8">
+              <div className="max-w-xl">
+                <p className="text-xs font-semibold uppercase tracking-[0.25em] text-turquoise">{inicio.ofertas.antetitulo}</p>
+                <h2 className="title-brand mt-2 text-2xl leading-tight font-semibold sm:text-3xl">{inicio.ofertas.titulo}</h2>
+                <p className="mt-2 text-sm text-white/75 sm:text-base">{inicio.ofertas.descripcion}</p>
+              </div>
+              <div className="flex flex-col items-start gap-4 sm:items-end">
+                {nextOfferEnd && <OfferCountdown endsAt={nextOfferEnd} label={inicio.ofertas.textoCuentaRegresiva} />}
+                <Link href="/catalogo?onSale=true" className="inline-flex items-center gap-1.5 text-sm font-semibold text-turquoise hover:text-white">
+                  {inicio.ofertas.boton} <ArrowRight className="size-4" />
+                </Link>
+              </div>
+            </div>
+            <div className="grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-4">
+              {onSale.items.map((perfume) => (
+                <PerfumeCard key={perfume.id} perfume={perfume} />
+              ))}
+            </div>
           </div>
         </section>
       )}
@@ -206,6 +236,32 @@ export default async function HomePage() {
         </section>
       )}
 
+      {/* ---------- Galería: fotos de perfumes en mosaico (cambian cada día) ---------- */}
+      {gallery.length > 0 && (
+        <section className={`${container} mt-20 sm:mt-28`}>
+          <SectionHeading eyebrow={inicio.galeria.antetitulo} title={inicio.galeria.titulo} action={{ href: "/catalogo", label: "Ver catálogo" }} />
+          {/* Mosaico: la primera foto ocupa 2x2 y las demás 1x1; así no quedan huecos (12 casillas). */}
+          <div className="grid auto-rows-[10rem] grid-cols-2 gap-3 sm:auto-rows-[13rem] sm:gap-4 lg:grid-cols-4">
+            {gallery.map((perfume, i) => (
+              <Link
+                key={perfume.id}
+                href={`/perfume/${perfume.id}`}
+                className={`group relative overflow-hidden rounded-2xl border border-border sm:rounded-3xl ${i === 0 ? "col-span-2 row-span-2" : ""}`}
+              >
+                <div className="h-full transition duration-500 group-hover:scale-105">
+                  <PerfumeImage name={perfume.name} brandName={perfume.brandName} imageUrl={perfume.imageUrl} />
+                </div>
+                <div className="absolute inset-x-0 bottom-0 translate-y-full bg-linear-to-t from-navy/90 to-transparent p-3 text-white transition group-hover:translate-y-0">
+                  <p className="text-[10px] uppercase tracking-widest text-turquoise">{perfume.brandName}</p>
+                  <p className="text-sm font-semibold leading-tight">{perfume.name}</p>
+                  <p className="text-xs text-white/80">{formatPrice(perfume.price)}</p>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
+
       {/* ---------- Novedades ---------- */}
       {featured && featured.items.length > 0 && (
         <section className={`${container} mt-20 sm:mt-28`}>
@@ -221,6 +277,17 @@ export default async function HomePage() {
           </div>
         </section>
       )}
+
+      {/* ---------- Descubre: test olfativo, huelen parecido, perfume de hoy, comparador ---------- */}
+      <section className={`${container} mt-20 sm:mt-28`}>
+        <SectionHeading
+          eyebrow={inicio.descubre.antetitulo}
+          title={inicio.descubre.titulo}
+          description={inicio.descubre.descripcion}
+          action={{ href: "/descubre", label: inicio.descubre.boton }}
+        />
+        <DiscoverGrid />
+      </section>
 
       {/* ---------- Próximamente ---------- */}
       {comingSoon && comingSoon.items.length > 0 && (
@@ -248,6 +315,26 @@ export default async function HomePage() {
           <Testimonials />
         </section>
       )}
+
+      {/* ---------- Ubicación y envíos ---------- */}
+      <section className={`${container} mt-20 sm:mt-28`}>
+        <div className="grid items-center gap-8 rounded-3xl border border-border p-6 sm:p-10 lg:grid-cols-[1fr_auto]">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-[0.25em] text-accent">{inicio.ubicacion.antetitulo}</p>
+            <h2 className="title-brand mt-2 text-2xl leading-tight font-semibold sm:text-3xl">{inicio.ubicacion.titulo}</h2>
+            <p className="mt-3 flex items-center gap-2 text-muted"><MapPin className="size-4 shrink-0 text-accent" /> {locationLabel}</p>
+            <p className="mt-2 flex items-center gap-2 text-muted">
+              <Truck className="size-4 shrink-0 text-accent" />
+              Envío a todo el país: {formatPrice(site.envio.costo)} · gratis desde {formatPrice(site.envio.gratisDesde)}
+            </p>
+            <p className="mt-2 text-sm text-muted">{inicio.ubicacion.texto}</p>
+          </div>
+          <div className="flex flex-wrap gap-3">
+            <a href={mapsUrl} target="_blank" rel="noopener noreferrer" className={buttonPrimary}><MapPin className="size-4" /> Ver en Google Maps</a>
+            <Link href="/contacto" className={buttonOutline}>Contacto</Link>
+          </div>
+        </div>
+      </section>
 
       {/* ---------- Instagram ---------- */}
       <section className={`${container} mt-20 sm:mt-28`}>

@@ -63,10 +63,11 @@ export function Header() {
             {customer ? customer.name.trim().charAt(0).toUpperCase() : <UserRound className="size-5" />}
           </Link>
 
+          {/* En celulares, Favoritos va dentro del menú para que quepa todo en la barra. */}
           <Link
             href="/favoritos"
             aria-label={`Favoritos, ${favorites.items.length} guardados`}
-            className="relative grid size-10 place-items-center rounded-full border border-border transition hover:border-accent hover:text-accent"
+            className="relative hidden size-10 place-items-center sm:grid rounded-full border border-border transition hover:border-accent hover:text-accent"
             onClick={() => setOpen(false)}
           >
             <Heart className="size-5" />
@@ -121,6 +122,12 @@ export function Header() {
                 </Link>
               </li>
             ))}
+            <li className="sm:hidden">
+              <Link href="/favoritos" onClick={() => setOpen(false)} className={`flex items-center justify-between rounded-xl px-3 py-3 font-medium ${isActive("/favoritos") ? "bg-surface text-accent" : ""}`}>
+                Favoritos
+                {favorites.ready && favorites.items.length > 0 && <span className="rounded-full bg-lilac px-2 text-xs font-bold text-white">{favorites.items.length}</span>}
+              </Link>
+            </li>
           </ul>
         </nav>
       )}

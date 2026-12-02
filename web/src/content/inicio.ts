@@ -50,11 +50,14 @@ export const inicio = {
   lema: ["Asesoría", "Inspiración", "Guía", "Estilo de vida", "Comunidad", "Referencia"],
 
   // ---------- Títulos de las secciones ----------
+  // Ofertas: se llenan solas con los perfumes que pongas en oferta en el panel (Ofertas y descuentos).
+  // Si alguna oferta tiene fecha de fin, aparece una cuenta regresiva.
   ofertas: {
     antetitulo: "Por tiempo limitado",
-    titulo: "Ofertas especiales",
-    descripcion: "Precios especiales en fragancias seleccionadas.",
+    titulo: "Ofertas de la semana",
+    descripcion: "Descuentos reales en fragancias seleccionadas. Cuando se acaban, se acaban.",
     boton: "Ver todas las ofertas",
+    textoCuentaRegresiva: "Terminan en",
   },
   favoritos: {
     antetitulo: "Los más pedidos",
@@ -63,6 +66,23 @@ export const inicio = {
   },
   testimonios: { antetitulo: "Opiniones reales", titulo: "Lo que dicen nuestros clientes" },
   colecciones: { antetitulo: "Explora", titulo: "Nuestras colecciones" },
+  galeria: {
+    antetitulo: "Galería",
+    titulo: "Un vistazo a nuestra perfumería",
+    // Cuántas fotos mostrar (cambian cada día). Con 9 el mosaico queda completo, sin huecos.
+    cantidad: 9,
+  },
+  descubre: {
+    antetitulo: "Descubre",
+    titulo: "¿No sabes cuál elegir? Te ayudamos",
+    descripcion: "Herramientas creadas para que encuentres tu perfume ideal en minutos.",
+    boton: "Ver todas",
+  },
+  ubicacion: {
+    antetitulo: "Dónde estamos",
+    titulo: "Desde Nagua para toda la República Dominicana",
+    texto: "Envíos a cualquier parte del país. También coordinamos entregas en Nagua.",
+  },
   novedades: { antetitulo: "Novedades", titulo: "Recién llegados", boton: "Ver todo el catálogo" },
   proximamente: {
     antetitulo: "Muy pronto",

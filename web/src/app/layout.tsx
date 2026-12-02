@@ -6,6 +6,7 @@ import type { ReactNode } from "react";
 import { AccountProvider } from "@/components/account/AccountProvider";
 import { AuthDialog, WelcomeDialog } from "@/components/account/AccountDialogs";
 import { CartProvider } from "@/components/CartProvider";
+import { CompareBar, CompareProvider } from "@/components/discover/CompareProvider";
 import { FavoritesProvider } from "@/components/FavoritesProvider";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
@@ -50,11 +51,14 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           <FavoritesProvider>
             {/* La cuenta va dentro del carrito y los favoritos porque los guarda en la API. */}
             <AccountProvider>
-              <Header />
-              <main>{children}</main>
-              <Footer />
-              <AuthDialog />
-              <WelcomeDialog />
+              <CompareProvider>
+                <Header />
+                <main>{children}</main>
+                <Footer />
+                <CompareBar />
+                <AuthDialog />
+                <WelcomeDialog />
+              </CompareProvider>
             </AccountProvider>
           </FavoritesProvider>
         </CartProvider>

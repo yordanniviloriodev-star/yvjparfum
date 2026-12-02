@@ -7,7 +7,10 @@ import type { PerfumeListItem } from "@/lib/types";
 // Se vuelve a generar como máximo cada hora.
 export const revalidate = 3600;
 
-const STATIC_PAGES = ["", "/catalogo", "/proximamente", "/como-comprar", "/sobre", "/preguntas-frecuentes", "/contacto"];
+const STATIC_PAGES = [
+  "", "/catalogo", "/descubre", "/test-olfativo", "/huelen-parecido", "/perfume-de-hoy", "/comparar",
+  "/recomendaciones", "/proximamente", "/como-comprar", "/sobre", "/preguntas-frecuentes", "/contacto",
+];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const now = new Date();

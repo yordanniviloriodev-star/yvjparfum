@@ -16,6 +16,9 @@ export function Footer() {
           <h2 className="mb-3 text-xs font-semibold uppercase tracking-widest text-muted">Explora</h2>
           <ul className="space-y-2 text-sm">
             <li><Link href="/catalogo" className="hover:text-accent">Catálogo</Link></li>
+            <li><Link href="/descubre" className="hover:text-accent">Descubre tu perfume</Link></li>
+            <li><Link href="/huelen-parecido" className="hover:text-accent">Huelen parecido</Link></li>
+            <li><Link href="/cuenta" className="hover:text-accent">Mi cuenta</Link></li>
             <li><Link href="/proximamente" className="hover:text-accent">Próximamente</Link></li>
             <li><Link href="/como-comprar" className="hover:text-accent">Cómo comprar</Link></li>
             <li><Link href="/sobre" className="hover:text-accent">Nosotros</Link></li>

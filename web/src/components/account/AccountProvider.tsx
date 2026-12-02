@@ -67,6 +67,10 @@ export function AccountProvider({ children }: { children: ReactNode }) {
   // true cuando ya se cargó la cuenta: desde ahí, cada cambio se guarda en la API.
   const [synced, setSynced] = useState(false);
 
+  // Lo último que sabemos que está guardado en la API, para no volver a enviar lo mismo.
+  const savedFavorites = useRef("");
+  const savedCart = useRef("");
+
   // Referencias a lo último del carrito y los favoritos, para usarlas dentro de funciones asíncronas.
   const cartRef = useRef(cart);
   const favoritesRef = useRef(favorites);
@@ -87,6 +91,8 @@ export function AccountProvider({ children }: { children: ReactNode }) {
     async (merge: boolean) => {
       const me = await accountApi.me();
       setCustomer(me.customer);
+      savedFavorites.current = me.favoritePerfumeIds.join(",");
+      savedCart.current = me.cart.map((l) => `${l.perfumeId}x${l.quantity}`).join(",");
 
       const localFavorites = favoritesRef.current.items;
       const localCart = cartRef.current.items;
@@ -138,8 +144,9 @@ export function AccountProvider({ children }: { children: ReactNode }) {
   // Guarda los cambios en la cuenta (espera 800 ms para juntar varios clics seguidos en una sola petición).
   const favoriteIdsKey = favorites.items.map((p) => p.id).join(",");
   useEffect(() => {
-    if (!synced || !customer) return;
+    if (!synced || !customer || favoriteIdsKey === savedFavorites.current) return;
     const timer = setTimeout(() => {
+      savedFavorites.current = favoriteIdsKey;
       accountApi.saveFavorites(favoriteIdsKey ? favoriteIdsKey.split(",").map(Number) : []).catch(() => {});
     }, 800);
     return () => clearTimeout(timer);
@@ -147,8 +154,9 @@ export function AccountProvider({ children }: { children: ReactNode }) {
 
   const cartKey = cart.items.map((i) => `${i.id}x${i.quantity}`).join(",");
   useEffect(() => {
-    if (!synced || !customer) return;
+    if (!synced || !customer || cartKey === savedCart.current) return;
     const timer = setTimeout(() => {
+      savedCart.current = cartKey;
       const items = cartRef.current.items.map((i) => ({ perfumeId: i.id, quantity: i.quantity }));
       accountApi.saveCart(items).catch(() => {});
     }, 800);
