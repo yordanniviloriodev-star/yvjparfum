@@ -7,7 +7,9 @@ import { CartProvider } from "@/components/CartProvider";
 import { FavoritesProvider } from "@/components/FavoritesProvider";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { site } from "@/lib/site";
+import { businessJsonLd, websiteJsonLd } from "@/lib/structured-data";
 import { themeInitScript } from "@/lib/theme";
 
 export const metadata: Metadata = {
@@ -18,12 +20,13 @@ export const metadata: Metadata = {
     template: `%s | ${site.name}`,
   },
   description: site.description,
-  keywords: ["perfumes originales", "perfumes nicho", "perfumes de diseñador", "perfumes árabes", "República Dominicana", "YVJPARFUM"],
+  keywords: ["perfumes originales", "perfumes nicho", "perfumes de diseñador", "perfumes árabes", "República Dominicana", "perfumes en Nagua", "perfumería Nagua", "perfumes originales RD", "YVJPARFUM"],
   openGraph: {
     title: `${site.name} | ${site.slogan}`,
     description: site.description,
     siteName: site.name,
     locale: "es_DO",
+    url: "/",
     type: "website",
   },
   twitter: { card: "summary_large_image" },
@@ -36,6 +39,9 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <head>
         {/* Decide modo claro u oscuro según la hora (o la elección manual) antes de pintar. */}
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+        {/* Ficha del negocio y del sitio para Google y los asistentes de IA. */}
+        <JsonLd data={businessJsonLd()} />
+        <JsonLd data={websiteJsonLd()} />
       </head>
       <body className="min-h-screen antialiased">
         <CartProvider>

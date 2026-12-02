@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { instagramUrl, site, whatsappLink } from "@/lib/site";
+import { instagramUrl, mapsUrl, site, whatsappLink } from "@/lib/site";
 import { container } from "@/lib/ui";
 import { Logo } from "./Logo";
 
@@ -36,6 +36,16 @@ export function Footer() {
                 Instagram @{site.instagram}
               </a>
             </li>
+            <li>
+              <a href={`mailto:${site.email}`} className="break-all hover:text-accent">
+                {site.email}
+              </a>
+            </li>
+            <li>
+              <a href={mapsUrl} target="_blank" rel="noopener noreferrer" className="hover:text-accent">
+                {site.location.city}, {site.location.region}
+              </a>
+            </li>
             <li><Link href="/contacto" className="hover:text-accent">Más formas de contacto</Link></li>
           </ul>
         </div>
@@ -43,7 +53,7 @@ export function Footer() {
 
       <div className="border-t border-border">
         <p className={`${container} py-6 text-xs text-muted`}>
-          © {new Date().getFullYear()} {site.name} · {site.slogan} · República Dominicana
+          © {new Date().getFullYear()} {site.name} · {site.slogan} · {site.location.city}, {site.location.country}
         </p>
       </div>
     </footer>

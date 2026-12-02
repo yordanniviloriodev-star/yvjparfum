@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { formatPrice } from "@/lib/format";
-import { site, whatsappLink } from "@/lib/site";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { locationLabel, site, whatsappLink } from "@/lib/site";
 import { buttonPrimary, container } from "@/lib/ui";
 
 export const metadata: Metadata = {
@@ -28,6 +29,10 @@ const faqs = [
     answer: `Los pagos con tarjeta de crédito o débito se procesan a través de PayPal y llevan un cargo adicional de ${formatPrice(site.paypalFee)}. Este monto cubre las comisiones que cobran PayPal y el banco al transferir el dinero, de modo que el precio de cada perfume se mantenga igual para todos nuestros clientes. Con transferencia o efectivo no se aplica este cargo.`,
   },
   {
+    question: "¿Dónde están ubicados?",
+    answer: `Estamos en ${locationLabel}. Búscanos en Google Maps como ${site.name}. También puedes escribirnos a ${site.email} o al WhatsApp ${site.whatsappDisplay}.`,
+  },
+  {
     question: "¿Cómo es la entrega?",
     answer: "Coordinamos la entrega contigo por WhatsApp según tu ubicación, para acordar el lugar y el horario que mejor te convengan.",
   },
@@ -46,6 +51,18 @@ const faqs = [
 export default function FaqPage() {
   return (
     <div className={`${container} max-w-3xl py-14`}>
+      {/* Las preguntas en formato FAQPage: Google y las IA pueden mostrarlas como respuestas directas. */}
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: faqs.map((faq) => ({
+            "@type": "Question",
+            name: faq.question,
+            acceptedAnswer: { "@type": "Answer", text: faq.answer },
+          })),
+        }}
+      />
       <h1 className="title-brand text-2xl leading-tight font-semibold sm:text-4xl">Preguntas frecuentes</h1>
       <p className="mt-3 text-muted">Si tu duda no está aquí, escríbenos y te respondemos.</p>
 
