@@ -27,6 +27,9 @@ public class PerfumeConfiguration : IEntityTypeConfiguration<Perfume>
         builder.Property(p => p.Format)
                .HasMaxLength(40);
 
+        builder.Property(p => p.InspiredBy)
+               .HasMaxLength(150);
+
         // La lista de acordes se guarda como JSON en una columna nvarchar(max).
         builder.PrimitiveCollection(p => p.Accords)
                .IsRequired();

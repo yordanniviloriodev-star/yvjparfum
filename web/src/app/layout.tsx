@@ -3,6 +3,8 @@ import "@fontsource-variable/space-grotesk";
 import "./globals.css";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
+import { AccountProvider } from "@/components/account/AccountProvider";
+import { AuthDialog, WelcomeDialog } from "@/components/account/AccountDialogs";
 import { CartProvider } from "@/components/CartProvider";
 import { FavoritesProvider } from "@/components/FavoritesProvider";
 import { Footer } from "@/components/Footer";
@@ -46,9 +48,14 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <body className="min-h-screen antialiased">
         <CartProvider>
           <FavoritesProvider>
-            <Header />
-            <main>{children}</main>
-            <Footer />
+            {/* La cuenta va dentro del carrito y los favoritos porque los guarda en la API. */}
+            <AccountProvider>
+              <Header />
+              <main>{children}</main>
+              <Footer />
+              <AuthDialog />
+              <WelcomeDialog />
+            </AccountProvider>
           </FavoritesProvider>
         </CartProvider>
       </body>

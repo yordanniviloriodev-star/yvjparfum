@@ -98,6 +98,8 @@ export default function AdminImportPage() {
               format: row.format,
               accords: row.accords,
               previousPrice: row.previousPrice,
+              offerEndsAt: null,
+              inspiredBy: null,
               isBestSeller: false,
               notes: [],
             });

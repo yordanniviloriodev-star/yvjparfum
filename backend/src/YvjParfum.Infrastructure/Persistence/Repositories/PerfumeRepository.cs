@@ -60,6 +60,21 @@ public class PerfumeRepository(AppDbContext context) : IPerfumeRepository
                 : perfumes.Where(p => p.Accords.Any(a => accords.Contains(a)));
         }
 
+        if (!string.IsNullOrWhiteSpace(query.Ids))
+        {
+            var ids = query.Ids
+                .Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
+                .Select(s => int.TryParse(s, out var id) ? id : 0)
+                .Where(id => id > 0)
+                .Take(100)
+                .ToList();
+
+            perfumes = perfumes.Where(p => ids.Contains(p.Id));
+        }
+
+        if (query.HasInspiration)
+            perfumes = perfumes.Where(p => p.InspiredBy != null);
+
         if (!string.IsNullOrWhiteSpace(query.Format))
         {
             var format = query.Format.Trim();
@@ -111,6 +126,26 @@ public class PerfumeRepository(AppDbContext context) : IPerfumeRepository
             .AsNoTracking()
             .Where(p => p.IsActive)
             .Select(p => p.Accords)
+            .ToListAsync();
+
+    public Task<int> CountExistingAsync(List<int> ids) =>
+        context.Perfumes.CountAsync(p => ids.Contains(p.Id));
+
+    public Task<List<int>> GetExistingIdsAsync(List<int> ids) =>
+        context.Perfumes
+            .Where(p => ids.Contains(p.Id))
+            .Select(p => p.Id)
+            .ToListAsync();
+
+    public Task<List<Perfume>> GetManyForUpdateAsync(List<int> ids) =>
+        context.Perfumes
+            .Where(p => ids.Contains(p.Id))
+            .ToListAsync();
+
+    // Ofertas cuya fecha de fin ya pasó.
+    public Task<List<Perfume>> GetExpiredOffersAsync(DateTime now) =>
+        context.Perfumes
+            .Where(p => p.OfferEndsAt != null && p.OfferEndsAt <= now)
             .ToListAsync();
 
     public Task<bool> ExistsAsync(string name, int brandId, int? sizeMl, int? excludeId = null) =>

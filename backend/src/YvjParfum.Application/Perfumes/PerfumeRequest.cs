@@ -52,7 +52,13 @@ public record PerfumeRequest(
     // Precio anterior (para ofertas). Debe ser mayor que el precio actual; null = sin oferta.
     decimal? PreviousPrice = null,
 
-    bool IsBestSeller = false);
+    bool IsBestSeller = false,
+
+    // Fin de la oferta (opcional). Al llegar la fecha, el perfume vuelve a su precio anterior.
+    DateTime? OfferEndsAt = null,
+
+    [StringLength(150, ErrorMessage = "\"Inspirado en\" no puede pasar de 150 caracteres.")]
+    string? InspiredBy = null);
 
 public record PerfumeNoteRequest(
     [Range(1, int.MaxValue, ErrorMessage = "Debes indicar la nota olfativa.")]

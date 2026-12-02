@@ -2,6 +2,8 @@ using Microsoft.Extensions.DependencyInjection;
 using YvjParfum.Application.Auth;
 using YvjParfum.Application.Brands;
 using YvjParfum.Application.Categories;
+using YvjParfum.Application.Coupons;
+using YvjParfum.Application.Customers;
 using YvjParfum.Application.FragranceNotes;
 using YvjParfum.Application.Perfumes;
 using YvjParfum.Application.StockAlerts;
@@ -18,6 +20,9 @@ public static class DependencyInjection
         services.AddScoped<PerfumeService>();
         services.AddScoped<StockAlertService>();
         services.AddScoped<AuthService>();
+        services.AddScoped<CustomerAuthService>();
+        services.AddScoped<CustomerService>();
+        services.AddScoped<CouponService>();
 
         return services;
     }

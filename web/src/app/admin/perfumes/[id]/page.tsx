@@ -7,6 +7,7 @@ import { useEffect, useState, type FormEvent } from "react";
 import { PerfumeImage } from "@/components/PerfumeImage";
 import { adminApi, toPerfumeInput, type PerfumeInput } from "@/lib/admin-api";
 import { ApiError } from "@/lib/api";
+import { fromLocalInput, toLocalInput } from "@/lib/dates";
 import { availabilityLabel, FORMATS, genderLabel, noteLevelLabel } from "@/lib/format";
 import type { Availability, Gender, NamedItem, NoteLevel } from "@/lib/types";
 import { buttonOutline, buttonPrimary, input, label } from "@/lib/ui";
@@ -25,6 +26,8 @@ const emptyPerfume: PerfumeInput = {
   isFeatured: false,
   isBestSeller: false,
   previousPrice: null,
+  offerEndsAt: null,
+  inspiredBy: null,
   format: null,
   accords: [],
   notes: [],
@@ -208,6 +211,29 @@ export default function PerfumeEditorPage() {
               value={form.previousPrice ?? ""}
               onChange={(e) => update("previousPrice", e.target.value ? Number(e.target.value) : null)}
               placeholder="Vacío = sin oferta"
+              className={input}
+            />
+          </label>
+
+          {form.previousPrice !== null && (
+            <label>
+              <span className={label}>La oferta termina (opcional)</span>
+              <input
+                type="datetime-local"
+                value={toLocalInput(form.offerEndsAt)}
+                onChange={(e) => update("offerEndsAt", fromLocalInput(e.target.value))}
+                className={input}
+              />
+            </label>
+          )}
+
+          <label>
+            <span className={label}>Inspirado en (huelen parecido)</span>
+            <input
+              value={form.inspiredBy ?? ""}
+              onChange={(e) => update("inspiredBy", e.target.value || null)}
+              placeholder="Ej.: Creed Aventus"
+              maxLength={150}
               className={input}
             />
           </label>

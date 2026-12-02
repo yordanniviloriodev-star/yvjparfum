@@ -25,6 +25,13 @@ public class Perfume : BaseEntity
     // Vacío (null) = el perfume no está en oferta.
     public decimal? PreviousPrice { get; set; }
 
+    // Fecha en que termina la oferta. Al pasar esa fecha, la API devuelve el perfume a su precio anterior.
+    // Null = la oferta no vence sola (o no hay oferta).
+    public DateTime? OfferEndsAt { get; set; }
+
+    // Perfume famoso al que se parece, por ejemplo "Creed Aventus". Se usa en "Huelen parecido".
+    public string? InspiredBy { get; set; }
+
     // Presentación especial: "Set de regalo", "Body Mist", "Tester", "Mini"... Vacío = frasco normal.
     public string? Format { get; set; }
 

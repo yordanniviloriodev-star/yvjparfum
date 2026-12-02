@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using YvjParfum.Application.Auth;
 using YvjParfum.Application.StockAlerts;
 
 namespace YvjParfum.Api.Controllers;
@@ -17,12 +18,12 @@ public class StockAlertsController(StockAlertService stockAlertService) : Contro
         return Ok(new { message = "¡Listo! Te avisaremos por WhatsApp cuando esté disponible." });
     }
 
-    [Authorize]
+    [Authorize(Roles = Roles.Admin)]
     [HttpGet]
     public async Task<ActionResult<List<StockAlertDto>>> GetAll([FromQuery] bool pendingOnly = true) =>
         Ok(await stockAlertService.GetAllAsync(pendingOnly));
 
-    [Authorize]
+    [Authorize(Roles = Roles.Admin)]
     [HttpPost("{id:int}/notified")]
     public async Task<IActionResult> MarkNotified(int id)
     {

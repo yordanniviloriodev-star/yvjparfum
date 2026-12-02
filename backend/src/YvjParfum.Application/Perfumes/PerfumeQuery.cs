@@ -27,6 +27,12 @@ public class PerfumeQuery
     // devuelve los perfumes que tengan AL MENOS uno de ellos.
     public string? Accord { get; init; }
 
+    // Perfumes concretos por id: ?ids=12,40,7 (para favoritos, carrito y comparador).
+    public string? Ids { get; init; }
+
+    // ?hasInspiration=true → solo los que tienen "Inspirado en" (sección "Huelen parecido").
+    public bool HasInspiration { get; init; }
+
     // Filtra por presentación, por ejemplo: ?format=Set de regalo
     public string? Format { get; init; }
     public PerfumeSort SortBy { get; init; } = PerfumeSort.Name;

@@ -1,11 +1,14 @@
 "use client";
 
-import { Minus, Plus, Trash2 } from "lucide-react";
+import { Minus, Plus, Ticket, Trash2, Truck } from "lucide-react";
 import Link from "next/link";
 import { useState, type FormEvent } from "react";
+import { accountApi } from "@/lib/account-api";
 import { formatPrice } from "@/lib/format";
+import { calculateTotals, couponAppliesTo, couponLabel } from "@/lib/pricing";
 import { site, whatsappLink } from "@/lib/site";
 import { buttonPrimary, input, label } from "@/lib/ui";
+import { useAccount } from "./account/AccountProvider";
 import { useCart } from "./CartProvider";
 import { PerfumeImage } from "./PerfumeImage";
 
@@ -28,6 +31,8 @@ export function CartView() {
   const [location, setLocation] = useState("");
   const [payment, setPayment] = useState<PaymentId>("transfer");
   const [comments, setComments] = useState("");
+  const { customer, coupons, openAuth, refreshCoupons } = useAccount();
+  const [couponCode, setCouponCode] = useState<string | null>(null);
 
   if (!ready) return <p className="mt-8 text-muted">Cargando tu carrito…</p>;
 
@@ -41,7 +46,10 @@ export function CartView() {
   }
 
   const paypalFee = payment === "paypal" ? site.paypalFee : 0;
-  const total = subtotal + paypalFee;
+  // El cupón elegido (solo si sigue disponible en la cuenta).
+  const coupon = customer ? (coupons.find((c) => c.code === couponCode) ?? null) : null;
+  const totals = calculateTotals(items, coupon, paypalFee);
+  const freeProgress = Math.min(100, Math.round(((subtotal - totals.discount) / site.envio.gratisDesde) * 100));
   const selectedPayment = paymentMethods.find((m) => m.id === payment)!;
 
   // Arma el texto del pedido que se envía por WhatsApp.
@@ -54,10 +62,13 @@ export function CartView() {
       ),
       "",
       `Subtotal: ${formatPrice(subtotal)}`,
+      ...(coupon ? [`Cupón ${coupon.code} (${couponLabel(coupon).toLowerCase()}): -${formatPrice(totals.discount)}`] : []),
+      `Envío: ${totals.freeShipping ? "GRATIS" : formatPrice(totals.shipping)}`,
       ...(paypalFee > 0 ? [`Cargo por pago con tarjeta (PayPal): ${formatPrice(paypalFee)}`] : []),
-      `Total: ${formatPrice(total)}`,
+      `Total: ${formatPrice(totals.total)}`,
       "",
       `Nombre: ${name.trim()}`,
+      ...(customer?.phone ? [`Cuenta: ${customer.phone}`] : []),
       `Entrega en: ${location.trim()}`,
       `Forma de pago: ${selectedPayment.label}`,
       ...(comments.trim() ? [`Comentarios: ${comments.trim()}`] : []),
@@ -67,7 +78,14 @@ export function CartView() {
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    // WhatsApp se abre primero (si se espera a la API, el navegador puede bloquear la ventana).
     window.open(whatsappLink(buildMessage()), "_blank", "noopener,noreferrer");
+
+    // El cupón queda marcado como usado en la cuenta.
+    if (coupon) {
+      accountApi.redeemCoupon(coupon.code).then(refreshCoupons, () => {});
+      setCouponCode(null);
+    }
   }
 
   return (
@@ -139,12 +157,60 @@ export function CartView() {
           <textarea value={comments} onChange={(e) => setComments(e.target.value)} rows={2} className={input} />
         </label>
 
+        {/* ---------- Cupones ---------- */}
+        <fieldset>
+          <legend className={`${label} flex items-center gap-2`}><Ticket className="size-3.5" /> Cupón de descuento</legend>
+          {!customer ? (
+            <button type="button" onClick={() => openAuth("register")} className="w-full rounded-2xl border border-dashed border-accent p-3 text-left text-sm">
+              <span className="font-semibold text-accent">Crea tu cuenta y obtén 10 % de descuento</span>
+              <span className="block text-xs text-muted">O entra para usar los cupones de tu cuenta.</span>
+            </button>
+          ) : coupons.length === 0 ? (
+            <p className="text-xs text-muted">No tienes cupones disponibles por ahora.</p>
+          ) : (
+            <div className="space-y-2">
+              {[null, ...coupons].map((c) => {
+                const applies = !c || items.some((item) => couponAppliesTo(c, item.id));
+                return (
+                  <label key={c?.code ?? "none"} className={`flex gap-3 rounded-2xl border p-3 transition ${couponCode === (c?.code ?? null) ? "border-accent bg-background" : "border-border"} ${applies ? "cursor-pointer" : "opacity-50"}`}>
+                    <input type="radio" name="coupon" disabled={!applies} checked={couponCode === (c?.code ?? null)} onChange={() => setCouponCode(c?.code ?? null)} className="mt-1 accent-[var(--accent)]" />
+                    <span>
+                      <span className="block text-sm font-semibold">{c ? `${couponLabel(c)} · ${c.code}` : "Sin cupón"}</span>
+                      {c && <span className="block text-xs text-muted">{applies ? c.description : "No aplica a los perfumes de tu carrito."}</span>}
+                    </span>
+                  </label>
+                );
+              })}
+            </div>
+          )}
+        </fieldset>
+
+        {/* ---------- Envío ---------- */}
+        <div className="rounded-2xl bg-background p-3 text-xs">
+          <p className="flex items-center gap-2 font-semibold">
+            <Truck className="size-4 text-accent" />
+            {totals.freeShipping ? "¡Tu envío es GRATIS!" : `Envío a todo el país: ${formatPrice(site.envio.costo)}`}
+          </p>
+          {!totals.freeShipping && (
+            <>
+              <p className="mt-1 text-muted">Te faltan {formatPrice(totals.missingForFreeShipping)} para el envío gratis.</p>
+              <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-border" aria-hidden="true">
+                <div className="h-full rounded-full bg-accent transition-all" style={{ width: `${freeProgress}%` }} />
+              </div>
+            </>
+          )}
+        </div>
+
         <dl className="space-y-2 border-t border-border pt-4 text-sm">
           <div className="flex justify-between"><dt className="text-muted">Subtotal</dt><dd>{formatPrice(subtotal)}</dd></div>
+          {totals.discount > 0 && (
+            <div className="flex justify-between text-accent"><dt>Cupón {coupon?.code}</dt><dd>-{formatPrice(totals.discount)}</dd></div>
+          )}
+          <div className="flex justify-between"><dt className="text-muted">Envío</dt><dd>{totals.freeShipping ? "Gratis" : formatPrice(totals.shipping)}</dd></div>
           {paypalFee > 0 && (
             <div className="flex justify-between"><dt className="text-muted">Cargo por pago con PayPal</dt><dd>{formatPrice(paypalFee)}</dd></div>
           )}
-          <div className="flex justify-between text-lg font-bold"><dt>Total</dt><dd>{formatPrice(total)}</dd></div>
+          <div className="flex justify-between text-lg font-bold"><dt>Total</dt><dd>{formatPrice(totals.total)}</dd></div>
         </dl>
 
         <button type="submit" className={`${buttonPrimary} w-full`}>Enviar pedido por WhatsApp</button>

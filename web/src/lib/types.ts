@@ -28,6 +28,8 @@ export interface PerfumeListItem {
   accords: string[]; // ["Amaderado", "Ambarado", ...]
   previousPrice: number | null; // precio anterior si está en oferta
   isBestSeller: boolean; // "Favoritos de los clientes"
+  offerEndsAt: string | null; // fin de la oferta (fecha ISO) o null
+  inspiredBy: string | null; // "Inspirado en": perfume famoso al que se parece
 }
 
 export interface AccordCount {
@@ -75,4 +77,66 @@ export interface ProblemDetails {
   detail?: string;
   status?: number;
   errors?: Record<string, string[]>;
+}
+
+// ---------- Cuentas de clientes ----------
+
+export interface Customer {
+  id: number;
+  name: string;
+  phone: string | null;
+  email: string | null;
+  hasPassword: boolean;
+  hasGoogle: boolean;
+  createdAt: string;
+}
+
+export interface CustomerSession {
+  token: string;
+  expiresAt: string;
+  customer: Customer;
+  isNew: boolean;
+}
+
+export interface CartLine {
+  perfumeId: number;
+  quantity: number;
+}
+
+export interface Me {
+  customer: Customer;
+  favoritePerfumeIds: number[];
+  cart: CartLine[];
+}
+
+export type CouponKind = "Welcome" | "Gift";
+
+export interface Coupon {
+  id: number;
+  code: string;
+  description: string;
+  kind: CouponKind;
+  discountPercent: number;
+  freeShipping: boolean;
+  perfumeIds: number[]; // vacío = aplica a todo
+  expiresAt: string | null;
+}
+
+export interface CouponAdmin extends Coupon {
+  customerId: number;
+  customerName: string;
+  customerPhone: string | null;
+  createdAt: string;
+  usedAt: string | null;
+  isActive: boolean;
+}
+
+export interface CustomerAdmin {
+  id: number;
+  name: string;
+  phone: string | null;
+  email: string | null;
+  createdAt: string;
+  lastLoginAt: string | null;
+  favoritesCount: number;
 }

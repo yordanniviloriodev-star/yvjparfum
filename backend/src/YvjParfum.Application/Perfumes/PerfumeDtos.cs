@@ -1,3 +1,4 @@
+using System.ComponentModel.DataAnnotations;
 using YvjParfum.Domain.Enums;
 
 namespace YvjParfum.Application.Perfumes;
@@ -20,7 +21,9 @@ public record PerfumeListItemDto(
     string? Format,
     IReadOnlyList<string> Accords,
     decimal? PreviousPrice,
-    bool IsBestSeller);
+    bool IsBestSeller,
+    DateTime? OfferEndsAt,
+    string? InspiredBy);
 
 public record PerfumeNoteDto(int FragranceNoteId, string Name, NoteLevel Level);
 
@@ -44,7 +47,25 @@ public record PerfumeDetailDto(
     IReadOnlyList<string> Accords,
     decimal? PreviousPrice,
     bool IsBestSeller,
-    IReadOnlyList<PerfumeNoteDto> Notes);
+    IReadOnlyList<PerfumeNoteDto> Notes,
+    DateTime? OfferEndsAt,
+    string? InspiredBy);
+
+// Descuento masivo desde el panel: rebaja un % a varios perfumes a la vez, con fecha de fin opcional.
+public record BulkDiscountRequest(
+    [MinLength(1, ErrorMessage = "Elige al menos un perfume.")]
+    List<int> PerfumeIds,
+
+    [Range(1, 90, ErrorMessage = "El descuento debe estar entre 1 % y 90 %.")]
+    int Percent,
+
+    DateTime? EndsAt);
+
+public record BulkPerfumeIdsRequest(
+    [MinLength(1, ErrorMessage = "Elige al menos un perfume.")]
+    List<int> PerfumeIds);
+
+public record BulkResultDto(int Updated);
 
 // Un acorde y cuántos perfumes activos lo tienen (para los filtros del catálogo).
 public record AccordCountDto(string Name, int Count);

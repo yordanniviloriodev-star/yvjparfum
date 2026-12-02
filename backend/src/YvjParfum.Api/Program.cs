@@ -9,6 +9,7 @@ using YvjParfum.Api.Services;
 using YvjParfum.Application;
 using YvjParfum.Application.Auth;
 using YvjParfum.Application.Common.Interfaces;
+using YvjParfum.Application.Customers;
 using YvjParfum.Infrastructure;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -33,20 +34,33 @@ builder.Services.Configure<JwtOptions>(jwtSection);
 builder.Services.AddScoped<IPasswordHasher, AspNetPasswordHasher>();
 builder.Services.AddScoped<ITokenGenerator, JwtTokenGenerator>();
 builder.Services.AddScoped<IImageStorage, LocalImageStorage>();
+builder.Services.AddScoped<IGoogleTokenValidator, GoogleTokenValidator>();
+
+// Termina las ofertas vencidas automáticamente.
+builder.Services.AddHostedService<OfferExpirationService>();
 
 // Autenticación: la API acepta tokens JWT firmados con nuestra clave.
 builder.Services
     .AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
-    .AddJwtBearer(options => options.TokenValidationParameters = new TokenValidationParameters
+    .AddJwtBearer(options =>
     {
-        ValidateIssuer = true,
-        ValidIssuer = jwt.Issuer,
-        ValidateAudience = true,
-        ValidAudience = jwt.Audience,
-        ValidateIssuerSigningKey = true,
-        IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwt.Key)),
-        ValidateLifetime = true,
-        ClockSkew = TimeSpan.FromMinutes(1)
+        // Deja los nombres de los datos del token tal cual ("sub", "role") en vez de traducirlos a nombres largos.
+        options.MapInboundClaims = false;
+
+        options.TokenValidationParameters = new TokenValidationParameters
+        {
+            ValidateIssuer = true,
+            ValidIssuer = jwt.Issuer,
+            ValidateAudience = true,
+            ValidAudience = jwt.Audience,
+            ValidateIssuerSigningKey = true,
+            IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwt.Key)),
+            ValidateLifetime = true,
+            ClockSkew = TimeSpan.FromMinutes(1),
+            // Con esto, [Authorize(Roles = "Admin")] lee el rol desde "role".
+            RoleClaimType = "role",
+            NameClaimType = "sub"
+        };
     });
 
 builder.Services.AddAuthorization();

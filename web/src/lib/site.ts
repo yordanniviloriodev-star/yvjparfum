@@ -28,6 +28,12 @@ export const site = {
   googleReviewUrl: "",
   // Mostrar el mapa de Google en la página de Contacto (false = solo el botón "Ver en Google Maps").
   showMap: true,
+  // Envío a cualquier parte del país. Es gratis si el pedido llega a "gratisDesde"
+  // (después de descuentos) o si el cliente usa un cupón de envío gratis.
+  envio: {
+    costo: 300,
+    gratisDesde: 10000,
+  },
   // Cargo adicional al pagar con tarjeta de crédito por PayPal (comisiones de PayPal y del banco).
   paypalFee: 500,
 };

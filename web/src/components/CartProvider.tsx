@@ -21,6 +21,7 @@ interface CartContextValue {
   setQuantity: (id: number, quantity: number) => void;
   remove: (id: number) => void;
   clear: () => void;
+  replaceAll: (items: CartItem[]) => void;
 }
 
 const MAX_PER_ITEM = 10;
@@ -71,6 +72,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
         ),
       remove: (id) => setItems((current) => current.filter((i) => i.id !== id)),
       clear: () => setItems([]),
+      replaceAll: (next) => setItems(next),
     }),
     [items, ready],
   );

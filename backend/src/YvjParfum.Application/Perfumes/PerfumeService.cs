@@ -104,6 +104,68 @@ public class PerfumeService(
         return await GetByIdAsync(id);
     }
 
+    // ---------- Ofertas ----------
+
+    // Rebaja un % a varios perfumes. El precio original queda en PreviousPrice (se muestra tachado).
+    // Si el perfume ya estaba en oferta, el % se calcula sobre su precio original, no sobre el rebajado.
+    public async Task<BulkResultDto> ApplyDiscountAsync(BulkDiscountRequest request)
+    {
+        if (request.EndsAt is not null && request.EndsAt <= DateTime.UtcNow)
+            throw new BusinessRuleException("La fecha de fin de la oferta debe ser en el futuro.");
+
+        var items = await perfumes.GetManyForUpdateAsync(request.PerfumeIds.Distinct().ToList());
+
+        foreach (var perfume in items)
+        {
+            var original = perfume.PreviousPrice ?? perfume.Price;
+
+            // Redondeado a pesos completos: RD$ 4,275.50 → RD$ 4,276.
+            perfume.Price = Math.Round(original * (100 - request.Percent) / 100m, 0, MidpointRounding.AwayFromZero);
+            perfume.PreviousPrice = original;
+            perfume.OfferEndsAt = request.EndsAt;
+        }
+
+        await perfumes.SaveChangesAsync();
+
+        return new BulkResultDto(items.Count);
+    }
+
+    // Quita la oferta: el perfume vuelve a su precio original.
+    public async Task<BulkResultDto> RemoveDiscountAsync(BulkPerfumeIdsRequest request)
+    {
+        var items = await perfumes.GetManyForUpdateAsync(request.PerfumeIds.Distinct().ToList());
+
+        foreach (var perfume in items)
+            EndOffer(perfume);
+
+        await perfumes.SaveChangesAsync();
+
+        return new BulkResultDto(items.Count);
+    }
+
+    // Lo llama un proceso en segundo plano cada cierto tiempo: termina las ofertas vencidas.
+    public async Task<int> ExpireOffersAsync()
+    {
+        var expired = await perfumes.GetExpiredOffersAsync(DateTime.UtcNow);
+
+        foreach (var perfume in expired)
+            EndOffer(perfume);
+
+        if (expired.Count > 0)
+            await perfumes.SaveChangesAsync();
+
+        return expired.Count;
+    }
+
+    private static void EndOffer(Perfume perfume)
+    {
+        if (perfume.PreviousPrice is not null)
+            perfume.Price = perfume.PreviousPrice.Value;
+
+        perfume.PreviousPrice = null;
+        perfume.OfferEndsAt = null;
+    }
+
     // Borrado lógico (soft delete): el perfume se desactiva, no se borra,
     // para no perder el historial de ventas que lo mencione.
     public async Task DeleteAsync(int id)
@@ -150,6 +212,8 @@ public class PerfumeService(
         perfume.IsFeatured = request.IsFeatured;
         perfume.IsBestSeller = request.IsBestSeller;
         perfume.PreviousPrice = request.PreviousPrice;
+        perfume.OfferEndsAt = request.PreviousPrice is null ? null : request.OfferEndsAt;
+        perfume.InspiredBy = string.IsNullOrWhiteSpace(request.InspiredBy) ? null : request.InspiredBy.Trim();
         perfume.Format = string.IsNullOrWhiteSpace(request.Format) ? null : request.Format.Trim();
         perfume.Accords = NormalizeAccords(request.Accords);
 
@@ -210,7 +274,7 @@ public class PerfumeService(
     private static PerfumeListItemDto ToListItem(Perfume p) => new(
         p.Id, p.Name, p.BrandId, p.Brand.Name, p.CategoryId, p.Category.Name,
         p.Gender, p.SizeMl, p.Price, p.ImageUrl, p.IsActive, p.Availability, p.IsFeatured,
-        p.Format, p.Accords, p.PreviousPrice, p.IsBestSeller);
+        p.Format, p.Accords, p.PreviousPrice, p.IsBestSeller, p.OfferEndsAt, p.InspiredBy);
 
     private static PerfumeDetailDto ToDetail(Perfume p) => new(
         p.Id, p.Name, p.Description, p.BrandId, p.Brand.Name, p.CategoryId, p.Category.Name,
@@ -220,5 +284,6 @@ public class PerfumeService(
             .OrderBy(n => n.Level)
             .ThenBy(n => n.FragranceNote.Name)
             .Select(n => new PerfumeNoteDto(n.FragranceNoteId, n.FragranceNote.Name, n.Level))
-            .ToList());
+            .ToList(),
+        p.OfferEndsAt, p.InspiredBy);
 }

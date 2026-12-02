@@ -1,10 +1,11 @@
 "use client";
 
-import { Heart, Menu, ShoppingBag, X } from "lucide-react";
+import { Heart, Menu, ShoppingBag, UserRound, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { container } from "@/lib/ui";
+import { useAccount } from "./account/AccountProvider";
 import { useCart } from "./CartProvider";
 import { useFavorites } from "./FavoritesProvider";
 import { Logo } from "./Logo";
@@ -13,7 +14,7 @@ import { ThemeToggle } from "./ThemeToggle";
 const links = [
   { href: "/", label: "Inicio" },
   { href: "/catalogo", label: "Catálogo" },
-  { href: "/proximamente", label: "Próximamente" },
+  { href: "/descubre", label: "Descubre" },
   { href: "/como-comprar", label: "Cómo comprar" },
   { href: "/sobre", label: "Nosotros" },
   { href: "/preguntas-frecuentes", label: "Preguntas" },
@@ -24,6 +25,7 @@ export function Header() {
   const pathname = usePathname();
   const { count, ready } = useCart();
   const favorites = useFavorites();
+  const { customer } = useAccount();
   const [open, setOpen] = useState(false);
 
   const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
@@ -50,6 +52,16 @@ export function Header() {
         <div className="flex items-center gap-1.5 sm:gap-2">
           {/* En celulares el botón de tema va dentro del menú para que quepa todo */}
           <span className="hidden sm:block"><ThemeToggle /></span>
+
+          {/* Mi cuenta: muestra la inicial del cliente cuando tiene la sesión iniciada. */}
+          <Link
+            href="/cuenta"
+            aria-label={customer ? `Mi cuenta, ${customer.name}` : "Entrar o crear cuenta"}
+            className={`grid size-10 place-items-center rounded-full border transition hover:border-accent hover:text-accent ${customer ? "border-accent bg-accent/10 font-display text-sm font-bold text-accent" : "border-border"}`}
+            onClick={() => setOpen(false)}
+          >
+            {customer ? customer.name.trim().charAt(0).toUpperCase() : <UserRound className="size-5" />}
+          </Link>
 
           <Link
             href="/favoritos"

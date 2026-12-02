@@ -9,6 +9,8 @@ import type {
   PerfumeDetail,
   PerfumeListItem,
   StockAlert,
+  CouponAdmin,
+  CustomerAdmin,
 } from "./types";
 
 // La sesión del administrador se guarda en el navegador.
@@ -79,6 +81,8 @@ export interface PerfumeInput {
   accords: string[];
   previousPrice: number | null;
   isBestSeller: boolean;
+  offerEndsAt: string | null;
+  inspiredBy: string | null;
   notes: { fragranceNoteId: number; level: NoteLevel }[];
 }
 
@@ -99,6 +103,8 @@ export function toPerfumeInput(p: PerfumeDetail): PerfumeInput {
     accords: p.accords,
     previousPrice: p.previousPrice,
     isBestSeller: p.isBestSeller,
+    offerEndsAt: p.offerEndsAt,
+    inspiredBy: p.inspiredBy,
     notes: p.notes.map((n) => ({ fragranceNoteId: n.fragranceNoteId, level: n.level })),
   };
 }
@@ -140,4 +146,29 @@ export const adminApi = {
   stockAlerts: () => adminRequest<StockAlert[]>("/api/stock-alerts?pendingOnly=true"),
 
   markNotified: (id: number) => adminRequest<void>(`/api/stock-alerts/${id}/notified`, { method: "POST" }),
+
+  // ---------- Ofertas ----------
+  applyDiscount: (perfumeIds: number[], percent: number, endsAt: string | null) =>
+    adminRequest<{ updated: number }>("/api/perfumes/discounts", { method: "POST", ...json({ perfumeIds, percent, endsAt }) }),
+
+  removeDiscount: (perfumeIds: number[]) =>
+    adminRequest<{ updated: number }>("/api/perfumes/discounts/remove", { method: "POST", ...json({ perfumeIds }) }),
+
+  // ---------- Clientes y cupones ----------
+  customers: (search = "", page = 1) =>
+    adminRequest<PagedResult<CustomerAdmin>>(`/api/customers?${new URLSearchParams({ search, page: String(page), pageSize: "50" })}`),
+
+  coupons: () => adminRequest<CouponAdmin[]>("/api/coupons"),
+
+  createCoupons: (input: {
+    description: string;
+    discountPercent: number;
+    freeShipping: boolean;
+    perfumeIds: number[];
+    customerIds: number[];
+    allCustomers: boolean;
+    expiresAt: string | null;
+  }) => adminRequest<{ created: number; coupons: CouponAdmin[] }>("/api/coupons", { method: "POST", ...json(input) }),
+
+  deactivateCoupon: (id: number) => adminRequest<void>(`/api/coupons/${id}`, { method: "DELETE" }),
 };
