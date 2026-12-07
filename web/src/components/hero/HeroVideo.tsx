@@ -3,26 +3,19 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import type { HeroClip } from "@/lib/hero-videos";
 
-// Recuerda (mientras la pestaña esté abierta) cuál video fue el último que se vio.
-const LAST_CLIP_KEY = "yvj_hero_last_clip";
+// Recuerda cuál video fue el último que se vio. Es una variable en memoria (no sessionStorage):
+// sobrevive al moverse entre páginas de la web, pero se borra al abrir o recargar la página,
+// así cada visita nueva empieza siempre con hero-1.
+let lastClip: number | null = null;
 
-function readLast(): number | null {
-  try {
-    const value = sessionStorage.getItem(LAST_CLIP_KEY);
-    return value === null ? null : Number(value);
-  } catch {
-    return null;
-  }
-}
+const readLast = () => lastClip;
 
 function saveLast(index: number) {
-  try {
-    sessionStorage.setItem(LAST_CLIP_KEY, String(index));
-  } catch {}
+  lastClip = index;
 }
 
 // Video de fondo de la portada, con tres reglas:
-// 1) La primera vez que alguien entra, empieza con el primero (hero-1).
+// 1) Al abrir o recargar la página, empieza siempre con el primero (hero-1).
 // 2) Cada vez que vuelve a la portada desde otra página, sale el siguiente video.
 // 3) Si baja (el video deja de verse) y luego sube otra vez, también cambia al siguiente.
 // Funciona con cualquier cantidad de videos: la lista llega desde el servidor (public/videos).
@@ -30,6 +23,8 @@ export function HeroVideo({ clips }: { clips: HeroClip[] }) {
   const wrapperRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const wasHidden = useRef(false);
+  // En modo desarrollo React ejecuta los efectos dos veces al montar; esto evita saltarse hero-1.
+  const started = useRef(false);
   const [index, setIndex] = useState<number | null>(null); // null = todavía no elegimos
   const [failed, setFailed] = useState<number[]>([]);
   const [reducedMotion, setReducedMotion] = useState(false);
@@ -62,7 +57,8 @@ export function HeroVideo({ clips }: { clips: HeroClip[] }) {
   // Al llegar a la portada: el primero si es la primera visita, si no el siguiente al último visto.
   useEffect(() => {
     setReducedMotion(window.matchMedia("(prefers-reduced-motion: reduce)").matches);
-    if (total === 0) return;
+    if (total === 0 || started.current) return;
+    started.current = true;
     const last = readLast();
     const start = last === null ? 0 : (last + 1) % total;
     saveLast(start);
