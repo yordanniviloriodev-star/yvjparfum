@@ -20,6 +20,11 @@ public class PerfumeService(
 {
     public async Task<PagedResult<PerfumeListItemDto>> GetPagedAsync(PerfumeQuery query)
     {
+        // Las ofertas vencidas se terminan aquí mismo, al consultar: así el precio siempre es el correcto
+        // aunque el trabajo en segundo plano corra pocas veces (en la nube corre cada 6 horas para que
+        // la base de datos gratis pueda "dormirse" cuando nadie visita la tienda).
+        await ExpireOffersAsync();
+
         var (items, totalCount) = await perfumes.GetPagedAsync(query);
 
         return new PagedResult<PerfumeListItemDto>(
@@ -45,6 +50,8 @@ public class PerfumeService(
 
     public async Task<PerfumeDetailDto> GetByIdAsync(int id)
     {
+        await ExpireOffersAsync();
+
         var perfume = await perfumes.GetDetailAsync(id)
             ?? throw new NotFoundException("El perfume", id);
 

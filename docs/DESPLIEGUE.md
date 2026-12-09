@@ -16,12 +16,12 @@
 | Pieza | Servicio | Costo aproximado |
 | --- | --- | --- |
 | Servidor para la web **y** la API | 1 plan de App Service **Basic B1 (Linux)**: las dos apps comparten el mismo plan | ~US$13/mes |
-| Base de datos | Azure SQL Database **Basic** (2 GB, copias de seguridad automáticas de 7 días) | ~US$5/mes |
+| Base de datos | Azure SQL Database con la **oferta gratis** (100 000 segundos de vCore y 32 GB al mes) | $0 |
 | Fotos y videos | Azure Blob Storage (Standard LRS) | ~US$1–2/mes |
 | Monitoreo de errores | Application Insights (5 GB/mes gratis) | $0 |
 | Dominio `yvjparfum.com` | Cloudflare Registrar (precio de costo, sin recargos al renovar) | ~US$10.50/año |
 | Certificados HTTPS | Certificados administrados de App Service | $0 |
-| **Total** | | **~US$20/mes** |
+| **Total** | | **~US$15/mes** |
 
 > Los precios son de lista de diciembre 2026 (región East US 2) y pueden cambiar. El tráfico de salida
 > de Azure incluye 100 GB/mes gratis; después cuesta unos centavos por GB.
@@ -49,17 +49,26 @@ Ambos cambios se hacen con un clic, sin reinstalar nada.
 Portal de Azure → **Resource groups** → *Create* → nombre `yvjparfum-prod`, región **East US 2**
 (la más cercana a República Dominicana con buenos precios). Todo lo demás se crea dentro de este grupo.
 
-## Paso 3 — Base de datos (Azure SQL)
+## Paso 3 — Base de datos (Azure SQL, oferta gratis)
 
 1. **Azure SQL** → *Create* → **SQL database**.
-2. Grupo `yvjparfum-prod`, base `yvjparfum`.
-3. Servidor: *Create new* → `yvjparfum-sql` (debe ser único), East US 2, **SQL authentication**,
+2. Arriba aparece el cartel **"Want to try Azure SQL Database for free?"** → pulsa **Apply offer**.
+3. Grupo `yvjparfum-prod`, base `yvjparfum`.
+4. Servidor: *Create new* → `yvjparfum-sql` (debe ser único), East US 2, **Use SQL authentication**,
    usuario `yvjadmin` y una contraseña fuerte (guárdala en un gestor de contraseñas).
-4. *Workload environment*: **Production**. *Compute + storage* → **Configure database** → **Basic** (5 DTU, 2 GB).
-5. *Backup storage redundancy*: **Locally-redundant**.
-6. *Networking*: **Public endpoint**, marca **Allow Azure services and resources to access this server**.
-   Si quieres conectarte desde tu PC con SSMS o Azure Data Studio, marca también **Add current client IP address**.
-7. *Review + create*. Luego: la base → **Connection strings → ADO.NET** → copia y reemplaza `{your_password}`.
+5. **Behavior when free limit reached** → **Auto-pause the database until next month**
+   (así nunca te cobra; si un mes se acaba lo gratis, la base se pausa hasta el mes siguiente y te enteras por la alerta).
+6. *Networking*: **Public endpoint**, **Allow Azure services and resources to access this server = Yes**.
+7. *Review + create*. Luego: la base → **Connection strings → ADO.NET** → copia, reemplaza `{your_password}`
+   y cambia `Connection Timeout=30` por `Connection Timeout=60` (la base gratis tarda unos segundos en "despertar").
+
+**Cómo funciona la oferta gratis:** la base se "duerme" sola tras 15 minutos sin visitas y despierta con la siguiente
+(esa primera visita tarda ~10–30 segundos). Solo gasta los segundos gratis mientras está despierta. Por eso la API,
+en la nube, revisa ofertas y pagos cada 6 horas (`BackgroundJobs__*` = 360), y no cada pocos minutos.
+
+**Vigílala:** la base → *Overview* → **Free amount remaining**. Si ves que se acaba antes de fin de mes (señal de que ya
+tienes bastantes visitas), crea una copia en el plan **Basic** (~US$5/mes, siempre despierta): la base → **Copy** →
+*Compute + storage* → **Basic**, y cambia la cadena de conexión de la API para que apunte a la copia.
 
 ## Paso 4 — Fotos y videos (Blob Storage)
 
@@ -99,6 +108,8 @@ Portal de Azure → **Resource groups** → *Create* → nombre `yvjparfum-prod`
      | `Email__Password` | una **contraseña de aplicación** de Google (cuenta de Google → Seguridad → Contraseñas de aplicaciones) |
      | `Email__To` | a qué correo te llegan los avisos |
      | `Email__PanelUrl` | `https://yvjparfum.com` |
+     | `BackgroundJobs__OfferCheckMinutes` | `360` (deja dormir la base gratis) |
+     | `BackgroundJobs__PaymentReminderMinutes` | `360` |
 
    - **Configuration → General settings**: **HTTPS Only = On**, **Always On = On**, **Minimum TLS 1.2**,
      **SCM Basic Auth Publishing Credentials = On** (para el perfil de publicación).

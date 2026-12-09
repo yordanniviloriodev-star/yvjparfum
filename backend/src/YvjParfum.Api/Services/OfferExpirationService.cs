@@ -4,9 +4,10 @@ namespace YvjParfum.Api.Services;
 
 // Trabajo en segundo plano: cada 15 minutos termina las ofertas cuya fecha de fin ya pasó,
 // devolviendo esos perfumes a su precio original. Así no tienes que quitarlas a mano.
-public class OfferExpirationService(IServiceScopeFactory scopes, ILogger<OfferExpirationService> logger) : BackgroundService
+// Cada cuánto: BackgroundJobs:OfferCheckMinutes (15 por defecto; en Azure con la base gratis, 360).
+public class OfferExpirationService(IServiceScopeFactory scopes, IConfiguration configuration, ILogger<OfferExpirationService> logger) : BackgroundService
 {
-    private static readonly TimeSpan Interval = TimeSpan.FromMinutes(15);
+    private TimeSpan Interval => TimeSpan.FromMinutes(Math.Max(1, configuration.GetValue("BackgroundJobs:OfferCheckMinutes", 15)));
 
     protected override async Task ExecuteAsync(CancellationToken stoppingToken)
     {

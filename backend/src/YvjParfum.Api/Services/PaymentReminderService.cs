@@ -4,9 +4,10 @@ namespace YvjParfum.Api.Services;
 
 // Trabajo en segundo plano: cada 30 minutos revisa si hay pagos sin confirmar desde hace más de 2 horas
 // y te envía un correo (como máximo uno al día por cada pedido o reserva).
-public class PaymentReminderService(IServiceScopeFactory scopes, ILogger<PaymentReminderService> logger) : BackgroundService
+// Cada cuánto: BackgroundJobs:PaymentReminderMinutes (30 por defecto; en Azure con la base gratis, 360).
+public class PaymentReminderService(IServiceScopeFactory scopes, IConfiguration configuration, ILogger<PaymentReminderService> logger) : BackgroundService
 {
-    private static readonly TimeSpan Interval = TimeSpan.FromMinutes(30);
+    private TimeSpan Interval => TimeSpan.FromMinutes(Math.Max(1, configuration.GetValue("BackgroundJobs:PaymentReminderMinutes", 30)));
 
     protected override async Task ExecuteAsync(CancellationToken stoppingToken)
     {

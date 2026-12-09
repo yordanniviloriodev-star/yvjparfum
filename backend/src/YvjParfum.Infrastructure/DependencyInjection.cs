@@ -21,8 +21,11 @@ public static class DependencyInjection
 {
     public static IServiceCollection AddInfrastructure(this IServiceCollection services, string connectionString)
     {
+        // EnableRetryOnFailure: si la base de datos de Azure está "dormida" (pausa automática) o hay un corte
+        // de red de unos segundos, EF Core reintenta la consulta en vez de mostrar un error al cliente.
         services.AddDbContext<AppDbContext>(options =>
-            options.UseSqlServer(connectionString));
+            options.UseSqlServer(connectionString, sql =>
+                sql.EnableRetryOnFailure(maxRetryCount: 6, maxRetryDelay: TimeSpan.FromSeconds(10), errorNumbersToAdd: null)));
 
         // Cada contrato de Application se conecta con quien lo cumple aquí, en Infrastructure.
         services.AddScoped<IBrandRepository, BrandRepository>();
