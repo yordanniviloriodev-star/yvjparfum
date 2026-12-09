@@ -1,0 +1,33 @@
+# Publica la API en Azure App Service cada vez que haces "git push" a main con cambios en backend/.
+# Configuración (una sola vez, en GitHub → Settings → Secrets and variables → Actions):
+#   - Secret   AZURE_WEBAPP_PUBLISH_PROFILE: el "perfil de publicación" que descargas del App Service.
+#   - Variable AZURE_WEBAPP_NAME: el nombre de tu App Service (por ejemplo yvjparfum-api).
+# Mientras no existan, el trabajo se salta solo (no falla).
+name: API → Azure
+
+on:
+  push:
+    branches: [main]
+    paths: ["backend/**", ".github/workflows/api.yml"]
+  workflow_dispatch: # también se puede correr a mano desde la pestaña Actions
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    if: ${{ vars.AZURE_WEBAPP_NAME != '' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+
+      - name: Compilar y publicar
+        run: dotnet publish backend/src/YvjParfum.Api/YvjParfum.Api.csproj -c Release -o ${{ runner.temp }}/api
+
+      - name: Subir a Azure App Service
+        uses: azure/webapps-deploy@v3
+        with:
+          app-name: ${{ vars.AZURE_WEBAPP_NAME }}
+          publish-profile: ${{ secrets.AZURE_WEBAPP_PUBLISH_PROFILE }}
+          package: ${{ runner.temp }}/api

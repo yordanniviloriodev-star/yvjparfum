@@ -34,7 +34,12 @@ builder.Services.AddInfrastructure(connectionString);
 builder.Services.Configure<JwtOptions>(jwtSection);
 builder.Services.AddScoped<IPasswordHasher, AspNetPasswordHasher>();
 builder.Services.AddScoped<ITokenGenerator, JwtTokenGenerator>();
-builder.Services.AddScoped<IImageStorage, LocalImageStorage>();
+// Fotos del panel: en la nube van a Azure Blob Storage (si configuraste Storage:AzureBlob:ConnectionString);
+// en tu PC se guardan en la carpeta wwwroot/uploads.
+if (!string.IsNullOrWhiteSpace(builder.Configuration["Storage:AzureBlob:ConnectionString"]))
+    builder.Services.AddScoped<IImageStorage, AzureBlobImageStorage>();
+else
+    builder.Services.AddScoped<IImageStorage, LocalImageStorage>();
 builder.Services.AddScoped<IGoogleTokenValidator, GoogleTokenValidator>();
 
 // Termina las ofertas vencidas automáticamente.
