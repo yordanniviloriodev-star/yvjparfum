@@ -1,123 +1,174 @@
-# Publicar YVJPARFUM en internet (gratis, con beneficios de estudiante)
+# Publicar YVJPARFUM a nivel profesional (Azure + Cloudflare)
 
-Mapa de dónde vive cada pieza:
+## Cómo queda armado
 
-| Pieza | Servicio | Costo |
+```
+ Cliente ──► yvjparfum.com ──────► Azure App Service "yvjparfum-web"  (Next.js)
+                                      │
+             api.yvjparfum.com ──► Azure App Service "yvjparfum-api"  (.NET 10)
+                                      │
+                                      ├──► Azure SQL Database "yvjparfum"     (datos)
+                                      └──► Azure Blob Storage                (fotos y videos)
+
+ Dominio y DNS: Cloudflare   ·   Monitoreo: Application Insights   ·   Publicación: GitHub Actions
+```
+
+| Pieza | Servicio | Costo aproximado |
 | --- | --- | --- |
-| Web (Next.js) | **AWS Amplify**, plan Basic | $0 (sin tarjeta si te registras con una cuenta social) |
-| API (.NET) | **Azure App Service**, plan F1 Free | $0 (o B1 usando el crédito de Azure for Students) |
-| Base de datos (SQL Server) | **Azure SQL Database**, oferta gratis | $0 para siempre (32 GB, se pausa sola cuando nadie la usa) |
-| Fotos del panel y videos | **Azure Blob Storage** | $0 el primer año (5 GB con Azure for Students) |
-| Dominio | **GitHub Student Developer Pack** (Name.com o Namecheap) | $0 el primer año (no incluye .com) |
-| Publicación automática | **GitHub Actions** | $0 |
+| Servidor para la web **y** la API | 1 plan de App Service **Basic B1 (Linux)**: las dos apps comparten el mismo plan | ~US$13/mes |
+| Base de datos | Azure SQL Database **Basic** (2 GB, copias de seguridad automáticas de 7 días) | ~US$5/mes |
+| Fotos y videos | Azure Blob Storage (Standard LRS) | ~US$1–2/mes |
+| Monitoreo de errores | Application Insights (5 GB/mes gratis) | $0 |
+| Dominio `yvjparfum.com` | Cloudflare Registrar (precio de costo, sin recargos al renovar) | ~US$10.50/año |
+| Certificados HTTPS | Certificados administrados de App Service | $0 |
+| **Total** | | **~US$20/mes** |
 
-> Los planes gratis son para desarrollo y pruebas. Cuando la tienda venda en serio, conviene pasar a
-> planes pagados (Amplify Pro, App Service B1, dominio .com).
+> Los precios son de lista de diciembre 2026 (región East US 2) y pueden cambiar. El tráfico de salida
+> de Azure incluye 100 GB/mes gratis; después cuesta unos centavos por GB.
+
+**Cuándo crecer:** si la web se pone lenta o tienes muchas visitas → plan **P0v3** (trae *staging slots* para probar
+antes de publicar y escala automática); si la base de datos se queda corta → **Standard S0** (~US$15/mes, 250 GB).
+Ambos cambios se hacen con un clic, sin reinstalar nada.
 
 ---
 
-## Paso 0 — Cuentas (una sola vez)
+## Paso 0 — Cuentas
 
-1. **GitHub Student Developer Pack**: https://education.github.com/pack → *Get your pack*.
-   Usa tu correo del ITLA y una foto de tu carnet o constancia de inscripción. La aprobación puede tardar unos días.
-2. **Azure for Students**: https://azure.microsoft.com/free/students → regístrate con tu correo del ITLA.
-   No pide tarjeta. Te da crédito y servicios gratis; cuando el crédito se acaba, los servicios se detienen (no te cobran).
-3. **AWS**: https://aws.amazon.com → crea la cuenta (con Google, sin tarjeta) y elige el **plan gratis**.
+1. **Azure** (https://azure.microsoft.com) → *Start free / Pay as you go*. Pide tarjeta.
+2. **Cloudflare** (https://dash.cloudflare.com/sign-up). Gratis.
+3. En Azure → **Cost Management → Budgets** → crea un presupuesto de **US$30/mes** con alerta a tu correo al 80 %.
+   Así nunca te llevas una sorpresa en la factura.
 
-## Paso 1 — Base de datos en Azure SQL (gratis)
+## Paso 1 — Comprar el dominio
 
-1. Portal de Azure → busca **Azure SQL** → *Create* → **SQL database**.
-2. Busca el cartel **"Apply offer"** (oferta gratis) y actívalo.
-3. Grupo de recursos: crea `yvjparfum`. Nombre de la base: `yvjparfum`.
-4. Servidor: *Create new* → nombre `yvjparfum-sql` (debe ser único), región **East US 2**,
-   autenticación **SQL authentication** con usuario `yvjadmin` y una contraseña fuerte (guárdala).
-5. Pestaña *Networking*: **Public endpoint** y marca **Allow Azure services and resources to access this server**.
-6. *Review + create*. Al terminar: la base → **Connection strings** → copia la de **ADO.NET**
-   y reemplaza `{your_password}` por tu contraseña.
+1. Cloudflare → **Domain Registration → Register Domains** → busca `yvjparfum.com` → compra (~US$10.50/año).
+2. Activa la **renovación automática**. El dominio queda con sus DNS ya en Cloudflare.
 
-## Paso 2 — Almacenamiento para fotos y videos (Blob Storage)
+## Paso 2 — Grupo de recursos
 
-1. Portal → **Storage accounts** → *Create*. Grupo `yvjparfum`, nombre `yvjparfumarchivos` (único, minúsculas),
-   región East US 2, rendimiento **Standard**, redundancia **LRS**.
-2. En *Advanced*, activa **Allow enabling anonymous access on individual containers**.
-3. Ya creada → **Containers** → *+ Container* → nombre `videos`, nivel de acceso **Blob (anonymous read access for blobs only)**.
-4. Entra a `videos` → *Upload* → sube los 40 archivos de `web/public/videos` (`hero-N.mp4` y `hero-N-movil.mp4`).
-5. **Access keys** → copia la **Connection string** (la usa la API para guardar las fotos que subas desde el panel).
-6. La dirección de los videos queda así: `https://yvjparfumarchivos.blob.core.windows.net/videos`.
+Portal de Azure → **Resource groups** → *Create* → nombre `yvjparfum-prod`, región **East US 2**
+(la más cercana a República Dominicana con buenos precios). Todo lo demás se crea dentro de este grupo.
 
-## Paso 3 — La API en Azure App Service
+## Paso 3 — Base de datos (Azure SQL)
 
-1. Portal → **App Services** → *Create* → **Web App**.
-   Grupo `yvjparfum`, nombre `yvjparfum-api` (será `https://yvjparfum-api.azurewebsites.net`),
-   **Publish: Code**, **Runtime: .NET 10**, **Linux**, región East US 2,
-   plan: **Free F1** (gratis; 60 minutos de CPU al día y se "duerme" si nadie la usa)
-   o **Basic B1** si quieres usar tu crédito de estudiante (siempre despierta).
-2. Ya creada → **Settings → Environment variables** → agrega:
+1. **Azure SQL** → *Create* → **SQL database**.
+2. Grupo `yvjparfum-prod`, base `yvjparfum`.
+3. Servidor: *Create new* → `yvjparfum-sql` (debe ser único), East US 2, **SQL authentication**,
+   usuario `yvjadmin` y una contraseña fuerte (guárdala en un gestor de contraseñas).
+4. *Workload environment*: **Production**. *Compute + storage* → **Configure database** → **Basic** (5 DTU, 2 GB).
+5. *Backup storage redundancy*: **Locally-redundant**.
+6. *Networking*: **Public endpoint**, marca **Allow Azure services and resources to access this server**.
+   Si quieres conectarte desde tu PC con SSMS o Azure Data Studio, marca también **Add current client IP address**.
+7. *Review + create*. Luego: la base → **Connection strings → ADO.NET** → copia y reemplaza `{your_password}`.
 
-   | Nombre | Valor |
-   | --- | --- |
-   | `ConnectionStrings__DefaultConnection` | la cadena del Paso 1 |
-   | `Jwt__Key` | una clave larga y secreta (en Git Bash: `openssl rand -base64 48`) |
-   | `Admin__Email` | tu correo de administrador |
-   | `Admin__Password` | tu contraseña del panel |
-   | `Cors__AllowedOrigins__0` | la dirección de la web (Paso 4), por ejemplo `https://main.xxxx.amplifyapp.com` |
-   | `Cors__AllowedOrigins__1` | tu dominio, por ejemplo `https://yvjparfum.app` (cuando lo tengas) |
-   | `Storage__AzureBlob__ConnectionString` | la cadena del Paso 2 |
-   | `Google__ClientId` | (opcional) el ID de Google |
+## Paso 4 — Fotos y videos (Blob Storage)
 
-3. **Settings → Configuration → General settings**: activa **HTTPS Only**. En *Health check* pon la ruta `/health`.
-4. **Settings → Configuration → General settings** → activa **SCM Basic Auth Publishing Credentials** (sin esto el botón del paso siguiente sale gris).
-   Luego **Overview → Download publish profile** (descarga un archivo `.PublishSettings`).
-5. En GitHub, en tu repositorio → **Settings → Secrets and variables → Actions**:
-   - *Secrets* → **New repository secret** → nombre `AZURE_WEBAPP_PUBLISH_PROFILE`, valor: todo el contenido del archivo descargado.
-   - *Variables* → **New repository variable** → nombre `AZURE_WEBAPP_NAME`, valor `yvjparfum-api`.
-6. Pestaña **Actions** → *API → Azure* → **Run workflow**. Al terminar (verde), abre:
-   - `https://yvjparfum-api.azurewebsites.net/health` → debe decir `ok`.
-   - `https://yvjparfum-api.azurewebsites.net/api/perfumes` → el catálogo (la API crea las tablas y carga los perfumes sola la primera vez).
+1. **Storage accounts** → *Create* → grupo `yvjparfum-prod`, nombre `yvjparfumarchivos`, East US 2, **Standard**, **LRS**.
+2. *Advanced*: activa **Allow enabling anonymous access on individual containers**.
+3. Ya creada → **Containers**:
+   - `videos` con acceso **Blob (anonymous read access for blobs only)**.
+   - `fotos` con el mismo acceso (la API también lo crea sola si no existe).
+4. Entra a `videos` → *Upload* → sube los 40 archivos de `web/public/videos`.
+   Para cambiar videos después, sube los nuevos con el mismo nombre (o usa **Azure Storage Explorer**, más cómodo).
+5. **Access keys** → copia la **Connection string**.
+6. **Resource sharing (CORS)** → Blob service → agrega origen `https://yvjparfum.com`, método `GET`, encabezados `*`.
 
-Desde ahora, cada `git push` con cambios en `backend/` publica la API automáticamente.
+## Paso 5 — El servidor (plan de App Service) y las dos apps
 
-## Paso 4 — La web en AWS Amplify
+### 5.1 La API
 
-1. Consola de AWS → **Amplify** → *Create app* → **GitHub** → autoriza y elige `yvjparfum`, rama `main`.
-2. **Root directory**: `web` (es un monorepo).
-3. Variables de entorno:
+1. **App Services** → *Create* → **Web App**.
+2. Grupo `yvjparfum-prod`, nombre `yvjparfum-api`, **Code**, **.NET 10 (LTS)**, **Linux**, East US 2.
+3. *Pricing plan*: *Create new* → `yvjparfum-plan` → **Basic B1**.
+4. *Monitoring*: **Enable Application Insights → Yes** (crea uno nuevo `yvjparfum-insights`).
+5. *Create*. Ya creada:
+   - **Settings → Environment variables** → *App settings*:
 
-   | Nombre | Valor |
-   | --- | --- |
-   | `NEXT_PUBLIC_API_URL` | `https://yvjparfum-api.azurewebsites.net` |
-   | `NEXT_PUBLIC_SITE_URL` | la dirección de Amplify (luego tu dominio) |
-   | `NEXT_PUBLIC_VIDEOS_URL` | `https://yvjparfumarchivos.blob.core.windows.net/videos` |
-   | `NEXT_PUBLIC_GOOGLE_CLIENT_ID` | (opcional) |
+     | Nombre | Valor |
+     | --- | --- |
+     | `ConnectionStrings__DefaultConnection` | la cadena del Paso 3 |
+     | `Jwt__Key` | clave larga y secreta (Git Bash: `openssl rand -base64 48`) |
+     | `Admin__Email` | tu correo de administrador |
+     | `Admin__Password` | contraseña fuerte del panel |
+     | `Cors__AllowedOrigins__0` | `https://yvjparfum.com` |
+     | `Cors__AllowedOrigins__1` | `https://www.yvjparfum.com` |
+     | `Storage__AzureBlob__ConnectionString` | la cadena del Paso 4 |
+     | `Google__ClientId` | (opcional) el ID de Google |
 
-4. *Create and deploy*. Al terminar te da la dirección pública (`https://...amplifyapp.com`).
-5. Vuelve al Paso 3 y pon esa dirección en `Cors__AllowedOrigins__0`.
+   - **Configuration → General settings**: **HTTPS Only = On**, **Always On = On**, **Minimum TLS 1.2**,
+     **SCM Basic Auth Publishing Credentials = On** (para el perfil de publicación).
+   - **Monitoring → Health check** → ruta `/health`.
+   - **Overview → Download publish profile**.
 
-Desde ahora, cada `git push` a `main` vuelve a publicar la web sola.
+### 5.2 La web
 
-> **Si Amplify da error al compilar** (por ejemplo, si todavía no soporta Next.js 16), usa **Vercel** (https://vercel.com, plan Hobby, gratis):
-> *Add New → Project* → importa el repositorio → *Root Directory* `web` → las mismas variables → *Deploy*.
-> El plan Hobby es para uso no comercial: sirve mientras estás en desarrollo; cuando empieces a vender, pasa a Vercel Pro o vuelve a Amplify.
+1. **App Services** → *Create* → **Web App** → nombre `yvjparfum-web`, **Code**, **Node 22 LTS**, **Linux**,
+   East US 2, plan **`yvjparfum-plan`** (el mismo de la API: no pagas otro servidor).
+2. Application Insights: usa el mismo `yvjparfum-insights`.
+3. Ya creada:
+   - **Configuration → General settings**: **Startup Command** = `node server.js`; **HTTPS Only**, **Always On**, TLS 1.2,
+     **SCM Basic Auth Publishing Credentials = On**.
+   - **Environment variables**: `HOSTNAME` = `0.0.0.0` y `SCM_DO_BUILD_DURING_DEPLOYMENT` = `false`
+     (la web ya llega compilada desde GitHub).
+   - **Health check** → ruta `/`.
+   - **Overview → Download publish profile**.
 
-## Paso 5 — Tu dominio
+## Paso 6 — Publicación automática con GitHub Actions
 
-1. Con el Student Pack, reclama el dominio gratis:
-   - **Name.com**: muchas terminaciones (`.app`, `.dev`, `.studio`, `.live`…). Ejemplo: `yvjparfum.app`.
-   - **Namecheap**: `.me` → `yvjparfum.me`.
-   (El `.com` no es gratis: cuesta unos US$10–15 al año cuando decidas comprarlo.)
-2. Amplify → tu app → **Custom domains** → agrega `yvjparfum.app` y también `www.yvjparfum.app`.
-3. Amplify te muestra unos registros DNS (CNAME y de verificación). Cópialos en el panel DNS de tu registrador.
-4. Espera la verificación (minutos u horas). El HTTPS (candado) lo pone Amplify gratis.
-5. Actualiza `NEXT_PUBLIC_SITE_URL` (Amplify) y `Cors__AllowedOrigins__1` (Azure) con el dominio.
+En GitHub → tu repositorio → **Settings → Secrets and variables → Actions**:
 
-## Paso 6 — Después de publicar
+**Secrets** (información secreta):
 
-- **Google Search Console** (https://search.google.com/search-console): agrega el dominio y envía `https://tu-dominio/sitemap.xml`.
-- **Perfil de Empresa en Google**: pon el enlace de la web.
-- **Inicio con Google**: en Google Cloud agrega tu dominio en *Orígenes autorizados de JavaScript*.
-- Revisa el uso del mes en Amplify (Basic se pausa si pasas de 100 GB de transferencia) y el crédito en Azure.
+| Nombre | Valor |
+| --- | --- |
+| `AZURE_WEBAPP_PUBLISH_PROFILE` | contenido completo del perfil de la **API** |
+| `AZURE_WEB_PUBLISH_PROFILE` | contenido completo del perfil de la **web** |
 
-## Cómo actualizar la web publicada
+**Variables**:
+
+| Nombre | Valor |
+| --- | --- |
+| `AZURE_WEBAPP_NAME` | `yvjparfum-api` |
+| `AZURE_WEB_NAME` | `yvjparfum-web` |
+| `NEXT_PUBLIC_API_URL` | `https://api.yvjparfum.com` |
+| `NEXT_PUBLIC_SITE_URL` | `https://yvjparfum.com` |
+| `NEXT_PUBLIC_VIDEOS_URL` | `https://yvjparfumarchivos.blob.core.windows.net/videos` |
+| `NEXT_PUBLIC_GOOGLE_CLIENT_ID` | (opcional) |
+
+Luego pestaña **Actions** → corre **API → Azure** y después **Web → Azure** (*Run workflow*). Cuando ambos salgan en verde:
+
+- `https://yvjparfum-api.azurewebsites.net/health` → `ok` (la primera vez la API crea las tablas y carga el catálogo).
+- `https://yvjparfum-web.azurewebsites.net` → la tienda (aún sin dominio).
+
+> Mientras no conectes el dominio (Paso 7), pon temporalmente `NEXT_PUBLIC_API_URL` con la dirección
+> `azurewebsites.net` de la API y agrega la de la web en `Cors__AllowedOrigins__2`, para probar.
+
+## Paso 7 — Conectar el dominio
+
+Para cada app: App Service → **Settings → Custom domains → + Add custom domain** →
+*Domain provider: All other domain services* → *TLS/SSL: App Service Managed Certificate*.
+Azure te muestra los registros que debes crear. En Cloudflare → `yvjparfum.com` → **DNS → Records**, créalos
+con la **nube gris (DNS only)**, así Azure puede emitir y renovar los certificados él mismo:
+
+| App | Dominio | Registros en Cloudflare |
+| --- | --- | --- |
+| `yvjparfum-web` | `yvjparfum.com` | `A` `@` → la IP que muestra Azure · `TXT` `asuid` → el código de verificación |
+| `yvjparfum-web` | `www.yvjparfum.com` | `CNAME` `www` → `yvjparfum-web.azurewebsites.net` · `TXT` `asuid.www` → código |
+| `yvjparfum-api` | `api.yvjparfum.com` | `CNAME` `api` → `yvjparfum-api.azurewebsites.net` · `TXT` `asuid.api` → código |
+
+Pulsa **Validate → Add**. En unos minutos cada dominio queda con candado (HTTPS gratis, se renueva solo).
+Al terminar, vuelve a correr **Web → Azure** si cambiaste alguna variable.
+
+## Paso 8 — Después de publicar
+
+- **Google Search Console**: agrega `yvjparfum.com` (verificación por DNS en Cloudflare) y envía `https://yvjparfum.com/sitemap.xml`.
+- **Perfil de Empresa en Google**: pon `https://yvjparfum.com` como sitio web.
+- **Inicio con Google** (si lo usas): Google Cloud → *Credentials* → agrega `https://yvjparfum.com` en *Authorized JavaScript origins*.
+- **Correo con tu dominio** (opcional): `ventas@yvjparfum.com` con Zoho Mail (plan gratis) o Google Workspace; Cloudflare *Email Routing* reenvía gratis a tu Gmail.
+- **Application Insights → Failures**: ahí ves los errores reales de los clientes.
+- **Azure SQL → Backups**: restaura la base a cualquier minuto de los últimos 7 días si algo sale mal.
+
+## Cómo publicar cambios desde ahora
 
 ```bash
 git add .
@@ -125,4 +176,4 @@ git commit -m "lo que cambiaste"
 git push
 ```
 
-GitHub Actions publica la API y Amplify publica la web. En unos minutos está en línea.
+Si cambiaste algo en `backend/`, se publica la API; si cambiaste algo en `web/`, se publica la web. En 3–6 minutos está en línea.

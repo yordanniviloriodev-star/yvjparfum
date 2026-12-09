@@ -1,0 +1,53 @@
+# Publica la web (Next.js) en Azure App Service cada vez que haces "git push" a main con cambios en web/.
+# Configuración (una sola vez, en GitHub → Settings → Secrets and variables → Actions):
+#   - Secret   AZURE_WEB_PUBLISH_PROFILE: el "perfil de publicación" del App Service de la web.
+#   - Variable AZURE_WEB_NAME: el nombre del App Service de la web (por ejemplo yvjparfum-web).
+#   - Variables NEXT_PUBLIC_API_URL, NEXT_PUBLIC_SITE_URL, NEXT_PUBLIC_VIDEOS_URL y NEXT_PUBLIC_GOOGLE_CLIENT_ID.
+#     Van aquí (y no en Azure) porque Next.js las "pega" dentro del código al compilar.
+# Mientras no existan, el trabajo se salta solo (no falla).
+name: Web → Azure
+
+on:
+  push:
+    branches: [main]
+    paths: ["web/**", ".github/workflows/web.yml"]
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    if: ${{ vars.AZURE_WEB_NAME != '' }}
+    defaults:
+      run:
+        working-directory: web
+    env:
+      NEXT_PUBLIC_API_URL: ${{ vars.NEXT_PUBLIC_API_URL }}
+      NEXT_PUBLIC_SITE_URL: ${{ vars.NEXT_PUBLIC_SITE_URL }}
+      NEXT_PUBLIC_VIDEOS_URL: ${{ vars.NEXT_PUBLIC_VIDEOS_URL }}
+      NEXT_PUBLIC_GOOGLE_CLIENT_ID: ${{ vars.NEXT_PUBLIC_GOOGLE_CLIENT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+
+      - name: Instalar y compilar
+        run: |
+          npm ci
+          npm run build
+
+      # La carpeta standalone no trae las imágenes de public/ ni los archivos de .next/static: se copian.
+      - name: Armar el paquete
+        run: |
+          cp -r public .next/standalone/public
+          cp -r .next/static .next/standalone/.next/static
+
+      - name: Subir a Azure App Service
+        uses: azure/webapps-deploy@v3
+        with:
+          app-name: ${{ vars.AZURE_WEB_NAME }}
+          publish-profile: ${{ secrets.AZURE_WEB_PUBLISH_PROFILE }}
+          package: web/.next/standalone
