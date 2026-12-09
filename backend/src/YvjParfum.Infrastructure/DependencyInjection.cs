@@ -6,6 +6,7 @@ using YvjParfum.Application.Categories;
 using YvjParfum.Application.Coupons;
 using YvjParfum.Application.Customers;
 using YvjParfum.Application.FragranceNotes;
+using YvjParfum.Application.Orders;
 using YvjParfum.Application.Perfumes;
 using YvjParfum.Application.Reservations;
 using YvjParfum.Application.StockAlerts;
@@ -33,6 +34,7 @@ public static class DependencyInjection
         services.AddScoped<ICustomerRepository, CustomerRepository>();
         services.AddScoped<ICouponRepository, CouponRepository>();
         services.AddScoped<IReservationRepository, ReservationRepository>();
+        services.AddScoped<IOrderRepository, OrderRepository>();
         services.AddScoped<IRestockNotifier, ManualRestockNotifier>();
 
         return services;

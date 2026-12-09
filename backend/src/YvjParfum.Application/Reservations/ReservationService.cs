@@ -69,9 +69,10 @@ public class ReservationService(IReservationRepository reservations, IPerfumeRep
     public async Task<List<ReservationDto>> GetAllAsync(ReservationStatus? status) =>
         (await reservations.GetAllAsync(status)).Select(ToDto).ToList();
 
-    // Cambia el estado. Si el perfume lleva inventario:
-    //  - al recibir el anticipo de un perfume disponible, se aparta 1 unidad (el stock baja);
-    //  - si después se cancela, esa unidad vuelve al inventario.
+    // Cambia el estado. El inventario solo se mueve cuando hay dinero de por medio:
+    //  - anticipo recibido o reserva completada → se aparta 1 unidad (si hay en inventario);
+    //  - si después se cancela, esa unidad vuelve a estar a la venta.
+    // StockDeducted recuerda si ya se descontó, para nunca descontar dos veces.
     public async Task<ReservationDto> UpdateStatusAsync(int id, ReservationStatus status)
     {
         var reservation = await reservations.GetForUpdateAsync(id)
@@ -84,30 +85,29 @@ public class ReservationService(IReservationRepository reservations, IPerfumeRep
         if (previous is ReservationStatus.Completed or ReservationStatus.Cancelled)
             throw new BusinessRuleException("Esta reserva ya está cerrada.");
 
+        if (previous == ReservationStatus.DepositReceived && status == ReservationStatus.Pending)
+            throw new BusinessRuleException("Ya recibiste el anticipo: la reserva no puede volver a pendiente.");
+
         var perfume = reservation.Perfume;
-        var reservedFromStock = reservation.AvailabilityAtReservation == Availability.Available;
 
         if (status == ReservationStatus.DepositReceived)
         {
             reservation.DepositReceivedAt = DateTime.UtcNow;
-            reservation.DueAt = reservedFromStock
+            reservation.DueAt = reservation.AvailabilityAtReservation == Availability.Available
                 ? DateTime.UtcNow.AddDays(ReservationPolicy.InStockHoldDays)
                 : null;
-
-            if (reservedFromStock && perfume.StockQuantity is > 0)
-            {
-                perfume.StockQuantity--;
-                if (perfume.StockQuantity == 0)
-                    perfume.Availability = Availability.OutOfStock;
-            }
         }
-        else if (status == ReservationStatus.Cancelled && previous == ReservationStatus.DepositReceived
-                 && reservedFromStock && perfume.StockQuantity is not null)
+
+        if ((status is ReservationStatus.DepositReceived or ReservationStatus.Completed) && !reservation.StockDeducted)
         {
-            // La unidad apartada vuelve a estar a la venta.
-            perfume.StockQuantity++;
-            if (perfume.Availability == Availability.OutOfStock)
-                perfume.Availability = Availability.Available;
+            // Si el perfume era "agotado" o "próximamente", se descuenta cuando ya hay unidades
+            // (por ejemplo, al completar la reserva después de que llegó).
+            reservation.StockDeducted = StockMovement.Remove(perfume, 1) > 0;
+        }
+        else if (status == ReservationStatus.Cancelled && reservation.StockDeducted)
+        {
+            StockMovement.Return(perfume, 1);
+            reservation.StockDeducted = false;
         }
 
         reservation.Status = status;

@@ -38,6 +38,12 @@ public class ReservationRepository(AppDbContext context) : IReservationRepositor
         return query.OrderByDescending(r => r.CreatedAt).Take(500).ToListAsync();
     }
 
+    public Task<List<Reservation>> GetPendingAsync() =>
+        WithPerfume()
+            .Where(r => r.Status == ReservationStatus.Pending)
+            .OrderBy(r => r.CreatedAt)
+            .ToListAsync();
+
     public void Add(Reservation reservation) => context.Reservations.Add(reservation);
 
     public Task SaveChangesAsync() => context.SaveChangesAsync();

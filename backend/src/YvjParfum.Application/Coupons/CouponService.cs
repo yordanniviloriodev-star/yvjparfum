@@ -43,7 +43,8 @@ public class CouponService(ICouponRepository coupons, ICustomerRepository custom
         await coupons.SaveChangesAsync();
     }
 
-    private async Task<Coupon> GetUsableAsync(int customerId, string code)
+    // Lo usa también OrderService al crear un pedido con cupón (mismo proyecto: "internal").
+    internal async Task<Coupon> GetUsableAsync(int customerId, string code)
     {
         var coupon = await coupons.GetForCustomerAsync(customerId, code.Trim().ToUpperInvariant());
 
@@ -57,6 +58,15 @@ public class CouponService(ICouponRepository coupons, ICustomerRepository custom
             throw new BusinessRuleException("Este cupón ya venció.");
 
         return coupon;
+    }
+
+    // Devuelve el cupón a la cuenta (por ejemplo, si se cancela el pedido donde se usó).
+    // No guarda: lo guarda quien lo llama, junto con sus propios cambios.
+    internal async Task ReleaseAsync(int customerId, string code)
+    {
+        var coupon = await coupons.GetForCustomerAsync(customerId, code);
+        if (coupon is not null)
+            coupon.UsedAt = null;
     }
 
     // ---------- Administrador ----------

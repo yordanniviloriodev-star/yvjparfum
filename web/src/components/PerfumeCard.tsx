@@ -6,6 +6,7 @@ import { AddToCartButton } from "./AddToCartButton";
 import { AvailabilityBadge } from "./AvailabilityBadge";
 import { FavoriteButton } from "./FavoriteButton";
 import { PriceTag, SaleBadge } from "./PriceTag";
+import { OfferTimer } from "./OfferTimer";
 import { PerfumeImage } from "./PerfumeImage";
 import { StockBadge } from "./StockBadge";
 
@@ -52,6 +53,9 @@ export function PerfumeCard({ perfume, children }: { perfume: PerfumeListItem; c
         {perfume.accords.length > 0 && (
           <p className="hidden text-xs text-accent sm:block">{perfume.accords.slice(0, 3).join(" · ")}</p>
         )}
+
+        {/* Oferta con tiempo limitado: contador hasta que vuelve al precio normal */}
+        {perfume.previousPrice && <OfferTimer endsAt={perfume.offerEndsAt} className="mt-2 self-start" />}
 
         <div className="mt-auto flex items-end justify-between gap-2 pt-3 sm:items-center sm:gap-3 sm:pt-4">
           <PriceTag perfume={perfume} size="card" />

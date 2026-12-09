@@ -94,6 +94,11 @@ Portal de Azure → **Resource groups** → *Create* → nombre `yvjparfum-prod`
      | `Cors__AllowedOrigins__1` | `https://www.yvjparfum.com` |
      | `Storage__AzureBlob__ConnectionString` | la cadena del Paso 4 |
      | `Google__ClientId` | (opcional) el ID de Google |
+     | `Email__Host` | `smtp.gmail.com` (recordatorios de pagos sin confirmar) |
+     | `Email__User` | `yvjparfum@gmail.com` |
+     | `Email__Password` | una **contraseña de aplicación** de Google (cuenta de Google → Seguridad → Contraseñas de aplicaciones) |
+     | `Email__To` | a qué correo te llegan los avisos |
+     | `Email__PanelUrl` | `https://yvjparfum.com` |
 
    - **Configuration → General settings**: **HTTPS Only = On**, **Always On = On**, **Minimum TLS 1.2**,
      **SCM Basic Auth Publishing Credentials = On** (para el perfil de publicación).

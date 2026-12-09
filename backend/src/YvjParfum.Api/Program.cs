@@ -45,6 +45,10 @@ builder.Services.AddScoped<IGoogleTokenValidator, GoogleTokenValidator>();
 // Termina las ofertas vencidas automáticamente.
 builder.Services.AddHostedService<OfferExpirationService>();
 
+// Recordatorios de pagos sin confirmar (por correo, si configuras la sección "Email").
+builder.Services.AddScoped<IAdminNotifier, SmtpAdminNotifier>();
+builder.Services.AddHostedService<PaymentReminderService>();
+
 // Autenticación: la API acepta tokens JWT firmados con nuestra clave.
 builder.Services
     .AddAuthentication(JwtBearerDefaults.AuthenticationScheme)

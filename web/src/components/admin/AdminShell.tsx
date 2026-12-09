@@ -1,16 +1,18 @@
 "use client";
 
-import { LogOut } from "lucide-react";
+import { BellRing, LogOut } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState, type FormEvent, type ReactNode } from "react";
 import { adminApi, clearSession, getSession, saveSession } from "@/lib/admin-api";
 import { ApiError } from "@/lib/api";
-import type { LoginResponse } from "@/lib/types";
+import type { LoginResponse, PendingPayment } from "@/lib/types";
 import { buttonPrimary, container, input, label } from "@/lib/ui";
 
 const links = [
   { href: "/admin", label: "Perfumes" },
+  { href: "/admin/pagos", label: "Pagos por confirmar" },
+  { href: "/admin/pedidos", label: "Pedidos" },
   { href: "/admin/reservas", label: "Reservas" },
   { href: "/admin/ofertas", label: "Ofertas y descuentos" },
   { href: "/admin/cupones", label: "Cupones" },
@@ -19,6 +21,34 @@ const links = [
   { href: "/admin/importar", label: "Importar desde Excel" },
   { href: "/admin/catalogo", label: "Marcas, categorías y notas" },
 ];
+
+// Cada cuánto se revisan los pagos pendientes mientras el panel está abierto.
+const PENDING_REFRESH_MS = 2 * 60 * 1000;
+const PENDING_EVENT = "yvj:pending-payments";
+
+// Las páginas que confirman pagos llaman a esto para que el aviso se actualice al instante.
+export function notifyPendingPaymentsChanged() {
+  window.dispatchEvent(new Event(PENDING_EVENT));
+}
+
+// Pagos sin confirmar: se revisan al abrir el panel, cada 2 minutos y cuando confirmas uno.
+function usePendingPayments(enabled: boolean) {
+  const [items, setItems] = useState<PendingPayment[]>([]);
+
+  useEffect(() => {
+    if (!enabled) return;
+    const load = () => adminApi.pendingPayments().then(setItems, () => {});
+    load();
+    const timer = setInterval(load, PENDING_REFRESH_MS);
+    window.addEventListener(PENDING_EVENT, load);
+    return () => {
+      clearInterval(timer);
+      window.removeEventListener(PENDING_EVENT, load);
+    };
+  }, [enabled]);
+
+  return items;
+}
 
 // Envuelve todas las páginas del panel: si no hay sesión, muestra el inicio de sesión.
 export function AdminShell({ children }: { children: ReactNode }) {
@@ -30,6 +60,19 @@ export function AdminShell({ children }: { children: ReactNode }) {
     setSession(getSession());
     setReady(true);
   }, []);
+
+  const pending = usePendingPayments(Boolean(session));
+  const overdue = pending.filter((p) => p.overdue).length;
+
+  // La pestaña del navegador muestra cuántos pagos esperan: "(3) Panel…".
+  useEffect(() => {
+    if (pending.length === 0) return;
+    const title = document.title;
+    document.title = `(${pending.length}) ${title.replace(/^\(\d+\) /, "")}`;
+    return () => {
+      document.title = title;
+    };
+  }, [pending.length, pathname]);
 
   if (!ready) return <p className={`${container} py-14 text-muted`}>Cargando…</p>;
 
@@ -73,10 +116,28 @@ export function AdminShell({ children }: { children: ReactNode }) {
               className={`rounded-full px-4 py-2 text-sm font-semibold transition ${active ? "bg-brand text-brand-foreground" : "bg-surface hover:text-accent"}`}
             >
               {link.label}
+              {link.href === "/admin/pagos" && pending.length > 0 && (
+                <span className="ml-1.5 inline-grid min-w-5 place-items-center rounded-full bg-amber-500 px-1.5 text-xs font-bold text-white">{pending.length}</span>
+              )}
             </Link>
           );
         })}
       </nav>
+
+      {overdue > 0 && !pathname.startsWith("/admin/pagos") && (
+        <Link
+          href="/admin/pagos"
+          className="mb-8 flex items-center gap-3 rounded-3xl border border-amber-500/60 bg-amber-500/10 p-4 text-sm hover:bg-amber-500/15"
+        >
+          <BellRing className="size-5 shrink-0 text-amber-500" />
+          <span>
+            <strong>
+              {overdue === 1 ? "Tienes 1 pago" : `Tienes ${overdue} pagos`} sin confirmar desde hace más de 2 horas.
+            </strong>{" "}
+            ¿Ya te pagaron? Confírmalo para que se descuente del inventario.
+          </span>
+        </Link>
+      )}
 
       {children}
     </div>

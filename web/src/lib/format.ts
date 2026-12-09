@@ -1,4 +1,4 @@
-import type { Availability, Gender, NoteLevel, ReservationStatus } from "./types";
+import type { Availability, Gender, NoteLevel, OrderStatus, PaymentMethod, ReservationStatus } from "./types";
 
 // Formato fijo "RD$3,800" (igual en el servidor y en el navegador).
 export function formatPrice(value: number): string {
@@ -30,6 +30,18 @@ export function stockLabel(perfume: { availability: Availability; stockQuantity:
   if (n <= LOW_STOCK) return { text: `¡Solo quedan ${n}!`, urgent: true };
   return { text: `${n} disponibles`, urgent: false };
 }
+
+export const orderStatusLabel: Record<OrderStatus, string> = {
+  Pending: "Pago por confirmar",
+  Paid: "Pagado",
+  Cancelled: "Cancelado",
+};
+
+export const paymentMethodLabel: Record<PaymentMethod, string> = {
+  transfer: "Transferencia",
+  cash: "Efectivo contra entrega",
+  paypal: "Tarjeta (PayPal)",
+};
 
 export const reservationStatusLabel: Record<ReservationStatus, string> = {
   Pending: "Esperando anticipo",

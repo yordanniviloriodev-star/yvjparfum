@@ -9,10 +9,37 @@ import { buttonPrimary } from "@/lib/ui";
 import { useAccount } from "./AccountProvider";
 import { AuthForm } from "./AuthForm";
 
-// Segundos que espera la web antes de invitar a crear cuenta.
-const PROMPT_AFTER_SECONDS = 20;
-// Si la persona cierra la invitación, no se vuelve a mostrar en esta visita.
-const DISMISSED_KEY = "yvj_login_prompt_dismissed";
+// Invitación a crear cuenta: se muestra varias veces por visita, cada vez con más espacio entre una y otra
+// para no cansar. 1.ª a los 20 segundos; si la cierra, otra a los 2 minutos; luego a los 5 minutos.
+// Después de la 3.ª ya no insiste en esa visita (al volver otro día empieza de nuevo).
+const PROMPT_DELAYS_SECONDS = [20, 120, 300];
+// Se guarda en sessionStorage: dura mientras la pestaña esté abierta, aunque cambie de página.
+const PROMPT_STATE_KEY = "yvj_login_prompt";
+
+interface PromptState {
+  shown: number; // cuántas veces se mostró en esta visita
+  nextAt: number; // cuándo toca la próxima (milisegundos)
+}
+
+function readPromptState(): PromptState {
+  try {
+    const saved = sessionStorage.getItem(PROMPT_STATE_KEY);
+    if (saved) return JSON.parse(saved) as PromptState;
+  } catch {
+    // sessionStorage bloqueado o dato dañado: se empieza de cero.
+  }
+  const fresh = { shown: 0, nextAt: Date.now() + PROMPT_DELAYS_SECONDS[0] * 1000 };
+  savePromptState(fresh);
+  return fresh;
+}
+
+function savePromptState(state: PromptState) {
+  try {
+    sessionStorage.setItem(PROMPT_STATE_KEY, JSON.stringify(state));
+  } catch {
+    // Sin almacenamiento no pasa nada grave: solo se mostraría de nuevo al recargar.
+  }
+}
 // Páginas donde nunca se muestra la invitación.
 const NO_PROMPT_PATHS = ["/admin", "/cuenta"];
 
@@ -52,18 +79,28 @@ export function AuthDialog() {
   const { ready, customer, authOpen, authMode, openAuth, closeAuth } = useAccount();
   const pathname = usePathname();
 
+  // Programa la próxima invitación. Se recalcula al cambiar de página o al cerrar la ventana,
+  // usando la hora guardada (así navegar entre páginas no reinicia la espera).
   useEffect(() => {
-    if (!ready || customer || NO_PROMPT_PATHS.some((p) => pathname.startsWith(p))) return;
-    if (sessionStorage.getItem(DISMISSED_KEY)) return;
+    if (!ready || customer || authOpen || NO_PROMPT_PATHS.some((p) => pathname.startsWith(p))) return;
 
-    const timer = setTimeout(() => openAuth("register"), PROMPT_AFTER_SECONDS * 1000);
+    const state = readPromptState();
+    if (state.shown >= PROMPT_DELAYS_SECONDS.length) return;
+
+    const timer = setTimeout(() => {
+      savePromptState({ ...state, shown: state.shown + 1 });
+      openAuth("register");
+    }, Math.max(0, state.nextAt - Date.now()));
     return () => clearTimeout(timer);
-  }, [ready, customer, pathname, openAuth]);
+  }, [ready, customer, authOpen, pathname, openAuth]);
 
   if (!authOpen || customer) return null;
 
+  // Al cerrarla, la siguiente invitación espera el tiempo que toca según cuántas van.
   const close = () => {
-    sessionStorage.setItem(DISMISSED_KEY, "1");
+    const state = readPromptState();
+    const delay = PROMPT_DELAYS_SECONDS[Math.min(state.shown, PROMPT_DELAYS_SECONDS.length - 1)];
+    savePromptState({ ...state, nextAt: Date.now() + delay * 1000 });
     closeAuth();
   };
 

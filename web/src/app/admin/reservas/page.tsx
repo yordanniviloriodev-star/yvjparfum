@@ -27,6 +27,7 @@ const statusStyle: Record<ReservationStatus, string> = {
 
 // Reservas: quién apartó qué perfume, cuánto dio de anticipo y cuánto le falta.
 // Flujo: Esperando anticipo → Anticipo recibido (se aparta 1 unidad del inventario) → Entregado.
+// Las que esperan anticipo también salen en «Pagos por confirmar», con recordatorio.
 export default function AdminReservationsPage() {
   const [filter, setFilter] = useState<ReservationStatus | "">("Pending");
   const [items, setItems] = useState<Reservation[] | null>(null);
@@ -54,7 +55,8 @@ export default function AdminReservationsPage() {
   return (
     <div>
       <p className="mb-6 text-sm text-muted">
-        Marca «Anticipo recibido» cuando el cliente pague: si el perfume lleva inventario, se aparta 1 unidad. Si una reserva apartada se cancela, la unidad vuelve a la venta.
+        El inventario solo baja cuando hay pago: al marcar «Anticipo recibido» (o «Pagó todo») se aparta 1 unidad, si hay. Si el perfume
+        estaba agotado, la unidad se descuenta cuando marcas «Entregado». Si cancelas una reserva que ya apartó una unidad, esa unidad vuelve a la venta.
       </p>
 
       <div className="mb-6 flex flex-wrap gap-2">
@@ -98,6 +100,7 @@ export default function AdminReservationsPage() {
                 {r.dueAt && r.status === "DepositReceived" && <span className="text-xs text-muted">Paga el resto antes del {formatDate(r.dueAt)}</span>}
                 <div className="flex flex-wrap justify-end gap-2 text-xs font-semibold">
                   {r.status === "Pending" && <button type="button" onClick={() => change(r.id, "DepositReceived")} className="rounded-full bg-brand px-3 py-1.5 text-brand-foreground">Anticipo recibido</button>}
+                  {r.status === "Pending" && <button type="button" onClick={() => change(r.id, "Completed")} className="rounded-full border border-border px-3 py-1.5">Pagó todo</button>}
                   {r.status === "DepositReceived" && <button type="button" onClick={() => change(r.id, "Completed")} className="rounded-full bg-brand px-3 py-1.5 text-brand-foreground">Entregado</button>}
                   {(r.status === "Pending" || r.status === "DepositReceived") && (
                     <button type="button" onClick={() => change(r.id, "Cancelled")} className="rounded-full px-3 py-1.5 text-muted hover:text-red-500">Cancelar</button>

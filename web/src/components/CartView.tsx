@@ -1,12 +1,14 @@
 "use client";
 
-import { Minus, Plus, Ticket, Trash2, Truck } from "lucide-react";
+import { CheckCircle2, Minus, Plus, Ticket, Trash2, Truck } from "lucide-react";
 import Link from "next/link";
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { accountApi } from "@/lib/account-api";
+import { ApiError } from "@/lib/api";
 import { formatPrice } from "@/lib/format";
 import { calculateTotals, couponAppliesTo, couponLabel } from "@/lib/pricing";
 import { site, whatsappLink } from "@/lib/site";
+import type { Order } from "@/lib/types";
 import { buttonPrimary, input, label } from "@/lib/ui";
 import { useAccount } from "./account/AccountProvider";
 import { useCart } from "./CartProvider";
@@ -33,6 +35,32 @@ export function CartView() {
   const [comments, setComments] = useState("");
   const { customer, coupons, openAuth, refreshCoupons } = useAccount();
   const [couponCode, setCouponCode] = useState<string | null>(null);
+  const [phone, setPhone] = useState("");
+  const [sending, setSending] = useState(false);
+  const [error, setError] = useState("");
+  const [placed, setPlaced] = useState<Order | null>(null);
+
+  // Con la sesión iniciada, el nombre y el celular se llenan solos.
+  useEffect(() => {
+    if (!customer) return;
+    setName((current) => current || customer.name);
+    if (customer.phone) setPhone((current) => current || customer.phone!);
+  }, [customer]);
+
+  // Pedido enviado: confirmación (el carrito ya se vació).
+  if (placed) {
+    return (
+      <div className="mt-10 rounded-3xl border border-border bg-surface p-10 text-center">
+        <CheckCircle2 className="mx-auto size-12 text-accent" />
+        <h2 className="title-brand mt-4 text-xl font-semibold">¡Recibimos tu pedido #{placed.id}!</h2>
+        <p className="mx-auto mt-2 max-w-md text-muted">
+          Total: <strong className="text-foreground">{formatPrice(placed.total)}</strong>. Termina de enviarnos el mensaje en WhatsApp:
+          ahí te confirmamos el pago y la entrega.
+        </p>
+        <Link href="/catalogo" className={`${buttonPrimary} mt-8`}>Seguir viendo perfumes</Link>
+      </div>
+    );
+  }
 
   if (!ready) return <p className="mt-8 text-muted">Cargando tu carrito…</p>;
 
@@ -53,22 +81,27 @@ export function CartView() {
   const selectedPayment = paymentMethods.find((m) => m.id === payment)!;
 
   // Arma el texto del pedido que se envía por WhatsApp.
-  function buildMessage(): string {
+  // Si el pedido ya quedó guardado, usa su número y los montos que calculó el servidor.
+  function buildMessage(order: Order | null): string {
+    const t = order
+      ? { subtotal: order.subtotal, discount: order.discount, shipping: order.shipping, fee: order.paymentFee, total: order.total }
+      : { subtotal, discount: totals.discount, shipping: totals.shipping, fee: paypalFee, total: totals.total };
+
     const lines = [
-      "¡Hola YVJPARFUM! Quiero hacer este pedido:",
+      order ? `¡Hola YVJPARFUM! Quiero confirmar mi pedido #${order.id}:` : "¡Hola YVJPARFUM! Quiero hacer este pedido:",
       "",
-      ...items.map(
-        (item) => `• ${item.quantity} x ${item.name} - ${item.brandName} (${item.sizeMl ? `${item.sizeMl} ml` : "set"}): ${formatPrice(item.price * item.quantity)}`,
-      ),
+      ...(order
+        ? order.lines.map((l) => `• ${l.quantity} x ${l.name} - ${l.brandName} (${l.sizeMl ? `${l.sizeMl} ml` : "set"}): ${formatPrice(l.unitPrice * l.quantity)}`)
+        : items.map((item) => `• ${item.quantity} x ${item.name} - ${item.brandName} (${item.sizeMl ? `${item.sizeMl} ml` : "set"}): ${formatPrice(item.price * item.quantity)}`)),
       "",
-      `Subtotal: ${formatPrice(subtotal)}`,
-      ...(coupon ? [`Cupón ${coupon.code} (${couponLabel(coupon).toLowerCase()}): -${formatPrice(totals.discount)}`] : []),
-      `Envío: ${totals.freeShipping ? "GRATIS" : formatPrice(totals.shipping)}`,
-      ...(paypalFee > 0 ? [`Cargo por pago con tarjeta (PayPal): ${formatPrice(paypalFee)}`] : []),
-      `Total: ${formatPrice(totals.total)}`,
+      `Subtotal: ${formatPrice(t.subtotal)}`,
+      ...(t.discount > 0 ? [`Cupón ${order?.couponCode ?? coupon?.code ?? ""}: -${formatPrice(t.discount)}`] : []),
+      `Envío: ${t.shipping === 0 ? "GRATIS" : formatPrice(t.shipping)}`,
+      ...(t.fee > 0 ? [`Cargo por pago con tarjeta (PayPal): ${formatPrice(t.fee)}`] : []),
+      `Total: ${formatPrice(t.total)}`,
       "",
       `Nombre: ${name.trim()}`,
-      ...(customer?.phone ? [`Cuenta: ${customer.phone}`] : []),
+      `Celular: ${phone.trim()}`,
       `Entrega en: ${location.trim()}`,
       `Forma de pago: ${selectedPayment.label}`,
       ...(comments.trim() ? [`Comentarios: ${comments.trim()}`] : []),
@@ -76,15 +109,51 @@ export function CartView() {
     return lines.join("\n");
   }
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  // 1) Guarda el pedido en la tienda (queda "pago por confirmar"; el inventario todavía no baja).
+  // 2) Abre WhatsApp con el mensaje y el número de pedido.
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    // WhatsApp se abre primero (si se espera a la API, el navegador puede bloquear la ventana).
-    window.open(whatsappLink(buildMessage()), "_blank", "noopener,noreferrer");
+    setError("");
 
-    // El cupón queda marcado como usado en la cuenta.
-    if (coupon) {
-      accountApi.redeemCoupon(coupon.code).then(refreshCoupons, () => {});
-      setCouponCode(null);
+    // La ventana se abre YA (antes de esperar a la API); si no, el navegador la bloquea como "ventana emergente".
+    const whatsappWindow = window.open("", "_blank");
+    if (whatsappWindow) whatsappWindow.opener = null;
+    setSending(true);
+
+    let order: Order | null = null;
+    try {
+      order = await accountApi.createOrder({
+        name: name.trim(),
+        phone: phone.trim(),
+        address: location.trim(),
+        paymentMethod: payment,
+        comments: comments.trim() || null,
+        couponCode: coupon?.code ?? null,
+        lines: items.map((item) => ({ perfumeId: item.id, quantity: item.quantity })),
+      });
+    } catch (err) {
+      // Datos que hay que corregir (celular mal escrito, perfume agotado...): no se envía nada.
+      if (err instanceof ApiError && err.status < 500) {
+        whatsappWindow?.close();
+        setError(err.message);
+        setSending(false);
+        return;
+      }
+      // Si la tienda no responde, el pedido igual llega por WhatsApp (sin número).
+    }
+
+    const url = whatsappLink(buildMessage(order));
+    if (whatsappWindow) whatsappWindow.location.href = url;
+    else window.location.href = url;
+
+    setSending(false);
+    if (order) {
+      setPlaced(order);
+      clear();
+      if (coupon) {
+        setCouponCode(null);
+        refreshCoupons();
+      }
     }
   }
 
@@ -130,6 +199,11 @@ export function CartView() {
         <label className="block">
           <span className={label}>Tu nombre</span>
           <input required value={name} onChange={(e) => setName(e.target.value)} className={input} autoComplete="name" />
+        </label>
+
+        <label className="block">
+          <span className={label}>Tu celular (WhatsApp)</span>
+          <input required type="tel" value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="829-000-0000" className={input} autoComplete="tel" />
         </label>
 
         <label className="block">
@@ -213,7 +287,8 @@ export function CartView() {
           <div className="flex justify-between text-lg font-bold"><dt>Total</dt><dd>{formatPrice(totals.total)}</dd></div>
         </dl>
 
-        <button type="submit" className={`${buttonPrimary} w-full`}>Enviar pedido por WhatsApp</button>
+        {error && <p className="rounded-2xl bg-red-500/10 p-3 text-sm text-red-600 dark:text-red-400">{error}</p>}
+        <button type="submit" disabled={sending} className={`${buttonPrimary} w-full`}>{sending ? "Enviando…" : "Enviar pedido por WhatsApp"}</button>
         <p className="text-center text-xs text-muted">Se abrirá WhatsApp con tu pedido listo para enviar.</p>
       </form>
     </div>

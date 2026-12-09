@@ -10,6 +10,8 @@ public interface IReservationRepository
     Task<bool> HasOpenAsync(int perfumeId, string phone);
     Task<List<Reservation>> GetForCustomerAsync(int customerId);
     Task<List<Reservation>> GetAllAsync(ReservationStatus? status);
+    // Reservas esperando el anticipo (con seguimiento, para marcar el recordatorio).
+    Task<List<Reservation>> GetPendingAsync();
     void Add(Reservation reservation);
     Task SaveChangesAsync();
 }

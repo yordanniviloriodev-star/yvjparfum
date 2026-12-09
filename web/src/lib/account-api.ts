@@ -1,5 +1,5 @@
 import { ApiError, json, request } from "./api";
-import type { CartLine, Coupon, Customer, CustomerSession, Me, Reservation } from "./types";
+import type { CartLine, Coupon, Customer, CustomerSession, Me, Reservation, Order, PaymentMethod } from "./types";
 
 // Sesión del cliente guardada en el navegador (dura 30 días).
 const SESSION_KEY = "yvj_customer_session";
@@ -70,6 +70,20 @@ export const accountApi = {
   coupons: () => customerRequest<Coupon[]>("/api/me/coupons"),
 
   reservations: () => customerRequest<Reservation[]>("/api/me/reservations"),
+
+  orders: () => customerRequest<Order[]>("/api/me/orders"),
+
+  // Pedir no exige cuenta; si hay sesión, el pedido queda en la cuenta y puede usar un cupón.
+  // El servidor recalcula precios y totales: lo que guarda es lo que vale.
+  createOrder: (input: {
+    name: string;
+    phone: string;
+    address: string;
+    paymentMethod: PaymentMethod;
+    comments: string | null;
+    couponCode: string | null;
+    lines: { perfumeId: number; quantity: number }[];
+  }) => customerRequest<Order>("/api/orders", { method: "POST", ...json(input) }),
 
   // Reservar no exige cuenta; si hay sesión, el token se envía y la reserva queda en la cuenta.
   createReservation: (input: { perfumeId: number; name: string; phone: string; deposit: number; notes: string | null }) =>

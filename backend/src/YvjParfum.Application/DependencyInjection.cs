@@ -5,6 +5,8 @@ using YvjParfum.Application.Categories;
 using YvjParfum.Application.Coupons;
 using YvjParfum.Application.Customers;
 using YvjParfum.Application.FragranceNotes;
+using YvjParfum.Application.Orders;
+using YvjParfum.Application.Payments;
 using YvjParfum.Application.Perfumes;
 using YvjParfum.Application.Reservations;
 using YvjParfum.Application.StockAlerts;
@@ -25,6 +27,8 @@ public static class DependencyInjection
         services.AddScoped<CustomerService>();
         services.AddScoped<CouponService>();
         services.AddScoped<ReservationService>();
+        services.AddScoped<OrderService>();
+        services.AddScoped<PendingPaymentService>();
 
         return services;
     }

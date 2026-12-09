@@ -35,4 +35,10 @@ public class Reservation : BaseEntity
 
     // Fecha límite para pagar el resto (se calcula al recibir el anticipo de un perfume disponible).
     public DateTime? DueAt { get; set; }
+
+    // true = ya se descontó 1 unidad del inventario por esta reserva (para devolverla si se cancela).
+    public bool StockDeducted { get; set; }
+
+    // Último correo de recordatorio enviado al administrador.
+    public DateTime? LastReminderAt { get; set; }
 }

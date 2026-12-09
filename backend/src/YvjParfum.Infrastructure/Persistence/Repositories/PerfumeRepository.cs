@@ -139,6 +139,7 @@ public class PerfumeRepository(AppDbContext context) : IPerfumeRepository
 
     public Task<List<Perfume>> GetManyForUpdateAsync(List<int> ids) =>
         context.Perfumes
+            .Include(p => p.Brand)
             .Where(p => ids.Contains(p.Id))
             .ToListAsync();
 

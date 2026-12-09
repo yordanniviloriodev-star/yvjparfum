@@ -174,3 +174,51 @@ export interface Reservation {
   dueAt: string | null;
   customerId: number | null;
 }
+
+// ---------- Pedidos del carrito ----------
+
+// Pending = falta confirmar el pago (el inventario aún no baja) · Paid = pagado (ya bajó) · Cancelled.
+export type OrderStatus = "Pending" | "Paid" | "Cancelled";
+
+export type PaymentMethod = "transfer" | "cash" | "paypal";
+
+export interface OrderLine {
+  perfumeId: number;
+  name: string;
+  brandName: string;
+  sizeMl: number | null;
+  unitPrice: number;
+  quantity: number;
+}
+
+export interface Order {
+  id: number;
+  name: string;
+  phone: string;
+  address: string;
+  paymentMethod: PaymentMethod;
+  comments: string | null;
+  couponCode: string | null;
+  subtotal: number;
+  discount: number;
+  shipping: number;
+  paymentFee: number;
+  total: number;
+  status: OrderStatus;
+  createdAt: string;
+  paidAt: string | null;
+  customerId: number | null;
+  lines: OrderLine[];
+}
+
+// Pago por confirmar en el panel: un pedido o el anticipo de una reserva.
+export interface PendingPayment {
+  kind: "order" | "reservation";
+  id: number;
+  name: string;
+  phone: string;
+  description: string;
+  amount: number;
+  createdAt: string;
+  overdue: boolean; // más de 2 horas esperando
+}

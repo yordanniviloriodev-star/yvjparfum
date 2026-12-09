@@ -13,6 +13,9 @@ import type {
   CustomerAdmin,
   Reservation,
   ReservationStatus,
+  Order,
+  OrderStatus,
+  PendingPayment,
 } from "./types";
 
 // La sesión del administrador se guarda en el navegador.
@@ -182,4 +185,14 @@ export const adminApi = {
 
   setReservationStatus: (id: number, status: ReservationStatus) =>
     adminRequest<Reservation>(`/api/reservations/${id}/status`, { method: "PUT", ...json({ status }) }),
+
+  // ---------- Pedidos ----------
+  orders: (status?: OrderStatus) => adminRequest<Order[]>(`/api/orders${status ? `?status=${status}` : ""}`),
+
+  // Paid = confirmas el pago y el inventario baja. Cancelled = si estaba pagado, las unidades vuelven.
+  setOrderStatus: (id: number, status: OrderStatus) =>
+    adminRequest<Order>(`/api/orders/${id}/status`, { method: "PUT", ...json({ status }) }),
+
+  // Pedidos y anticipos de reservas por confirmar.
+  pendingPayments: () => adminRequest<PendingPayment[]>("/api/pending-payments"),
 };

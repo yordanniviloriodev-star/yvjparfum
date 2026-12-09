@@ -11,6 +11,7 @@ import { PerfumeImage } from "@/components/PerfumeImage";
 import { PurchaseBox } from "@/components/PurchaseBox";
 import { ReserveBox } from "@/components/ReserveBox";
 import { StockBadge } from "@/components/StockBadge";
+import { OfferTimer } from "@/components/OfferTimer";
 import { StockAlertForm } from "@/components/StockAlertForm";
 import { api, ApiError } from "@/lib/api";
 import { formatPrice, genderLabel, noteLevelLabel, sizeLabel } from "@/lib/format";
@@ -128,6 +129,7 @@ export default async function PerfumePage({ params }: { params: Params }) {
           </div>
 
           <div className="mt-6"><PriceTag perfume={perfume} size="lg" /></div>
+          {perfume.previousPrice && <OfferTimer endsAt={perfume.offerEndsAt} size="lg" className="mt-3" />}
 
           {perfume.inspiredBy && (
             <p className="mt-3 text-sm text-muted">
