@@ -9,6 +9,8 @@ import { PerfumeCard } from "@/components/PerfumeCard";
 import { PriceTag, SaleBadge } from "@/components/PriceTag";
 import { PerfumeImage } from "@/components/PerfumeImage";
 import { PurchaseBox } from "@/components/PurchaseBox";
+import { ReserveBox } from "@/components/ReserveBox";
+import { StockBadge } from "@/components/StockBadge";
 import { StockAlertForm } from "@/components/StockAlertForm";
 import { api, ApiError } from "@/lib/api";
 import { formatPrice, genderLabel, noteLevelLabel, sizeLabel } from "@/lib/format";
@@ -63,7 +65,8 @@ export default async function PerfumePage({ params }: { params: Params }) {
 
   // "Combina con tu estilo": perfumes que comparten acordes con este.
   // Se piden los que tengan al menos uno de sus acordes y se ordenan por cuántos comparten.
-  const related = await findSimilar(perfume);
+  // Anticipo sugerido para reservarlo (lo calcula la API). Si falla, simplemente no se ofrece reservar.
+  const [related, quote] = await Promise.all([findSimilar(perfume), api.reservationQuote(perfume.id).catch(() => null)]);
 
   // Datos de producto para Google (JSON-LD de schema.org): nombre, foto, marca, precio y disponibilidad.
   const image = resolveImageUrl(perfume.imageUrl);
@@ -116,6 +119,7 @@ export default async function PerfumePage({ params }: { params: Params }) {
           <div className="mt-4 flex flex-wrap gap-2 text-sm">
             <AvailabilityBadge availability={perfume.availability} />
             <SaleBadge perfume={perfume} className="py-1.5 text-xs" />
+            <StockBadge perfume={perfume} className="px-3 py-1 text-xs" />
             {perfume.isBestSeller && <span className="rounded-full bg-turquoise px-3 py-1 font-semibold text-deep">★ Favorito de los clientes</span>}
             {perfume.sizeMl && <span className="rounded-full bg-surface px-3 py-1">{perfume.sizeMl} ml</span>}
             {perfume.format && <span className="rounded-full bg-lilac px-3 py-1 text-white">{perfume.format}</span>}
@@ -165,13 +169,20 @@ export default async function PerfumePage({ params }: { params: Params }) {
 
           <div className="mt-8 rounded-3xl border border-border p-6">
             {perfume.availability === "Available" ? (
-              <PurchaseBox perfume={perfume} />
+              <>
+                <PurchaseBox perfume={perfume} />
+                {quote && <div className="mt-6 border-t border-border pt-6"><ReserveBox perfume={perfume} quote={quote} /></div>}
+              </>
             ) : (
               <>
                 <p className="mb-3 font-display text-sm font-semibold uppercase">
                   {perfume.availability === "ComingSoon" ? "Llega pronto" : "Agotado por ahora"}
                 </p>
-                <StockAlertForm perfumeId={perfume.id} />
+                {quote && <ReserveBox perfume={perfume} quote={quote} startOpen />}
+                <div className="mt-6 border-t border-border pt-6">
+                  <p className="mb-3 text-sm text-muted">¿Prefieres esperar? Te avisamos cuando esté disponible.</p>
+                  <StockAlertForm perfumeId={perfume.id} />
+                </div>
               </>
             )}
           </div>

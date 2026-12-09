@@ -306,6 +306,9 @@ namespace YvjParfum.Infrastructure.Persistence.Migrations
                     b.Property<int?>("SizeMl")
                         .HasColumnType("int");
 
+                    b.Property<int?>("StockQuantity")
+                        .HasColumnType("int");
+
                     b.HasKey("Id");
 
                     b.HasIndex("BrandId");
@@ -335,6 +338,68 @@ namespace YvjParfum.Infrastructure.Persistence.Migrations
                     b.HasIndex("FragranceNoteId");
 
                     b.ToTable("PerfumeNotes");
+                });
+
+            modelBuilder.Entity("YvjParfum.Domain.Entities.Reservation", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("AvailabilityAtReservation")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int?>("CustomerId")
+                        .HasColumnType("int");
+
+                    b.Property<decimal>("Deposit")
+                        .HasPrecision(10, 2)
+                        .HasColumnType("decimal(10,2)");
+
+                    b.Property<DateTime?>("DepositReceivedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime?>("DueAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<string>("Notes")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<int>("PerfumeId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Phone")
+                        .IsRequired()
+                        .HasMaxLength(15)
+                        .HasColumnType("nvarchar(15)");
+
+                    b.Property<decimal>("Price")
+                        .HasPrecision(10, 2)
+                        .HasColumnType("decimal(10,2)");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CustomerId");
+
+                    b.HasIndex("Status");
+
+                    b.HasIndex("PerfumeId", "Phone");
+
+                    b.ToTable("Reservations");
                 });
 
             modelBuilder.Entity("YvjParfum.Domain.Entities.StockAlert", b =>
@@ -441,6 +506,24 @@ namespace YvjParfum.Infrastructure.Persistence.Migrations
                         .IsRequired();
 
                     b.Navigation("FragranceNote");
+
+                    b.Navigation("Perfume");
+                });
+
+            modelBuilder.Entity("YvjParfum.Domain.Entities.Reservation", b =>
+                {
+                    b.HasOne("YvjParfum.Domain.Entities.Customer", "Customer")
+                        .WithMany()
+                        .HasForeignKey("CustomerId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.HasOne("YvjParfum.Domain.Entities.Perfume", "Perfume")
+                        .WithMany()
+                        .HasForeignKey("PerfumeId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Customer");
 
                     b.Navigation("Perfume");
                 });

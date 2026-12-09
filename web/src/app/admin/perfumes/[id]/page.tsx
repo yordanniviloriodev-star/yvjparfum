@@ -28,6 +28,7 @@ const emptyPerfume: PerfumeInput = {
   previousPrice: null,
   offerEndsAt: null,
   inspiredBy: null,
+  stockQuantity: null,
   format: null,
   accords: [],
   notes: [],
@@ -226,6 +227,20 @@ export default function PerfumeEditorPage() {
               />
             </label>
           )}
+
+          <label>
+            <span className={label}>Unidades en inventario</span>
+            <input
+              type="number"
+              min={0}
+              max={9999}
+              value={form.stockQuantity ?? ""}
+              onChange={(e) => update("stockQuantity", e.target.value === "" ? null : Number(e.target.value))}
+              placeholder="Vacío = no llevo la cuenta"
+              className={input}
+            />
+            <span className="mt-1 block text-xs text-muted">Con 3 o menos se muestra «¡Solo quedan…!». En 0 pasa a Agotado.</span>
+          </label>
 
           <label>
             <span className={label}>Inspirado en (huelen parecido)</span>

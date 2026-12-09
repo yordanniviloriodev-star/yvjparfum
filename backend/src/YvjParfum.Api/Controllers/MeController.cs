@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Mvc;
 using YvjParfum.Application.Auth;
 using YvjParfum.Application.Coupons;
 using YvjParfum.Application.Customers;
+using YvjParfum.Application.Reservations;
 
 namespace YvjParfum.Api.Controllers;
 
@@ -12,7 +13,7 @@ namespace YvjParfum.Api.Controllers;
 [ApiController]
 [Route("api/me")]
 [Authorize(Roles = Roles.Customer)]
-public class MeController(CustomerService customerService, CouponService couponService) : ControllerBase
+public class MeController(CustomerService customerService, CouponService couponService, ReservationService reservationService) : ControllerBase
 {
     private int CustomerId => int.Parse(User.FindFirst(JwtRegisteredClaimNames.Sub)!.Value);
 
@@ -37,6 +38,10 @@ public class MeController(CustomerService customerService, CouponService couponS
         await customerService.SaveCartAsync(CustomerId, request);
         return NoContent();
     }
+
+    [HttpGet("reservations")]
+    public async Task<ActionResult<List<ReservationDto>>> GetReservations() =>
+        Ok(await reservationService.GetForCustomerAsync(CustomerId));
 
     [HttpGet("coupons")]
     public async Task<ActionResult<List<CouponDto>>> GetCoupons() =>

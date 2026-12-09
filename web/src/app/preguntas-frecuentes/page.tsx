@@ -29,6 +29,11 @@ const faqs = [
     answer: `Los pagos con tarjeta de crédito o débito se procesan a través de PayPal y llevan un cargo adicional de ${formatPrice(site.paypalFee)}. Este monto cubre las comisiones que cobran PayPal y el banco al transferir el dinero, de modo que el precio de cada perfume se mantenga igual para todos nuestros clientes. Con transferencia o efectivo no se aplica este cargo.`,
   },
   {
+    question: "¿Puedo reservar un perfume si no tengo todo el dinero ahora?",
+    answer:
+      "Sí. En la ficha de cada perfume pulsa «Resérvalo con un anticipo». Si el perfume está disponible, das un 30 % y te lo apartamos 30 días; si está agotado o llega pronto, das un 50 % y lo pedimos para ti. El anticipo se descuenta del precio final.",
+  },
+  {
     question: "¿Dónde están ubicados?",
     answer: `Estamos en ${locationLabel}. Búscanos en Google Maps como ${site.name}. También puedes escribirnos a ${site.email} o al WhatsApp ${site.whatsappDisplay}.`,
   },

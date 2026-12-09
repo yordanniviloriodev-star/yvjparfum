@@ -3,12 +3,13 @@ using Microsoft.AspNetCore.Mvc;
 using YvjParfum.Application.Auth;
 using YvjParfum.Application.Common.Models;
 using YvjParfum.Application.Perfumes;
+using YvjParfum.Application.Reservations;
 
 namespace YvjParfum.Api.Controllers;
 
 [ApiController]
 [Route("api/[controller]")]
-public class PerfumesController(PerfumeService perfumeService) : ControllerBase
+public class PerfumesController(PerfumeService perfumeService, ReservationService reservationService) : ControllerBase
 {
     // Ejemplo: GET /api/perfumes?search=khamrah&gender=Unisex&sortBy=PriceAsc&page=1&pageSize=12
     [HttpGet]
@@ -23,6 +24,11 @@ public class PerfumesController(PerfumeService perfumeService) : ControllerBase
     [HttpGet("{id:int}")]
     public async Task<ActionResult<PerfumeDetailDto>> GetById(int id) =>
         Ok(await perfumeService.GetByIdAsync(id));
+
+    // GET /api/perfumes/5/reservation-quote → anticipo sugerido para reservar ese perfume.
+    [HttpGet("{id:int}/reservation-quote")]
+    public async Task<ActionResult<ReservationQuoteDto>> GetReservationQuote(int id) =>
+        Ok(await reservationService.QuoteAsync(id));
 
     [Authorize(Roles = Roles.Admin)]
     [HttpPost]

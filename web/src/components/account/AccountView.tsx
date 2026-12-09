@@ -12,6 +12,7 @@ import { useCart } from "../CartProvider";
 import { useFavorites } from "../FavoritesProvider";
 import { useAccount } from "./AccountProvider";
 import { AuthForm, accountBenefits } from "./AuthForm";
+import { MyReservations } from "./MyReservations";
 
 const dateFormat = new Intl.DateTimeFormat("es-DO", { day: "numeric", month: "long", year: "numeric" });
 
@@ -91,6 +92,8 @@ function Dashboard() {
 
         <ProfileForm />
       </div>
+
+      <MyReservations />
     </div>
   );
 }

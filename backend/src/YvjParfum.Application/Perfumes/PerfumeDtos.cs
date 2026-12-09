@@ -23,7 +23,8 @@ public record PerfumeListItemDto(
     decimal? PreviousPrice,
     bool IsBestSeller,
     DateTime? OfferEndsAt,
-    string? InspiredBy);
+    string? InspiredBy,
+    int? StockQuantity);
 
 public record PerfumeNoteDto(int FragranceNoteId, string Name, NoteLevel Level);
 
@@ -49,7 +50,8 @@ public record PerfumeDetailDto(
     bool IsBestSeller,
     IReadOnlyList<PerfumeNoteDto> Notes,
     DateTime? OfferEndsAt,
-    string? InspiredBy);
+    string? InspiredBy,
+    int? StockQuantity);
 
 // Descuento masivo desde el panel: rebaja un % a varios perfumes a la vez, con fecha de fin opcional.
 public record BulkDiscountRequest(

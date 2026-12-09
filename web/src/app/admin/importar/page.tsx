@@ -100,6 +100,7 @@ export default function AdminImportPage() {
               previousPrice: row.previousPrice,
               offerEndsAt: null,
               inspiredBy: null,
+              stockQuantity: null,
               isBestSeller: false,
               notes: [],
             });

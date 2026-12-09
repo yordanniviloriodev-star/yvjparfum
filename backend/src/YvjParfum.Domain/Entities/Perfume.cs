@@ -15,6 +15,9 @@ public class Perfume : BaseEntity
     public bool IsActive { get; set; } = true;
     public Availability Availability { get; set; } = Availability.Available;
 
+    // Unidades en inventario. Null = no llevas la cuenta de este perfume (no se muestra "Quedan X").
+    public int? StockQuantity { get; set; }
+
     // Si es true, el perfume aparece en la vitrina de la portada.
     public bool IsFeatured { get; set; }
 

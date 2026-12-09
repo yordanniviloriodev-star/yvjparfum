@@ -7,6 +7,7 @@ import { AvailabilityBadge } from "./AvailabilityBadge";
 import { FavoriteButton } from "./FavoriteButton";
 import { PriceTag, SaleBadge } from "./PriceTag";
 import { PerfumeImage } from "./PerfumeImage";
+import { StockBadge } from "./StockBadge";
 
 export function PerfumeCard({ perfume, children }: { perfume: PerfumeListItem; children?: ReactNode }) {
   const href = `/perfume/${perfume.id}`;
@@ -22,6 +23,7 @@ export function PerfumeCard({ perfume, children }: { perfume: PerfumeListItem; c
         <div className="pointer-events-none absolute left-2 top-2 flex max-w-[70%] flex-col items-start gap-1 sm:left-3 sm:top-3 sm:gap-1.5">
           {perfume.availability !== "Available" && <AvailabilityBadge availability={perfume.availability} />}
           <SaleBadge perfume={perfume} />
+          <StockBadge perfume={perfume} onlyUrgent className="px-2 py-0.5 text-[9px] uppercase tracking-wider sm:px-2.5 sm:py-1 sm:text-[10px]" />
           {perfume.isBestSeller && (
             <span className="rounded-full bg-turquoise px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-deep sm:px-2.5 sm:py-1 sm:text-[10px]">
               ★ Favorito
@@ -57,7 +59,7 @@ export function PerfumeCard({ perfume, children }: { perfume: PerfumeListItem; c
             <AddToCartButton perfume={perfume} compact />
           ) : (
             <Link href={href} className="text-sm font-semibold text-accent hover:underline">
-              Avísame
+              Reservar
             </Link>
           )}
         </div>

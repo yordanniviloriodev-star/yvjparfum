@@ -1,5 +1,5 @@
 import { API_URL } from "./config";
-import type { AccordCount, NamedItem, PagedResult, PerfumeDetail, PerfumeListItem, ProblemDetails } from "./types";
+import type { AccordCount, NamedItem, PagedResult, PerfumeDetail, PerfumeListItem, ProblemDetails, ReservationQuote } from "./types";
 
 export class ApiError extends Error {
   readonly status: number;
@@ -44,6 +44,9 @@ export const api = {
   perfume: (id: number | string) => request<PerfumeDetail>(`/api/perfumes/${id}`),
 
   accords: () => request<AccordCount[]>("/api/perfumes/accords"),
+
+  // Anticipo sugerido para reservar un perfume.
+  reservationQuote: (id: number | string) => request<ReservationQuote>(`/api/perfumes/${id}/reservation-quote`),
 
   brands: () => request<NamedItem[]>("/api/brands"),
 

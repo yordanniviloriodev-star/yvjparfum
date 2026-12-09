@@ -214,6 +214,11 @@ public class PerfumeService(
         perfume.PreviousPrice = request.PreviousPrice;
         perfume.OfferEndsAt = request.PreviousPrice is null ? null : request.OfferEndsAt;
         perfume.InspiredBy = string.IsNullOrWhiteSpace(request.InspiredBy) ? null : request.InspiredBy.Trim();
+        perfume.StockQuantity = request.StockQuantity;
+
+        // Si el inventario llega a 0, el perfume pasa a "Agotado" solo.
+        if (perfume.StockQuantity == 0 && perfume.Availability == Availability.Available)
+            perfume.Availability = Availability.OutOfStock;
         perfume.Format = string.IsNullOrWhiteSpace(request.Format) ? null : request.Format.Trim();
         perfume.Accords = NormalizeAccords(request.Accords);
 
@@ -274,7 +279,7 @@ public class PerfumeService(
     private static PerfumeListItemDto ToListItem(Perfume p) => new(
         p.Id, p.Name, p.BrandId, p.Brand.Name, p.CategoryId, p.Category.Name,
         p.Gender, p.SizeMl, p.Price, p.ImageUrl, p.IsActive, p.Availability, p.IsFeatured,
-        p.Format, p.Accords, p.PreviousPrice, p.IsBestSeller, p.OfferEndsAt, p.InspiredBy);
+        p.Format, p.Accords, p.PreviousPrice, p.IsBestSeller, p.OfferEndsAt, p.InspiredBy, p.StockQuantity);
 
     private static PerfumeDetailDto ToDetail(Perfume p) => new(
         p.Id, p.Name, p.Description, p.BrandId, p.Brand.Name, p.CategoryId, p.Category.Name,
@@ -285,5 +290,5 @@ public class PerfumeService(
             .ThenBy(n => n.FragranceNote.Name)
             .Select(n => new PerfumeNoteDto(n.FragranceNoteId, n.FragranceNote.Name, n.Level))
             .ToList(),
-        p.OfferEndsAt, p.InspiredBy);
+        p.OfferEndsAt, p.InspiredBy, p.StockQuantity);
 }

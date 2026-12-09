@@ -11,6 +11,8 @@ import type {
   StockAlert,
   CouponAdmin,
   CustomerAdmin,
+  Reservation,
+  ReservationStatus,
 } from "./types";
 
 // La sesión del administrador se guarda en el navegador.
@@ -83,6 +85,7 @@ export interface PerfumeInput {
   isBestSeller: boolean;
   offerEndsAt: string | null;
   inspiredBy: string | null;
+  stockQuantity: number | null;
   notes: { fragranceNoteId: number; level: NoteLevel }[];
 }
 
@@ -105,6 +108,7 @@ export function toPerfumeInput(p: PerfumeDetail): PerfumeInput {
     isBestSeller: p.isBestSeller,
     offerEndsAt: p.offerEndsAt,
     inspiredBy: p.inspiredBy,
+    stockQuantity: p.stockQuantity,
     notes: p.notes.map((n) => ({ fragranceNoteId: n.fragranceNoteId, level: n.level })),
   };
 }
@@ -171,4 +175,11 @@ export const adminApi = {
   }) => adminRequest<{ created: number; coupons: CouponAdmin[] }>("/api/coupons", { method: "POST", ...json(input) }),
 
   deactivateCoupon: (id: number) => adminRequest<void>(`/api/coupons/${id}`, { method: "DELETE" }),
+
+  // ---------- Reservas ----------
+  reservations: (status?: ReservationStatus) =>
+    adminRequest<Reservation[]>(`/api/reservations${status ? `?status=${status}` : ""}`),
+
+  setReservationStatus: (id: number, status: ReservationStatus) =>
+    adminRequest<Reservation>(`/api/reservations/${id}/status`, { method: "PUT", ...json({ status }) }),
 };

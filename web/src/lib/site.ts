@@ -34,6 +34,8 @@ export const site = {
     costo: 300,
     gratisDesde: 10000,
   },
+  // Texto de la política de reservas que se ve debajo del formulario de reserva. Cámbialo a tu gusto.
+  politicaReservas: "El anticipo se descuenta del precio. Si cambias de idea, escríbenos y lo usamos para otro perfume.",
   // Cargo adicional al pagar con tarjeta de crédito por PayPal (comisiones de PayPal y del banco).
   paypalFee: 500,
 };

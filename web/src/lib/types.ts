@@ -30,6 +30,7 @@ export interface PerfumeListItem {
   isBestSeller: boolean; // "Favoritos de los clientes"
   offerEndsAt: string | null; // fin de la oferta (fecha ISO) o null
   inspiredBy: string | null; // "Inspirado en": perfume famoso al que se parece
+  stockQuantity: number | null; // unidades en inventario; null = no se lleva la cuenta
 }
 
 export interface AccordCount {
@@ -139,4 +140,37 @@ export interface CustomerAdmin {
   createdAt: string;
   lastLoginAt: string | null;
   favoritesCount: number;
+}
+
+// ---------- Reservas (apartados con anticipo) ----------
+
+export type ReservationStatus = "Pending" | "DepositReceived" | "Completed" | "Cancelled";
+
+export interface ReservationQuote {
+  price: number;
+  depositPercent: number; // 30 si está disponible, 50 si hay que pedirlo
+  minimumDeposit: number; // anticipo mínimo sugerido (redondeado a RD$100)
+  balance: number; // lo que faltaría pagar con el anticipo mínimo
+  inStock: boolean;
+  days: number; // días para pagar el resto
+}
+
+export interface Reservation {
+  id: number;
+  perfumeId: number;
+  perfumeName: string;
+  brandName: string;
+  imageUrl: string | null;
+  name: string;
+  phone: string;
+  price: number;
+  deposit: number;
+  balance: number;
+  status: ReservationStatus;
+  availabilityAtReservation: Availability;
+  notes: string | null;
+  createdAt: string;
+  depositReceivedAt: string | null;
+  dueAt: string | null;
+  customerId: number | null;
 }

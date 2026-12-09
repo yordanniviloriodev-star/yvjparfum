@@ -58,7 +58,11 @@ public record PerfumeRequest(
     DateTime? OfferEndsAt = null,
 
     [StringLength(150, ErrorMessage = "\"Inspirado en\" no puede pasar de 150 caracteres.")]
-    string? InspiredBy = null);
+    string? InspiredBy = null,
+
+    // Unidades en inventario. Null = no llevas la cuenta.
+    [Range(0, 9999, ErrorMessage = "El inventario debe estar entre 0 y 9999.")]
+    int? StockQuantity = null);
 
 public record PerfumeNoteRequest(
     [Range(1, int.MaxValue, ErrorMessage = "Debes indicar la nota olfativa.")]
