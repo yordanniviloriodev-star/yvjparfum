@@ -28,6 +28,9 @@ export function HeroVideo({ clips }: { clips: HeroClip[] }) {
   const [index, setIndex] = useState<number | null>(null); // null = todavía no elegimos
   const [failed, setFailed] = useState<number[]>([]);
   const [reducedMotion, setReducedMotion] = useState(false);
+  // En pantallas verticales (celulares, tablets de pie) se usa la versión recortada en vertical
+  // (hero-1-movil.mp4), si existe. En pantallas horizontales, la versión para computadora.
+  const [isMobile, setIsMobile] = useState(false);
 
   const total = clips.length;
 
@@ -57,6 +60,7 @@ export function HeroVideo({ clips }: { clips: HeroClip[] }) {
   // Al llegar a la portada: el primero si es la primera visita, si no el siguiente al último visto.
   useEffect(() => {
     setReducedMotion(window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    setIsMobile(window.matchMedia("(max-aspect-ratio: 1/1)").matches);
     if (total === 0 || started.current) return;
     started.current = true;
     const last = readLast();
@@ -113,12 +117,13 @@ export function HeroVideo({ clips }: { clips: HeroClip[] }) {
 
   const hidden = reducedMotion || total === 0 || failed.length >= total;
   const clip = index !== null && !hidden ? clips[index] : null;
+  const src = clip ? (isMobile && clip.mobileSrc ? clip.mobileSrc : clip.src) : null;
 
   return (
     <div ref={wrapperRef} className="absolute inset-0">
       {clip && (
         <video
-          key={clip.src}
+          key={src}
           ref={videoRef}
           // objectPosition: qué parte del video se ve cuando "object-cover" lo recorta (verX / verY).
           // --shift: en pantallas grandes (lg) el video se corre a la derecha (o a la izquierda si es
@@ -131,7 +136,7 @@ export function HeroVideo({ clips }: { clips: HeroClip[] }) {
                 ? "lg:translate-x-(--shift) lg:[mask-image:linear-gradient(to_left,transparent,black_35%)]"
                 : ""
           }`}
-          src={clip.src}
+          src={src ?? undefined}
           autoPlay
           muted
           playsInline

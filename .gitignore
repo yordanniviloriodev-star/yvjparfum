@@ -36,3 +36,5 @@ backend/iniciar-api.log
 backend/actualizar-base.log
 ver-en-celular.log
 web/public/videos/*.mp4
+# Videos originales en 4K (respaldo local, no se publican)
+web/videos-originales/

@@ -1,6 +1,7 @@
 using System.Text;
 using System.Text.Json.Serialization;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.HttpOverrides;
 using Microsoft.IdentityModel.Tokens;
 using Scalar.AspNetCore;
 using YvjParfum.Api.Auth;
@@ -88,7 +89,10 @@ var app = builder.Build();
 
 // ---------- Preparación de la base de datos ----------
 
-if (app.Environment.IsDevelopment())
+// Aplica las migraciones pendientes y, si la base de datos está vacía, carga el catálogo.
+// En producción también (así el primer despliegue deja la base lista). Para desactivarlo:
+// variable de entorno Database__MigrateOnStartup=false.
+if (app.Environment.IsDevelopment() || app.Configuration.GetValue("Database:MigrateOnStartup", true))
     await app.Services.InitializeDatabaseAsync();
 
 // Crea el primer administrador con Admin:Email y Admin:Password (User Secrets), si todavía no existe.
@@ -103,6 +107,13 @@ if (!string.IsNullOrWhiteSpace(adminEmail) && !string.IsNullOrWhiteSpace(adminPa
 }
 
 // ---------- Pipeline de cada petición ----------
+
+// En la nube, la API está detrás de un "proxy" que atiende el HTTPS. Estas cabeceras le dicen
+// a la API la dirección y el protocolo reales del visitante.
+var forwarded = new ForwardedHeadersOptions { ForwardedHeaders = ForwardedHeaders.XForwardedFor | ForwardedHeaders.XForwardedProto };
+forwarded.KnownIPNetworks.Clear();
+forwarded.KnownProxies.Clear();
+app.UseForwardedHeaders(forwarded);
 
 app.UseExceptionHandler();
 
@@ -123,5 +134,8 @@ app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapControllers();
+
+// Para que el hosting compruebe que la API está viva: GET /health → "ok".
+app.MapGet("/health", () => Results.Text("ok"));
 
 app.Run();

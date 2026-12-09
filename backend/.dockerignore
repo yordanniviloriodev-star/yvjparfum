@@ -1,0 +1,6 @@
+**/bin/
+**/obj/
+**/*.log
+*.bat
+*.ps1
+src/YvjParfum.Api/wwwroot/uploads/

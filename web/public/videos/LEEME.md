@@ -16,19 +16,23 @@ obligatoria). Anota aquí el enlace de cada uno para tener el respaldo de la lic
 | `hero-2.mp4` | (pega el enlace) |
 | `hero-3.mp4` | (pega el enlace) |
 
-## Comprimir antes de publicar
+## Compresión (versiones para computadora y celular)
 
-Una portada no necesita más de 2–4 MB por clip. Con ffmpeg (desde Git Bash, dentro de esta carpeta):
+Los **originales en 4K** están en `web/videos-originales/` (respaldo local, no se publican).
+Aquí, en `public/videos/`, van las versiones comprimidas que usa la web:
+
+- `hero-N.mp4`: pantallas horizontales (computadoras), máximo 1920 px de ancho.
+- `hero-N-movil.mp4`: pantallas verticales (celulares), máximo 1080 px de ancho.
+
+Cada versión se recorta a la parte del video que realmente se ve en esa pantalla (según `verX` /
+`verY` de `src/content/videos.ts`), así que la calidad de lo visible es la misma pero pesa mucho menos
+(los 20 videos pasaron de 434 MB a unos 150 MB por versión; un visitante descarga solo uno a la vez).
+
+**Para agregar un video nuevo o si cambias verX / verY:** pon el original en `web/videos-originales/`
+con el siguiente número (`hero-21.mp4`) y, desde la carpeta `web`, corre:
 
 ```bash
-for f in hero-1 hero-2 hero-3; do
-  ffmpeg -i "$f.mp4" -an -vf "scale=-2:720" -c:v libx264 -preset veryfast -crf 28 -movflags +faststart "$f-web.mp4"
-done
+python scripts/comprimir-videos.py
 ```
 
-- `-an` quita el audio (la portada va en silencio).
-- `scale=-2:720` lo deja en 720p.
-- `-crf 28` es la calidad: más alto = archivo más liviano.
-- `+faststart` permite que empiece a reproducirse antes de terminar de descargar.
-
-Revisa los `*-web.mp4` y, si se ven bien, reemplaza los originales con ellos.
+(Necesita ffmpeg: `winget install Gyan.FFmpeg`.)
