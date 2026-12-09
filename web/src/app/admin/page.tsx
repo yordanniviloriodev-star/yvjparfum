@@ -37,7 +37,7 @@ export default function AdminPerfumesPage() {
   return (
     <div>
       <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
-        <p className="text-sm text-muted">Cambia el precio, el precio antes (para ofertas), la disponibilidad, «Portada» (sale primero en el carrusel del inicio) o «Favorito» (sección Favoritos de los clientes), y pulsa Guardar. Para todo lo demás, usa Editar.</p>
+        <p className="text-sm text-muted">Cambia el precio, el precio antes (para ofertas), la disponibilidad, las unidades en inventario (vacío = no llevas la cuenta; en 0 pasa a Agotado), «Portada» (sale primero en el carrusel del inicio) o «Favorito» (sección Favoritos de los clientes), y pulsa Guardar. Para todo lo demás, usa Editar.</p>
         <Link href="/admin/perfumes/nuevo" className={buttonPrimary}><Plus className="size-4" /> Nuevo perfume</Link>
       </div>
 
@@ -62,13 +62,14 @@ export default function AdminPerfumesPage() {
 
       {perfumes && (
         <div className="overflow-x-auto rounded-3xl border border-border">
-          <table className="w-full min-w-[1100px] text-sm">
+          <table className="w-full min-w-[1200px] text-sm">
             <thead className="bg-surface text-left text-xs uppercase tracking-wider text-muted">
               <tr>
                 <th className="p-4">Perfume</th>
                 <th className="p-4">Precio (RD$)</th>
                 <th className="p-4">Precio antes</th>
                 <th className="p-4">Disponibilidad</th>
+                <th className="p-4">Inventario</th>
                 <th className="p-4">Portada</th>
                 <th className="p-4">Favorito</th>
                 <th className="p-4">Estado</th>
@@ -103,23 +104,28 @@ function PerfumeRow({ perfume }: { perfume: PerfumeListItem }) {
   const [featured, setFeatured] = useState(perfume.isFeatured);
   const [bestSeller, setBestSeller] = useState(perfume.isBestSeller);
   const [previousPrice, setPreviousPrice] = useState(perfume.previousPrice ? String(perfume.previousPrice) : "");
+  // Unidades en inventario: "" = no se lleva la cuenta.
+  const [stock, setStock] = useState(perfume.stockQuantity === null ? "" : String(perfume.stockQuantity));
   const [saved, setSaved] = useState({
     price: perfume.price,
     availability: perfume.availability,
     featured: perfume.isFeatured,
     bestSeller: perfume.isBestSeller,
     previousPrice: perfume.previousPrice,
+    stock: perfume.stockQuantity,
   });
   const [status, setStatus] = useState<"idle" | "saving" | "saved" | "error">("idle");
   const [message, setMessage] = useState("");
 
   const previousPriceValue = previousPrice ? Number(previousPrice) : null;
+  const stockValue = stock === "" ? null : Number(stock);
   const changed =
     Number(price) !== saved.price ||
     availability !== saved.availability ||
     featured !== saved.featured ||
     bestSeller !== saved.bestSeller ||
-    previousPriceValue !== saved.previousPrice;
+    previousPriceValue !== saved.previousPrice ||
+    stockValue !== saved.stock;
 
   async function save() {
     setStatus("saving");
@@ -133,6 +139,7 @@ function PerfumeRow({ perfume }: { perfume: PerfumeListItem }) {
         availability,
         isFeatured: featured,
         isBestSeller: bestSeller,
+        stockQuantity: stockValue,
       });
       setSaved({
         price: updated.price,
@@ -140,12 +147,17 @@ function PerfumeRow({ perfume }: { perfume: PerfumeListItem }) {
         featured: updated.isFeatured,
         bestSeller: updated.isBestSeller,
         previousPrice: updated.previousPrice,
+        stock: updated.stockQuantity,
       });
+      // La API pone el perfume en "Agotado" si el inventario queda en 0: se refleja aquí.
+      setAvailability(updated.availability);
       setStatus("saved");
       setMessage(
         detail.availability !== "Available" && updated.availability === "Available"
           ? "Guardado. Revisa los avisos de reposición pendientes."
-          : "Guardado",
+          : updated.stockQuantity === 0 && availability === "Available"
+            ? "Guardado. Inventario en 0: pasó a Agotado."
+            : "Guardado",
       );
     } catch (err) {
       setStatus("error");
@@ -187,6 +199,19 @@ function PerfumeRow({ perfume }: { perfume: PerfumeListItem }) {
             <option key={value} value={value}>{availabilityLabel[value]}</option>
           ))}
         </select>
+      </td>
+      <td className="p-4">
+        <input
+          type="number"
+          min="0"
+          max="9999"
+          step="1"
+          value={stock}
+          onChange={(e) => setStock(e.target.value)}
+          placeholder="—"
+          className={`${input} w-20 ${stockValue !== null && stockValue > 0 && stockValue <= 3 ? "border-red-500" : ""}`}
+          aria-label={`Unidades en inventario de ${perfume.name} (vacío si no llevas la cuenta)`}
+        />
       </td>
       <td className="p-4 text-center">
         <input
